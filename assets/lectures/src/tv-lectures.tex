@@ -1,0 +1,21 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[margin=25mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+
+\begin{document}
+% Пропускаем отсутствующие номера лекций.
+\newcount\lecture
+\lecture=1
+\loop
+  \edef\folder{lecture_\ifnum\lecture<10 0\fi\the\lecture}
+  \InputIfFileExists{\folder/\folder.tex}{\clearpage}{}\par
+  \advance\lecture by 1
+\ifnum\lecture<100
+\repeat
+\end{document}
