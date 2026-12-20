@@ -1,0 +1,285 @@
+\begingroup
+\graphicspath{{lecture_07/imgs/}}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}#3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{42}
+{\LARGE\bfseries Лекция \the\lecture. Основные законы распределения случайных величин (14.10.2026)\par}
+
+\textbf{Замечание.} Пусть $X$ — непрерывная случайная величина.
+Из свойств функции распределения и непрерывных случайных величин следует
+
+а) $\displaystyle P\{a\le X<b\}\overset{\text{свойство }F}{=}F(b)-F(a)
+\overset{\substack{\text{свойство непрерывной}\\\text{случайной величины}}}{=}\int_a^b f(x)\,dx$.
+
+б) $\displaystyle P\{a\le X\le b\}=
+P\bigl\{\underbrace{\{a\le X<b\}+\{X=b\}}_{\text{несовместны}}\bigr\}=$
+\[
+=P\{a\le X<b\}+\underbrace{P\{X=b\}}_{=\,0}=P\{a\le X<b\},
+\]
+так как $X$ — непрерывная случайная величина.
+
+в) Аналогичным образом можно доказать и остальные комбинации строгих
+и нестрогих неравенств в формулировке событий для непрерывных случайных величин.
+
+Таким образом, для непрерывной случайной величины $X$
+\[
+ P\{a\underset{\scriptscriptstyle\cdot\cdot}{<} X\underset{\scriptscriptstyle\cdot\cdot}{<} b\}=F(b)-F(a)=\int_a^b f(x)\,dx.
+\]
+Здесь $\underset{\scriptscriptstyle\cdot\cdot}{<}\,\in\{<,\le\}$.
+
+\heading{\textcircled{\small 5} Основные законы распределения случайных величин}
+\heading{I. Биномиальная случайная величина}
+
+\textbf{Определение.} Говорят, что дискретная случайная величина $X$
+распределена по биномиальному закону с параметрами $n\in\mathbb N$,
+$p\in(0,1)$, если она принимает значения $0,1,\ldots,n$ с вероятностями
+
+\sheet{43}
+\[
+ P\{X=k\}=C_n^k p^k\underbrace{(1-p)^{n-k}}_{q^{n-k}},
+ \qquad k=\overline{0,n},\quad\text{где }q=1-p.
+\]
+\textbf{Замечание.} Обозначим $X\sim B(n,p)$.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|cccccc}
+ X&0&1&\ldots&k&\ldots&n\\ \hline
+ p&q^n&C_n^1p q^{n-1}&\ldots&C_n^k p^k q^{n-k}&\ldots&p^n
+\end{array}
+\]
+\[
+ \sum_{k=0}^{n}C_n^k p^k q^{n-k}\overset{\text{бином Ньютона}}{=}(p+q)^n=1^n=1.
+\]
+\textbf{Замечание.} 1) Биномиальная случайная величина $X\sim B(n,p)$ —
+число успехов в серии из $n$ испытаний по схеме Бернулли с вероятностью
+успеха $p$ в одном испытании.
+
+\heading{II. Пуассоновская случайная величина}
+\textbf{Определение.} Говорят, что дискретная случайная величина $X$
+распределена по закону Пуассона с параметром $\lambda$, если она принимает
+значения $0,1,2,\ldots$ с вероятностями
+\beside{.29}{poisson}{\[
+ P\{X=k\}=\frac{\lambda^k}{k!}e^{-\lambda},\qquad k=0,1,\ldots
+\]}
+\[
+ \sum_{k=0}^{+\infty}P\{X=k\}
+ =\sum_{k=0}^{+\infty}\frac{\lambda^k}{k!}e^{-\lambda}
+ =e^{-\lambda}\underbrace{\sum_{k=0}^{+\infty}\frac{\lambda^k}{k!}}_{\text{ряд Маклорена для }e^\lambda}
+ =e^{-\lambda}e^\lambda=1.
+\]
+\[
+ e^x=\sum_{k=0}^n\frac{x^k}{k!}+R_n(x).
+\]
+\textbf{Замечание.} Обозначим $X\sim\Pi(\lambda)$.
+
+Распределение Пуассона называется законом редких событий, так как оно
+проявляется там, где происходит большое число испытаний с малой вероятностью
+«успеха». Например, число метеоритов,
+
+\sheet{44}
+упавших в заданном районе за определённый промежуток времени, распределено
+по закону Пуассона с подходящим значением $\lambda$.
+
+\heading{III. Геометрическое распределение}
+\textbf{Определение.} Говорят, что дискретная случайная величина $X$ имеет
+геометрическое распределение с параметром $p\in(0,1)$, если она принимает
+значения $0,1,2,\ldots$ с вероятностями
+\[
+ P\{X=k\}=pq^k,\qquad k=0,1,2,\ldots,
+\]
+где $q=1-p$.
+
+Проверим условие нормировки
+\[
+ \sum_{k=0}^{+\infty}P\{X=k\}=\sum_{k=0}^{+\infty}pq^k
+ =p\sum_{k=0}^{+\infty}q^k=
+\]
+\[
+ =\reason{\text{сумма бесконечно убывающей}\\\text{геометрической прогрессии}}
+ =p\cdot\frac1{1-q}=p\cdot\frac1p=1.
+\]
+\textbf{Замечание.} Случайная величина $X\sim\mathrm{Geom}(p)$ — число
+неудач перед первой реализацией успеха в серии испытаний по схеме Бернулли
+с вероятностью успеха $p$ в одном испытании.
+
+В самом деле, если $X=k$, то успех впервые произошёл в $(k+1)$-м испытании, поэтому
+\[
+ P\{X=k\}=\underbrace{q\cdot\ldots\cdot q}_{k}\cdot p=pq^k.
+\]
+Испытания в схеме Бернулли независимы.
+
+\heading{IV. Равномерное распределение}
+\textbf{Определение.} Говорят, что непрерывная случайная величина $X$
+имеет равномерное распределение на отрезке $[a,b]$, если её плотность
+распределения имеет вид
+\[
+ f(x)=\begin{cases}\dfrac1{b-a},&x\in[a,b],\\[4pt]0,&\text{иначе}.\end{cases}
+\]
+
+\sheet{45}
+\begin{minipage}[c]{.48\linewidth}
+\includegraphics[width=.92\linewidth]{uniform-density.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+2) Обозначим $X\sim R[a,b]$.
+\pictureline{.57}{uniform-interval}
+\end{minipage}
+
+Проверим корректность
+\[
+ \int_{-\infty}^{+\infty} f(x)\,dx
+ \underset{\substack{f(x)\equiv0\\\text{вне }[a,b]}}{=}
+ \int_a^b\frac{dx}{b-a}=\frac{b-a}{b-a}=1.
+\]
+
+\textbf{Замечание.} 1) Функция распределения равномерной случайной величины
+\beside{.38}{uniform-cdf}{\[
+ F(x)=\begin{cases}
+ 0,&x<a,\\[3pt]\dfrac{x-a}{b-a},&a\le x<b,\\[4pt]1,&x>b.
+ \end{cases}
+\]}
+
+2) Вероятность того, что случайная величина $X\sim R[a,b]$ примет значение
+из множества $A\subseteq[a,b]$, пропорциональна мере (длине) множества $A$.
+Поэтому равномерная случайная величина реализует схему геометрической
+вероятности при бросании точки на $[a,b]$.
+
+\sheet{46}
+\heading{V. Экспоненциальное распределение}
+\textbf{Определение.} Говорят, что непрерывная случайная величина $X$
+распределена по экспоненциальному закону с параметром $\lambda>0$, если
+её плотность имеет вид
+\[
+ 1)\qquad f(x)=\begin{cases}
+ 0,&x<0,\\
+ \lambda e^{-\lambda x},&x\ge0.
+ \end{cases}
+\]
+\textbf{Замечание.} 2) Обозначим $X\sim\mathrm{Exp}(\lambda)$.
+
+\beside{.28}{exp-density}{Проверим условие нормировки
+\[
+ \int_{-\infty}^{+\infty}f(x)\,dx
+ \underset{\substack{f(x)\equiv0\\\text{при }x<0}}{=}
+ \int_0^{+\infty}\lambda e^{-\lambda x}\,dx=
+\]
+\[
+ =\left.-e^{-\lambda x}\right|_0^{+\infty}=-(0-1)=1.
+\]}
+
+\textbf{Замечание.} 1) Функция распределения экспоненциальной случайной величины имеет вид
+\beside{.35}{exp-cdf}{\[
+ F(x)=\begin{cases}
+ 0,&x\le0,\\
+ 1-e^{-\lambda x},&x>0.
+ \end{cases}
+\]}
+2) Для многих технических устройств время $X$ их безотказной работы
+распределено по экспоненциальному закону с подходящим значением $\lambda$.
+
+\heading{VI. Нормальное распределение}
+\textbf{Определение.} Говорят, что непрерывная случайная величина $X$
+распределена по нормальному закону (закону Гаусса)
+
+\sheet{47}
+с параметрами $m$ и $\sigma^2$, если функция плотности распределения
+вероятностей случайной величины $X$ имеет вид
+\[
+ f(x)=\frac1{\sqrt{2\pi}\,\sigma}\,e^{-\frac{(x-m)^2}{2\sigma^2}},
+ \qquad x\in\mathbb R,\quad(\sigma>0).
+\]
+Обозначим $X\sim N(m,\sigma^2)$.
+
+\textbf{Замечание.} 1) На рисунке — эскиз графика функции $f$.
+Параметр $m$ — положение точки максимума функции $f$, а $\sigma$ характеризует,
+насколько график сжат к прямой $x=m$. Чем меньше $\sigma$, тем более сжат график.
+\pictureline{.64}{normal}
+2) Условие нормировки
+\[
+ \int_{-\infty}^{+\infty} f(x)\,dx
+ =\frac1{\sqrt{2\pi}\,\sigma}\int_{-\infty}^{+\infty}
+ e^{-\frac{(x-m)^2}{2\sigma^2}}\,dx=
+\]
+\[
+ =\reason[10]{\text{Замена}\quad \dfrac{x-m}{\sqrt2\,\sigma}=t
+ \quad\Longleftrightarrow\quad x=m+\sqrt2\,\sigma t\\
+ x\to-\infty\quad\Longrightarrow\quad t\to-\infty\\
+ x\to+\infty\quad\Longrightarrow\quad t\to+\infty\\
+ dx=\sqrt2\,\sigma\,dt}=
+\]
+\[
+ =\frac{\sqrt2\,\sigma}{\sqrt{2\pi}\,\sigma}\int_{-\infty}^{+\infty}e^{-t^2}\,dt
+ =\frac1{\sqrt{\pi}}\underbrace{\int_{-\infty}^{+\infty}e^{-t^2}\,dt}_{\sqrt{\pi}}
+ =1.\qquad\text{Верно.}
+\]
+
+\sheet{48}
+3) Покажем, что $\displaystyle I_0=\int_{-\infty}^{+\infty}e^{-t^2}\,dt=\sqrt{\pi}$.
+
+\beside{.31}{plane}{Для этого рассмотрим
+\[
+ I_1=\iint_{\mathbb R^2}e^{-x^2-y^2}\,dx\,dy.
+\]}
+а)
+\[
+ I_1=\int_{-\infty}^{+\infty}dx\int_{-\infty}^{+\infty}e^{-x^2-y^2}\,dy=
+\]
+\[
+ =\left(\int_{-\infty}^{+\infty}e^{-x^2}\,dx\right)
+ \left(\int_{-\infty}^{+\infty}e^{-y^2}\,dy\right)=
+\]
+\[
+ =\reason{\text{повторный интеграл распадается в произведение}\\
+ \text{двух однократных интегралов}}
+ = I_0\cdot I_0=I_0^2.
+\]
+
+б)
+\[
+ I_1=\iint_{\mathbb R^2}e^{-x^2-y^2}\,dx\,dy
+ =\reason[7]{\text{в полярной системе координат}\\
+ -x^2-y^2=-\rho^2\\
+ dx\,dy=\rho\,d\rho\,d\varphi}=
+\]
+\beside{.29}{polar}{\[
+ =\iint_{D_{\rho\varphi}}\rho e^{-\rho^2}\,d\rho\,d\varphi
+\]}
+
+\sheet{49}
+\setlength{\parskip}{14pt}
+\[
+ =\left(\int_0^{2\pi}d\varphi\right)\int_0^{+\infty}\rho e^{-\rho^2}\,d\rho
+ =2\pi\cdot\frac12\int_0^{+\infty} e^{-\rho^2}\,d(\rho^2)=
+\]
+\[
+ =\pi\cdot\left[-e^{-\rho^2}\right]_0^{+\infty}=\pi\cdot1=\pi.
+\]
+
+в) $\displaystyle\begin{cases}I_1=I_0^2,\\I_1=\pi\end{cases}
+ \quad\Longrightarrow\quad\boxed{I_0=\sqrt{\pi}}.$
+
+\textbf{Определение.} Нормальное распределение $N(m,\sigma^2)$ называется
+стандартным нормальным, если $m=0$, $\sigma^2=1$, то есть $N(0,1)$.
+
+\textbf{Замечание.} 1) Функция плотности стандартного нормального распределения
+\[
+ f_{0,1}(x)=\frac1{\sqrt{2\pi}}\,e^{-\frac{x^2}{2\sigma^2}},\qquad x\in\mathbb R.
+\]
+\par\endgroup
