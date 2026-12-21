@@ -1,0 +1,328 @@
+\begingroup
+\graphicspath{{lecture_11/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{65}
+{\LARGE\bfseries\raggedright Лекция \the\lecture. Функции случайных величин (25.11.2026)\par}
+\heading{Скалярная функция одномерной случайной величины}
+
+\textbf{Теорема.} Пусть
+
+1) $X$ — непрерывная случайная величина,
+
+2) $f_X(x)$ — плотность распределения случайной величины $X$,
+
+3) $\varphi\colon\mathbb R\to\mathbb R$ — монотонная, непрерывно дифференцируемая функция,
+
+4) $\psi$ — дифференцируемая функция, обратная к $\varphi$,
+
+5) $Y=\varphi(X)$.
+
+Тогда $Y$ — непрерывная случайная величина, плотность распределения которой можно найти по формуле
+\[
+ \boxed{f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.}
+\]
+
+\textbf{Доказательство.} По определению функции распределения
+\[
+ F_Y(y)=P\{Y<y\}=P\{\varphi(X)<y\}.
+\]
+а) Если $\varphi$ монотонно возрастает, то
+\[
+ \varphi(X)<y\quad\Longleftrightarrow\quad X<\psi(y).
+\]
+б) Если $\varphi$ монотонно убывает, то
+\[
+ \varphi(X)<y\quad\Longleftrightarrow\quad X>\psi(y).
+\]
+\pictureline{.75}{monotone}
+
+\sheet{66}
+\heading{Доказательство теоремы}
+
+Таким образом,
+
+а) для возрастающей $\varphi$
+\[
+ F_Y(y)=P\{X<\psi(y)\}=F_X\bigl(\psi(y)\bigr),
+\]
+б) для убывающей $\varphi$
+\[
+ F_Y(y)=P\{X>\psi(y)\}=1-P\{X\le\psi(y)\}=1-F_X\bigl(\psi(y)\bigr).
+\]
+
+Тогда, так как $f_Y(y)=[F_Y(y)]'$, то
+\[
+\begin{aligned}
+ \text{а)}\quad f_Y(y)&=\frac{d}{dy}F_X\bigl(\psi(y)\bigr)
+ =F_X'\bigl(\psi(y)\bigr)\cdot\psi'(y)\\
+ &=f_X\bigl(\psi(y)\bigr)\cdot\psi'(y),\\[5pt]
+ \text{б)}\quad f_Y(y)&=-f_X\bigl(\psi(y)\bigr)\cdot\psi'(y).
+\end{aligned}
+\]
+Оба случая описываются одной формулой
+\[
+ f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.\quad\blacksquare
+\]
+
+\textbf{Пример.} Пусть $X\sim\operatorname{Exp}(\lambda)$, то есть
+\[
+ f_X(x)=\begin{cases}
+ \lambda e^{-\lambda x},&x>0,\\
+ 0,&x\le0,
+ \end{cases}
+ \qquad Y=e^X.
+\]
+Найдём закон распределения случайной величины $Y$.
+
+\beside{.27}{exp}{\textbf{Решение.} 1) $\varphi(x)=e^x$ монотонна, следовательно, существует обратная функция.
+\[
+ y=e^x\ \Longleftrightarrow\ x=\ln y.
+\]
+Таким образом, $\psi(y)=\ln y$.}
+
+\sheet{67}
+\heading{Плотность распределения величины $Y=e^X$}
+
+2) а) Если $y\le1$, то $f_Y(y)=0$, так как $Y>1$ почти наверное.
+
+б) Если $y>1$, то
+\[
+\begin{aligned}
+ f_Y(y)&=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|\\
+ &=\reason[5]{\psi(y)=\ln y,\quad y>1\ \Rightarrow\ \ln y>0\\
+ \text{используем верхнюю строку формулы для }f_X}\\
+ &=\lambda e^{-\lambda\ln y}\left|\frac1y\right|
+ =\frac{\lambda}{y}e^{\ln y^{-\lambda}}
+ =\frac{\lambda}{y}y^{-\lambda}=\lambda y^{-\lambda-1}.
+\end{aligned}
+\]
+
+\beside{.26}{tail}{\textbf{Ответ.}
+\[
+ f_Y(y)=\begin{cases}
+ \lambda y^{-\lambda-1},&y>1,\\
+ 0,&y\le1.
+ \end{cases}
+\]}
+
+\textbf{Пример.} Пусть $X$ — непрерывная случайная величина, которая имеет функцию распределения $F(x)$. Функция $F(x)$ непрерывна. Для записи через $F^{-1}$ предположим, что $F$ строго возрастает на носителе распределения.
+
+Найдём закон распределения случайной величины $Y=F(X)$, то есть $\varphi=F$.
+
+\beside{.27}{range}{Очевидно, $Y\in[0,1]$.
+\[
+ F_Y(y)=P\{Y<y\}.
+\]}
+
+а) Если $y\le0$, то $F_Y(y)=0$, так как $Y\ge0$.
+
+б) Если $y>1$, то $F_Y(y)=1$, так как $Y\le1$.
+
+\sheet{68}
+\heading{Равномерное распределение на отрезке $[0,1]$}
+
+в) Если $0<y<1$, то, как в доказательстве теоремы для возрастающей $\varphi$,
+\[
+ Y=F(X)\quad\Longleftrightarrow\quad X=F^{-1}(Y),
+\]
+\[
+ F_Y(y)=F\bigl(\psi(y)\bigr)=F\bigl(F^{-1}(y)\bigr)=y.
+\]
+\beside{.25}{uniform}{Таким образом,
+\[
+ F_Y(y)=\begin{cases}
+ 0,&y\le0,\\
+ y,&0<y<1,\\
+ 1,&y\ge1.
+ \end{cases}
+\]
+Отсюда
+\[
+ f_Y(y)=\begin{cases}
+ 1,&0<y<1,\\
+ 0,&\text{иначе}.
+ \end{cases}
+\]}
+
+Таким образом, $Y$ — случайная величина, распределённая равномерно на отрезке $[0,1]$.
+
+\textbf{Замечание.} Из предыдущего примера следует, что если $Y\sim R[0,1]$, то случайная величина $X=F^{-1}(Y)$ будет иметь функцию распределения $F(x)$.
+
+Этот факт широко применяется при моделировании случайных величин, так как для генерации значений случайной величины $X$ с известной функцией распределения $F(x)$ достаточно иметь генератор случайных чисел для $Y\sim R[0,1]$.
+
+Подставляя значения в обратную функцию $X=F^{-1}(Y)$, получим набор реализаций случайной величины $X$.
+
+\sheet{69}
+\heading{Кусочно-монотонная функция}
+
+\textbf{Теорема.} Пусть
+
+1) $X$ — непрерывная случайная величина,
+
+2) $f_X(x)$ — плотность распределения случайной величины $X$,
+
+3) $\varphi\colon\mathbb R\to\mathbb R$ имеет $n$ интервалов монотонности, то есть является кусочно-монотонной функцией,
+
+4) $\varphi$ дифференцируема,
+
+5) $Y=\varphi(X)$,
+
+6) для данного $y\in\mathbb R$ величины $x_1=x_1(y),\ldots,x_k=x_k(y)$ — все решения уравнения
+\[
+ \varphi(x)=y,
+\]
+причём $x_j\in I_j$, где $I_j$ — интервал монотонности, $k\le n$.
+\pictureline{.55}{branches}
+
+7) $\psi_1(y),\ldots,\psi_k(y)$ — функции, обратные к $\varphi$ на интервалах $I_1,\ldots,I_k$ соответственно.
+
+Тогда
+\[
+ \boxed{f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\,\bigl|\psi_j'(y)\bigr|.}
+\]
+
+Без доказательства.
+
+\sheet{70}
+\heading{\textcircled{\small 2} Скалярная функция от случайного вектора}
+
+Пусть
+
+1) $(X_1,X_2)$ — случайный вектор,
+
+2) $\varphi\colon\mathbb R^2\to\mathbb R$ — измеримая функция.
+
+Тогда $Y=\varphi(X_1,X_2)$ — случайная величина (одномерная).
+
+\textbf{Пример.} Пусть $(X_1,X_2)$ — координаты точки попадания при стрельбе по плоской мишени.
+
+\beside{.28}{target}{Тогда
+\[
+ Y=\sqrt{X_1^2+X_2^2}
+\]
+— расстояние от точки попадания до центра мишени.
+\[
+ \varphi(x_1,x_2)=\sqrt{x_1^2+x_2^2}.
+\]}
+
+\textbf{Вопрос.} Как, зная закон распределения вектора $(X_1,X_2)$, найти закон распределения случайной величины $Y$?
+
+\textbf{I.} Если $(X_1,X_2)$ — дискретный случайный вектор, то $Y$ — дискретная случайная величина, принимающая значения
+\[
+ \varphi(x_{1i},x_{2j}).
+\]
+
+\sheet{71}
+\heading{Дискретный и непрерывный случаи}
+
+\textbf{Пример.} Пусть проводятся два независимых испытания по схеме Бернулли с вероятностью успеха $p$. Вероятность неудачи $q=1-p$.
+\[
+ X_i=\begin{cases}
+ 1,&\text{в }i\text{-м испытании успех},\\
+ 0,&\text{неудача}.
+ \end{cases}
+ \qquad \varphi(x_1,x_2)=x_1+x_2.
+\]
+$Y=X_1+X_2$ — общее число успехов в двух испытаниях.
+
+Закон распределения случайного вектора $(X_1,X_2)$
+\[
+ \renewcommand{\arraystretch}{1.3}
+ \begin{array}{c|cc}
+ X_1\backslash X_2&0&1\\\hline
+ 0&q^2&qp\\
+ 1&pq&p^2
+ \end{array}
+ \qquad
+ \begin{aligned}
+ P\{X_1=0,\ X_2=0\}&=P\{X_1=0\}P\{X_2=0\}\\
+ &=q\cdot q=q^2.
+ \end{aligned}
+\]
+Тогда
+\[
+ \renewcommand{\arraystretch}{1.4}
+ \begin{array}{c|cccc}
+ Y&\varphi(0,0)=0&\varphi(0,1)=1&\varphi(1,0)=1&\varphi(1,1)=2\\\hline
+ P&q^2&qp&pq&p^2
+ \end{array}
+\]
+Объединим столбцы
+\[
+ \renewcommand{\arraystretch}{1.4}
+ \begin{array}{c|ccc}
+ Y&0&1&2\\\hline
+ P&q^2&2pq&p^2
+ \end{array}
+\]
+
+\textbf{II.} Если $(X_1,X_2)$ — непрерывный случайный вектор, то функцию распределения случайной величины $Y=\varphi(X_1,X_2)$ можно найти по формуле
+\[
+ F_Y(y)=\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2,\tag{*}
+\]
+где $f(x_1,x_2)$ — совместная плотность распределения случайных величин $X_1$ и $X_2$,
+\[
+ D(y)=\{(x_1,x_2):\varphi(x_1,x_2)<y\}.
+\]
+
+\sheet{72}
+\heading{Обоснование формулы $(*)$}
+
+В соответствии с определением
+\[
+ F_Y(y)=P\{Y<y\}=P\{\varphi(X_1,X_2)<y\}.
+\]
+
+\beside{.28}{surface}{События $\{Y<y\}$ и $\{(X_1,X_2)\in D(y)\}$ являются эквивалентными, поэтому}
+\[
+ F_Y(y)=P\{(X_1,X_2)\in D(y)\}
+ =\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2.
+\]
+
+\textbf{Пример.} Пусть координаты $(X_1,X_2)$ точки попадания при стрельбе по плоской мишени распределены равномерно в круге радиуса $R$.
+
+\beside{.23}{disk}{
+\[
+ K=\{(x_1,x_2):x_1^2+x_2^2\le R^2\}.
+\]
+$(X_1,X_2)\sim R(K)$ — вектор равномерно распределён в круге $K$.
+\[
+ f(x_1,x_2)=\begin{cases}c,&(x_1,x_2)\in K,\\0,&\text{иначе}.\end{cases}
+\]}
+
+Из условия нормировки
+\[
+\begin{aligned}
+ 1&=\iint_{\mathbb R^2}f(x_1,x_2)\,dx_1\,dx_2\\
+ &=\iint_{\mathbb R^2\setminus K}0\,dx_1\,dx_2+\iint_K c\,dx_1\,dx_2\\
+ &=c\cdot\text{площадь}(K)=c\pi R^2
+ \quad\Longrightarrow\quad c=\frac1{\pi R^2}.
+\end{aligned}
+\]
+Таким образом,
+\[
+ f(x_1,x_2)=\begin{cases}
+ \dfrac1{\pi R^2},&x_1^2+x_2^2\le R^2,\\[4pt]
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+\endgroup
