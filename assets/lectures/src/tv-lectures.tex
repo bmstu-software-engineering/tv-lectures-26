@@ -1,0 +1,33 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Libertinus Serif}
+  {\setmainfont{Libertinus Serif}}
+  {\setmainfont{Times New Roman}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,graphicx,geometry}
+\geometry{hmargin=22mm,top=19mm,bottom=20mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\topic}[2]{\par\medskip{\large\bfseries\textcircled{\normalfont\small #1}\enspace #2\par}\nobreak}
+\newcommand{\markword}[1]{\underline{#1}}
+\newcommand{\illustrated}[3]{%
+  \par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1-1em\relax}#3\end{minipage}\hfill
+  \begin{minipage}[c]{#1}\includegraphics[width=\linewidth]{#2}\end{minipage}\par}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+
+% Пропускаем отсутствующие номера лекций.
+\newcount\lecture
+\lecture=1
+\loop
+  \edef\folder{lecture_\ifnum\lecture<10 0\fi\the\lecture}
+  \InputIfFileExists{\folder/\folder.tex}{\clearpage}{}\par
+  \advance\lecture by 1
+\ifnum\lecture<100
+\repeat
+\end{document}
