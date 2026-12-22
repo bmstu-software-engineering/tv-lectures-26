@@ -1,0 +1,186 @@
+\begingroup
+\large
+\newcommand{\scov}{\operatorname{cov}}
+\midline{\Large\red{Семинар 17 (дополнительный)}}
+\midline{\red{19.12.26}}
+\red{№ 1}
+\[
+\arr{c|ccc|c}{
+ X\backslash Y&-1&0&1&p_X\\\hline
+ 0&0{,}1&0{,}2&0&0{,}3\\
+ 1&0{,}2&0{,}3&0{,}2&0{,}7\\\hline
+ p_Y&0{,}3&0{,}5&0{,}2&1}
+\qquad
+\arr{l}{MX,\ MY,\ DX,\ DY,\ \scov(X,Y)\\ \rho(X,Y),\ \Sigma,\ P}
+\]
+\[MX=\sum_{i=0}^{1}x_i p_{X,i}=0\cdot0{,}3+1\cdot0{,}7=0{,}7\]
+\[MY=\sum_{j=1}^{3}y_j p_{Y,j}=-1\cdot0{,}3+0\cdot0{,}5+1\cdot0{,}2=-0{,}1\]
+\[M[X^2]=0^2\cdot0{,}3+1^2\cdot0{,}7=0{,}7\]
+\[M[Y^2]=(-1)^2\cdot0{,}3+0^2\cdot0{,}5+1^2\cdot0{,}2=0{,}5\]
+\[DX=M[X^2]-(MX)^2=0{,}21\]
+\[DY=M[Y^2]-(MY)^2=0{,}49\]
+\[\scov(X,Y)=\sum_{i=0}^{1}\sum_{j=1}^{3}x_i y_j p_{ij}-MX\cdot MY=0{,}07\]
+\[\rho(X,Y)=\frac{\scov(X,Y)}{\sqrt{DX}\sqrt{DY}}
+=\frac{0{,}07}{\sqrt{0{,}21\cdot0{,}49}}\approx0{,}218\]
+\[
+\Sigma=\begin{pmatrix}0{,}21&0{,}07\\0{,}07&0{,}49\end{pmatrix}
+\qquad P\approx\begin{pmatrix}1&0{,}218\\0{,}218&1\end{pmatrix}
+\]
+\clearpage
+\[
+\begin{aligned}
+1)\quad &M[aX+b]=aMX+b\\
+2)\quad &M[X+Y]=MX+MY\\
+3)\quad &D[aX+b]=a^2D[X]\\
+4)\quad &D[X+Y]=DX+DY+2\scov(X,Y)\\
+5)\quad &\scov(a_1X+b_1,a_2Y+b_2)=a_1a_2\scov(X,Y)\\
+6)\quad &\scov(X+Y,Z)=\scov(X,Z)+\scov(Y,Z)
+\end{aligned}
+\]
+\bigskip
+\red{7.53}
+\[
+\arr{lll}{X:\quad MX=-5&DX=0{,}5\\
+ Y:\quad MY=2&DY=0{,}4}
+\qquad\scov(X,Y)=0{,}2
+\]
+\[Z=4X-5Y+25\]
+\[
+\begin{aligned}
+MZ&=M[4X-5Y+25]=4MX-5MY+25=\\
+&=4\cdot(-5)-5\cdot2+25=-5
+\end{aligned}
+\]
+\[
+\begin{aligned}
+D[Z]&=D[4X-5Y+25]=\\
+&=D[4X]+D[-5Y]+2\scov(4X,-5Y)=\\
+&=16DX+25DY+2\cdot4\cdot(-5)\cdot\scov(X,Y)=\\
+&=10
+\end{aligned}
+\]
+\clearpage
+\red{7.54}
+\[
+\arr{ll}{X:\quad MX=-0{,}5&DX=3\\Y:\quad MY=1&DY=2{,}9}
+\qquad\scov(X,Y)=2
+\]
+\[
+\arr{lll}{Z=3X-2Y&MZ&DZ\\U=5Y-X&MU&DU}
+\qquad\scov(Z,U)
+\]
+\[MZ=M[3X-2Y]=3M[X]-2M[Y]=-3{,}5\]
+\[MU=M[5Y-X]=5MY-MX=5{,}5\]
+\[
+\begin{aligned}
+DZ&=D[3X-2Y]=9DX+4DY+2\scov(3X,-2Y)=\\
+&=9DX+4DY-2\cdot3\cdot2\scov(X,Y)=14{,}6
+\end{aligned}
+\]
+\[DU=D[5Y-X]=55{,}5\]
+\[
+\begin{aligned}
+\scov(Z,U)&=\scov(3X-2Y,5Y-X)=\\
+&=\scov(3X,5Y)+\scov(3X,-X)+\\
+&\quad+\scov(-2Y,5Y)+\scov(-2Y,-X)=\\
+&=3\cdot5\scov(X,Y)-3\scov(X,X)-\\
+&\quad-10\scov(Y,Y)+2\scov(Y,X)
+\end{aligned}
+\]
+\[\scov(X,X)=DX\]
+\[\scov(Z,U)=15\cdot2-3\cdot3-10\cdot2{,}9+2\cdot2=-4\]
+\clearpage
+\[
+ f_X(x)=\frac1{2\sqrt{2\pi}}e^{-\frac{(x+1)^2}8}
+ \qquad X\sim N(-1,4)
+\]
+\[
+ f(x)=\frac1{\sqrt{2\pi}\,\sigma}e^{-\frac{(x-m)^2}{2\sigma^2}}
+ \qquad Y\sim R(1,11)
+\]
+\[\rho_{XY}=-0{,}2\]
+\[Z=3X-2Y+4\]
+\[X:\qquad MX=-1,\qquad DX=4\]
+\[Y:\qquad MY=\frac{1+11}2=6,\qquad DY=\frac{(11-1)^2}{12}=\frac{25}3\]
+\midline{(середина отрезка равномерного распределения)}
+\[\scov(X,Y)=\rho_{XY}\sqrt{DX\cdot DY}
+=-0{,}2\cdot\sqrt{4\cdot\frac{25}3}=-\frac2{\sqrt3}\]
+\[MZ=3MX-2MY+4=-11\]
+\[
+\begin{aligned}
+DZ&=D[3X-2Y+4]=9DX+4DY-2\cdot3\cdot2\scov(X,Y)=\\
+&=\frac{208}3+\frac{24}{\sqrt3}
+\end{aligned}
+\]
+\clearpage
+\[
+ (X,Y)\qquad\vec\mu=(-1,2)\qquad\Sigma=\begin{pmatrix}4&2\\2&9\end{pmatrix}
+\]
+\[MX=-1,\qquad MY=2\]
+\[DX=4,\qquad DY=9,\qquad \scov(X,Y)=2\]
+а) $P\{-1<X+2Y<2\}$
+
+б) $P\{Y>3X+1\}$
+
+в) $P\{-1<X<2\mid Y=4\}$
+
+\bigskip
+Известно, что линейная комбинация компонент нормально распределённого случайного вектора обладает нормальным законом распределения.
+
+а) $Z=X+2Y,\quad Z\sim N(MZ,DZ)$
+\[MZ=M[X+2Y]=-1+2\cdot2=3\]
+\[
+\begin{aligned}
+DZ&=D[X+2Y]=D[X]+D[2Y]+2\scov(X,2Y)=\\
+&=DX+4DY+4\scov(X,Y)=4+4\cdot9+4\cdot2=48
+\end{aligned}
+\]
+\[\sigma_Z=\sqrt{DZ}=\sqrt{48}=4\sqrt3\]
+\[
+\begin{aligned}
+P\{-1<Z<2\}
+&=\Phi_0\left(\frac{2-3}{4\sqrt3}\right)-\Phi_0\left(\frac{-1-3}{4\sqrt3}\right)=\\
+&=\Phi_0\left(\frac{-1}{4\sqrt3}\right)-\Phi_0\left(\frac{-1}{\sqrt3}\right)\approx\\
+&\approx\Phi_0(0{,}577)-\Phi_0(0{,}144)\approx0{,}161
+\end{aligned}
+\]
+\clearpage
+б) $P\{Y>3X+1\}=P\{3X-Y+1<0\}$
+\[Z=3X-Y+1\]
+\[MZ=M[3X-Y+1]=3MX-MY+1=-3-2+1=-4\]
+\[
+\begin{aligned}
+DZ&=D[3X-Y+1]=9DX+DY+2\scov(3X,-Y)=\\
+&=9\cdot4+9-6\cdot2=33
+\end{aligned}
+\]
+\[
+\begin{aligned}
+P\{Z<0\}&=\Phi_0\left(\frac{0+4}{\sqrt{33}}\right)
+-\Phi_0(-\infty)=\\
+&=\Phi_0\left(\frac4{\sqrt{33}}\right)+\Phi_0(+\infty)=\\
+&=\Phi_0\left(\frac4{\sqrt{33}}\right)+0{,}5\approx0{,}757
+\end{aligned}
+\]
+\bigskip
+Условное распределение одной компоненты при условии, что другая компонента принимает конкретное значение, является нормальным законом распределения со следующими параметрами.
+\[
+M(X\mid Y=y)=m_1+\rho\frac{\sigma_1}{\sigma_2}(y-m_2)
+\]
+\[m_1=MX\]
+\[D(X\mid Y=y)=\left(\sigma_1\sqrt{1-\rho^2}\right)^2\]
+\[\rho=\frac{\scov(X,Y)}{\sqrt{DX\cdot DY}}=\frac2{\sqrt{4\cdot9}}=\frac2{2\cdot3}=\frac13\]
+\clearpage
+в)
+\[M(X\mid Y=4)=-1+\frac13\cdot\frac23(4-2)=-1+\frac49=-\frac59\]
+\[D(X\mid Y=4)=\left(2\sqrt{1-\frac19}\right)^2=4\cdot\frac89=\frac{32}9\]
+\[\sigma(X\mid Y=4)=\sqrt{D(X\mid Y=4)}=\frac{4\sqrt2}3\]
+\[
+\begin{aligned}
+&P\{-1<X<2\mid Y=4\}=\\
+&=\Phi_0\left(\frac{2+\frac59}{\frac{4\sqrt2}3}\right)
+-\Phi_0\left(\frac{-1+\frac59}{\frac{4\sqrt2}3}\right)\approx\\
+&\approx\Phi_0(1{,}355)-\Phi_0(-0{,}236)\approx0{,}506
+\end{aligned}
+\]
+\endgroup
