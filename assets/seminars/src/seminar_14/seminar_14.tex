@@ -56,7 +56,7 @@
 \qquad
 \arr{c|cccc}{Y&10&20&30&40\\\hline P_{Y,j}&0{,}14&0{,}42&0{,}19&0{,}25}
 \]
-2) $p_{11}\ne P_{X,1}\cdot P_{Y,1}$
+2) $p_{11}\ne P_{X,1}\cdot P_{Y,1}$,\qquad $0{,}29\cdot0{,}14\ne0{,}05$
 
 Значит, случайные величины $X$ и $Y$ зависимы.
 \[
@@ -72,6 +72,10 @@
 4)\quad P\{2\le X<9,\ 10\le Y<30\}&=p_{21}+p_{22}\\
  &=0{,}09+0{,}3=0{,}39
 \end{aligned}
+\]
+Вариант с доски
+\[
+ P\{2\le X<9,\ 10\le Y<20\}=p_{21}=0{,}09
 \]
 \bigskip
 \red{Определение.} Случайный вектор $\vec Z=(X,Y)$ непрерывен, если существует такая функция $f(x,y)$, что
@@ -233,7 +237,7 @@ $f_Y(y)$ — то же самое, только от $y$.
  &=\frac1{\pi^2}\cdot\frac1{1+x^2}\cdot\frac1{1+y^2}
 \end{aligned}
 \]
-\red{Задача 4 (5.11)}
+\red{Задача 4 (5.18)}
 \[
  f(x,y)=\begin{cases}
  0&x\le0\text{ или }y\le0\\
@@ -262,7 +266,35 @@ $f_Y(y)$ — то же самое, только от $y$.
  \left(\left.\frac{-3^{-v}}{\ln 3}\right|_0^y\right)\\[8pt]
  &=\ln^2 3\left.\frac{-3^{-t}}{\ln 3}\right|_0^x
  \cdot\left.\frac{-3^{-v}}{\ln 3}\right|_0^y\\[8pt]
- &=(3^{-x}-1)(3^{-y}-1)=
+ &=(3^{-x}-1)(3^{-y}-1)=(1-3^{-y})(1-3^{-x}),\quad x>0,\ y>0
+\end{aligned}
+\]
+\[
+\begin{aligned}
+2)\quad f_X(x)&=\int_{-\infty}^{+\infty} f(x,y)\,dy
+ =\int_0^{+\infty}\ln^2 3\cdot3^{-x}\cdot3^{-y}\,dy\\
+ &=3^{-x}\ln^2 3\left.\left(-\frac{3^{-y}}{\ln 3}\right)\right|_0^{+\infty}
+ =3^{-x}\ln^2 3\left(0+\frac1{\ln 3}\right)\\
+ &=3^{-x}\ln 3,\qquad x>0
+\end{aligned}
+\]
+\[
+ f_X(x)=\begin{cases}3^{-x}\ln 3,&x>0\\0,&x\le0\end{cases}
+ \qquad
+ f_Y(y)=\begin{cases}3^{-y}\ln 3,&y>0\\0,&y\le0\end{cases}
+\]
+\[
+3)\quad f_Y(y)\cdot f_X(x)=\ln 3\cdot3^{-y}\cdot\ln 3\cdot3^{-x}
+ =\ln^2 3\cdot3^{-x-y},\quad x>0,\ y>0
+\]
+$X$ и $Y$ независимы.
+\[
+\begin{aligned}
+4)\quad P\{1<X<2,\ 0<Y<3\}
+ &=\int_1^2 dx\int_0^3 f(x,y)\,dy\\
+ &=\int_1^2 dx\int_0^3\ln^2 3\cdot3^{-x-y}\,dy\\
+ &=\ln^2 3\int_1^2 3^{-x}\,dx\int_0^3 3^{-y}\,dy\\
+ &=(3^{-1}-3^{-2})(3^{-0}-3^{-3})
 \end{aligned}
 \]
 \bigskip
