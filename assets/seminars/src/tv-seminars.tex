@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Libertinus Serif}{\setmainfont{Libertinus Serif}}{\setmainfont{Times New Roman}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,graphicx,xcolor,geometry}
+\geometry{hmargin=18mm,top=17mm,bottom=18mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\pagestyle{empty}
+\definecolor{accent}{HTML}{B02223}
+\definecolor{home}{HTML}{287DA9}
+\newcommand{\red}[1]{{\color{accent}\bfseries #1}}
+\newcommand{\midline}[1]{\par{\centering #1\par}}
+\newcommand{\pair}[4]{\par\noindent
+  \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[c]{#3\linewidth}#4\end{minipage}\par}
+\newcommand{\arr}[2]{\begin{array}{#1}#2\end{array}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.32}
+\input{seminar_01/seminar_01.tex}
+\end{document}
