@@ -1,0 +1,298 @@
+\begingroup
+\graphicspath{{lecture_08/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+% Знак с прерывистой чертой из конспекта, страница 31.
+\newcommand{\intervalle}{\mathrel{\vcenter{\offinterlineskip
+  \hbox{$<$}\kern.24ex
+  \hbox to \widthoflt{\hfil\rule{.25em}{.045em}\hskip.16em\rule{.25em}{.045em}\hfil}}}}
+\newlength{\widthoflt}
+
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\settowidth{\widthoflt}{$<$}
+\sheet{227}
+\begingroup
+\setlength{\parskip}{7pt}
+{\LARGE\bfseries Лекция \the\lecture. Нормальное распределение и\\случайные векторы (21.10.2026)\par}
+\heading{Нормальное распределение}
+
+В математическом анализе доказывается, что функция $\Phi(x)$ не является
+элементарной, то есть не может быть записана с использованием обычных
+элементарных функций.
+
+Она задаётся табличным способом, то есть для неё составляют таблицу значений.
+
+\[
+ 3)\qquad \Phi_0(x)=\int_0^x f_{0,1}(t)\,dt
+ =\frac{1}{\sqrt{2\pi}}\int_0^x e^{-t^2/2}\,dt.
+\]
+
+\beside{.27}{phi}{Очевидны следующие свойства функции $\Phi_0(x)$.
+\[
+\begin{aligned}
+1^\circ.\quad &\Phi(x)=\tfrac12+\Phi_0(x),\\
+2^\circ.\quad &\Phi_0(-x)=-\Phi_0(x),\\
+3^\circ.\quad &\Phi_0(-\infty)=-\tfrac12,\quad
+\Phi_0(+\infty)=\tfrac12.
+\end{aligned}
+\]}
+
+Рассмотрим $X\sim N(m,\sigma^2)$. Тогда
+\[
+\begin{aligned}
+ &P\{a\intervalle X\intervalle b\}=\int_a^b f(x)\,dx
+ =\frac{1}{\sqrt{2\pi}\,\sigma}\int_a^b e^{-\frac{(x-m)^2}{2\sigma^2}}\,dx\\
+ &=\reason[9]{t=\dfrac{x-m}{\sigma},\quad x=\sigma t+m,\quad dx=\sigma\,dt\\
+ x=a\ \Rightarrow\ t_a=\dfrac{a-m}{\sigma},\quad
+ x=b\ \Rightarrow\ t_b=\dfrac{b-m}{\sigma}}
+ =\frac{1}{\sqrt{2\pi}}\int_{t_a}^{t_b} e^{-t^2/2}\,dt\\
+ &=\Phi\left(\frac{b-m}{\sigma}\right)-\Phi\left(\frac{a-m}{\sigma}\right)\\
+ &=\reason[3]{\Phi(x)=\tfrac12+\Phi_0(x)}
+ =\Phi_0\left(\frac{b-m}{\sigma}\right)-\Phi_0\left(\frac{a-m}{\sigma}\right).
+\end{aligned}
+\]
+Таким образом, доказали, что если $X\sim N(m,\sigma^2)$, то
+\[
+ P\{a\intervalle X\intervalle b\}
+ =\Phi\left(\frac{b-m}{\sigma}\right)-\Phi\left(\frac{a-m}{\sigma}\right)
+ =\Phi_0\left(\frac{b-m}{\sigma}\right)-\Phi_0\left(\frac{a-m}{\sigma}\right).
+\]
+
+\textbf{Замечание.} Нормальное распределение играет особую роль в теории
+вероятностей и математической статистике. Большинство случайных величин,
+описывающих естественные процессы, протекание которых зависит от большого
+числа случайных факторов, имеют нормальное распределение.
+
+\endgroup
+\sheet{229}
+\heading{Случайные векторы}
+\heading{Функция распределения случайного вектора}
+
+Пусть нам дано $(\Omega,\beta,P)$ — вероятностное пространство.
+$X_1(\omega),\ldots,X_n(\omega)$ — случайные величины, заданные на нём.
+
+\textbf{Определение 2.1.} $n$-мерным случайным вектором называется кортеж
+\[
+ \vec X=(X_1,X_2,\ldots,X_n).
+\]
+$X_i$, $i=\overline{1,n}$, называются координатами случайного вектора $\vec X$.
+
+\beside{.34}{target}{\textbf{Пример 1.} Стрельба по мишени. Пусть произведён
+выстрел по плоской мишени.
+\[
+ \vec r=(X,Y)
+\]
+$X$, $Y$ — координаты точки попадания.}
+
+\textbf{Пример 2.} Больному измеряют температуру, рост, массу, объём лёгких.
+\[
+ \begin{aligned}
+ T&\text{ — температура,}\\
+ H&\text{ — рост,}\\
+ M&\text{ — масса,}\\
+ V&\text{ — объём лёгких.}
+ \end{aligned}
+ \qquad \vec X=(T,H,M,V).
+\]
+
+\textbf{Замечание.} 1. Как правило, при рассмотрении случайного вектора мы будем
+рассматривать случай размерности $n=2$.
+
+\sheet{231}
+\heading{Функция распределения случайного вектора}
+
+2. Реализацию двумерного случайного вектора можно рассматривать как
+случайный эксперимент, в котором на плоскость бросают точку.
+\pictureline{.41}{space}
+
+Закономерность, в соответствии с которой при многократном повторении
+эксперимента точка будет попадать в те или иные области, и задаёт
+закон распределения вероятностей этого случайного вектора.
+
+Как и в случае одномерной случайной величины, этот закон удобно задавать
+с помощью функции распределения.
+
+\textbf{Определение 2.2.} Функцией распределения вероятностей $n$-мерного
+случайного вектора $\vec X=(X_1,X_2,\ldots,X_n)$ называется отображение
+\[
+ F\colon\mathbb R^n\to\mathbb R,
+\]
+определённое условием
+\[
+ F(x_1,x_2,\ldots,x_n)=
+ P\{X_1<x_1,\ X_2<x_2,\ \ldots,\ X_n<x_n\}.
+\]
+
+\sheet{232}
+\heading{Замечание к определению}
+
+1. В определении событие
+\[
+ \{X_1<x_1,\ X_2<x_2,\ldots,\ X_n<x_n\}
+ =\{X_1<x_1\}\cdot\{X_2<x_2\}\cdots\{X_n<x_n\}.
+\]
+
+2. В случае $n=2$ имеем $F(x_1,x_2)=P\{X_1<x_1,\ X_2<x_2\}$.
+
+\beside{.34}{quadrant}{Точка, брошенная на плоскость, находится в определённой области.}
+
+\heading{Свойства двумерной функции распределения}
+
+$1^\circ.\quad 0\le F(x_1,x_2)\le1$.
+
+$2^\circ.$ При фиксированном $x_2$ функция $F(x_1,x_2)$ не убывает по $x_1$.
+
+При фиксированном $x_1$ функция $F(x_1,x_2)$ не убывает по $x_2$.
+
+$3^\circ.\quad\displaystyle\lim_{x_1\to-\infty} F(x_1,x_2)=0,\qquad
+ \lim_{x_2\to-\infty}F(x_1,x_2)=0$.
+
+$4^\circ.\quad\displaystyle\lim_{\substack{x_1\to+\infty\\x_2\to+\infty}}F(x_1,x_2)=1$.
+
+\sheet{233}
+\heading{Свойства двумерной функции распределения}
+
+$5^\circ.\quad\displaystyle\lim_{x_1\to+\infty}F(x_1,x_2)=F_{X_2}(x_2),\qquad
+ \lim_{x_2\to+\infty}F(x_1,x_2)=F_{X_1}(x_1)$.
+
+$F_{X_i}(x_i)$ — функция распределения одномерной случайной величины $X_i$.
+
+$6^\circ.\quad P\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}=$
+\[
+ =F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2).
+\]
+
+$7^\circ.$ При фиксированном $x_2$ функция $F(x_1,x_2)$ является
+непрерывной слева функцией от переменной $x_1$.
+
+При фиксированном $x_1$ — непрерывной слева функцией от переменной $x_2$.
+
+\heading{Доказательства}
+
+$1^\circ.$ Так как функция $F$ — вероятность некоторого события,
+то утверждение справедливо.
+
+$2^\circ.$ Доказательство аналогично одномерному случаю.
+
+$3^\circ.\quad\displaystyle\lim_{x_2\to-\infty}F(x_1,x_2)=0$.
+\[
+ \begin{aligned}
+ F(x_1,x_2)&=P\{X_1<x_1,\ X_2<x_2\},\\
+ \{X_1<x_1,\ X_2<x_2\}&=\{X_1<x_1\}\cdot\{X_2<x_2\}.
+ \end{aligned}
+\]
+При $x_2\to-\infty$ предельное событие $\{X_2<-\infty\}$ невозможно.
+\[
+ \{X_1<x_1\}\cdot\underbrace{\{X_2<-\infty\}}_{\text{невозможное событие}}
+ =\varnothing.
+\]
+$F(x_1,-\infty)=0$, что и требовалось доказать.
+
+\sheet{234}
+\heading{Доказательства свойств 4–6}
+
+$4^\circ.\quad\displaystyle\lim_{\substack{x_1\to+\infty\\x_2\to+\infty}}F(x_1,x_2)=1$.
+\[
+ \{X_1<x_1,\ X_2<x_2\}=\{X_1<x_1\}\cdot\{X_2<x_2\}.
+\]
+\[
+ \underbrace{\{X_1<+\infty\}}_{\text{достоверное}}\cdot
+ \underbrace{\{X_2<+\infty\}}_{\text{достоверное}}
+ \quad\Longrightarrow\quad F(+\infty,+\infty)=1.
+\]
+Что и требовалось доказать.
+
+$5^\circ.\quad\displaystyle\lim_{x_1\to+\infty}F(x_1,x_2)=F_{X_2}(x_2)$.
+\[
+ \{X_1<x_1,\ X_2<x_2\}=\{X_1<x_1\}\cdot\{X_2<x_2\}.
+\]
+\[
+ \underbrace{\{X_1<+\infty\}}_{\text{достоверное}}\cdot\{X_2<x_2\}
+ =\{X_2<x_2\}.
+\]
+\[
+ \begin{aligned}
+ F(+\infty,x_2)&=P\{X_1<+\infty,\ X_2<x_2\}\\
+ &=P\{X_2<x_2\}=F_{X_2}(x_2).
+ \end{aligned}
+\]
+Что и требовалось доказать. Для второго предела доказательство аналогично.
+
+$6^\circ.\quad P\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}=$
+\[
+ =F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2).
+\]
+\beside{.40}{strip}{1. $P\{X_1<x_1,\ a_2\le X_2<b_2\}$.}
+
+\sheet{235}
+\heading{Вероятность попадания в прямоугольник}
+
+\beside{.39}{split-y}{1.
+\[
+ \begin{aligned}
+ &\{X_1<x_1,\ X_2<b_2\}=\\
+ &\quad=\{X_1<x_1,\ a_2\le X_2<b_2\}\\
+ &\qquad+\{X_1<x_1,\ X_2<a_2\}.
+ \end{aligned}
+\]
+События несовместны.}
+
+\[
+ \begin{aligned}
+ P\{X_1<x_1,\ X_2<b_2\}
+ &=P\{X_1<x_1,\ a_2\le X_2<b_2\}\\
+ &\quad+P\{X_1<x_1,\ X_2<a_2\}.
+ \end{aligned}
+\]
+\[
+ P\{X_1<x_1,\ a_2\le X_2<b_2\}=F(x_1,b_2)-F(x_1,a_2).
+\]
+
+\beside{.37}{split-x}{2.
+\[
+ \begin{aligned}
+ &\{X_1<b_1,\ a_2\le X_2<b_2\}=\\
+ &\quad=\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}\\
+ &\qquad+\{X_1<a_1,\ a_2\le X_2<b_2\}.
+ \end{aligned}
+\]
+События несовместны.}
+
+\[
+ \begin{aligned}
+ &P\{X_1<b_1,\ a_2\le X_2<b_2\}=\\
+ &\quad=P\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}
+ +P\{X_1<a_1,\ a_2\le X_2<b_2\}.
+ \end{aligned}
+\]
+
+\[
+ \begin{aligned}
+ P\{X_1<b_1,\ a_2\le X_2<b_2\}&=F(b_1,b_2)-F(b_1,a_2),\\
+ P\{X_1<a_1,\ a_2\le X_2<b_2\}&=F(a_1,b_2)-F(a_1,a_2).
+ \end{aligned}
+\]
+\[
+ \begin{aligned}
+ &P\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}=\\
+ &\qquad=F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2).
+ \end{aligned}
+\]
+\endgroup

@@ -1,0 +1,198 @@
+\begingroup
+\graphicspath{{lecture_06/imgs/}}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\setlength{\parskip}{6pt}
+\large
+\sheet{36}
+{\LARGE\bfseries Лекция \the\lecture. Функция распределения и плотность (07.10.2026)\par}
+\[
+F(x)=\begin{cases}0,& x<0\\\frac14,&0\le x<1\\\frac34,&1<x\le2\\1,&2<x\end{cases}
+\]
+Свойства функции распределения $F$
+
+$1^\circ.\ 0\le F(x)\le1$.
+
+$2^\circ.$ Если $x_1\le x_2$, то $F(x_1)\le F(x_2)$, то есть $F(x)$ — неубывающая функция.
+
+$3^\circ.\ \lim_{x\to-\infty}F(x)=0$\qquad $\displaystyle\lim_{x\to+\infty}F(x)=1$.
+
+$4^\circ.\ P\{x_1\le X<x_2\}=F(x_2)-F(x_1)$
+
+$5^\circ.\ \lim_{x\to x_0-0}F(x)=F(x_0)$, то есть $F(x)$ непрерывна слева.
+
+\textbf{Доказательства}
+
+$1^\circ.\ F(x)\overset{\text{по определению}}=P\{X<x\}\Rightarrow0\le F(x)\le1$.
+
+$2^\circ.$ Так как $x_1\le x_2$, то $\{X<x_1\}\subseteq\{X<x_2\}\Rightarrow$ по свойству вероятности
+$P\{X<x_1\}\le P\{X<x_2\}$.
+\pictureline{.56}{nested}
+$3^\circ.$ а) Рассмотрим последовательность чисел $x_1,x_2,\ldots,x_n,\ldots$, такую что
+
+1) $x_1<x_2<\ldots<x_n<\ldots$, то есть $x_n$ возрастает
+
+2) $\displaystyle\lim_{n\to+\infty}x_n=+\infty$
+
+Рассмотрим последовательность событий $A_n=\{X<x_n\}$, $n\in\mathbb N$.
+
+Очевидно, что $A_1\subseteq A_2\subseteq\ldots\subseteq A_n\subseteq\ldots$. Следовательно, последовательность событий $A_n$ возрастает.
+
+\sheet{37}
+Тогда в соответствии с аксиомой непрерывности
+\[
+\underbrace{\lim_{n\to+\infty}P\{A_n\}}_{\displaystyle\lim_{n\to+\infty}F(x_n)}=
+\underbrace{P\left\{\lim_{n\to+\infty}\sum_{i=1}^n A_i\right\}}_{\text{событие }\{X<+\infty\}}=P\{\underbrace{X<+\infty}_{\text{достоверное}}\}=1
+\]
+$F(x_n)=P\{X<x_n\}=P(A_n)$.
+
+Таким образом, $\displaystyle\lim_{n\to+\infty}F(x_n)=1$.\qquad Цель — $F(x)\xrightarrow[x\to+\infty]{}1$.
+
+а.2) Так как $x_n$, $n\in\mathbb N$ — произвольная бесконечно большая последовательность, то в соответствии с определением предела функции по Гейне заключаем, что $\displaystyle\lim_{x\to+\infty}F(x)=1$, что и требовалось доказать.
+
+б) Равенство $\displaystyle\lim_{x\to-\infty}F(x)=0$ доказывается аналогично.
+
+$4^\circ.$
+\pictureline{.55}{interval}
+$\{X<x_2\}=\underbrace{\{X<x_1\}+\{x_1\le X<x_2\}}_{\text{несовместные}}$
+
+Тогда $P\{X<x_2\}\overset{\text{аксиома сложения}}=P\{X<x_1\}+P\{x_1\le X<x_2\}$.
+
+$F(x_2)=F(x_1)+P\{x_1\le X<x_2\}$,
+
+откуда $P\{x_1\le X<x_2\}=F(x_2)-F(x_1)$
+
+$5^\circ.\ \lim_{x\to x_0-0}F(x)=F(x_0)$
+
+а) Рассмотрим возрастающую последовательность
+
+\sheet{38}
+$x_1<x_2<\ldots<x_n<\ldots$, $\displaystyle\lim_{n\to+\infty}x_n=x_0$.
+
+Обозначим $A_n=\{X<x_n\}$, $n\in\mathbb N$
+
+б) $\displaystyle\lim_{n\to+\infty}F(x_n)=\lim_{n\to+\infty}P\{X<x_n\}=\lim_{n\to+\infty}P\{A_n\}=$
+
+\[
+=\reason{A_1\subseteq A_2\subseteq A_3\subseteq\ldots\ \text{--- неубывающая последовательность}\\
+         \Rightarrow\ \text{аксиома непрерывности}}=
+\]
+\[
+=\underbrace{P\left\{\lim_{n\to+\infty}\sum_{i=1}^n A_i\right\}}_{\text{событие }\{X<x_0\}}=P\{X<x_0\}=F(x_0)
+\]
+в) Мы показали, что $\displaystyle\lim_{n\to+\infty}F(x_n)=F(x_0)$ для любой неубывающей последовательности $x_n$, $n\in\mathbb N$, которая сходится к $x_0$ слева. В соответствии с определением предела функции по Гейне заключаем, что $\displaystyle\lim_{x\to x_0-0}F(x)=F(x_0)$.
+
+\textbf{Замечание.} 1) Можно показать, что любая функция $F(x)$, обладающая свойствами $2^\circ,3^\circ,5^\circ$, является функцией распределения некоторой случайной величины.
+
+2) Функция распределения содержит всю информацию о законе распределения случайной величины.
+\heading{\textcircled{\small 3} Дискретные случайные величины.}
+\textbf{Определение.} Случайная величина называется дискретной, если множество её значений конечно или счётно.
+
+Закон распределения дискретной случайной величины $X$ можно задать с помощью таблицы.
+
+\sheet{39}
+\[
+\begin{array}{|c|c|c|c|c|}\hline X&x_1&x_2&\ldots&x_n\\\hline p&p_1&p_2&\ldots&p_n\\\hline\end{array}
+\]
+где $x_1,\ldots,x_n,\ldots$ — все возможные значения случайной величины,
+\[
+ p_i=P\{X=x_i\},\qquad i=\overline{1,n}.
+\]
+
+\textbf{Замечание.} В силу аксиомы нормировки $\sum p_i=1$.
+
+\textbf{Определение.} Эта таблица называется рядом распределения дискретной случайной величины $X$.
+\heading{\textcircled{\small 4} Непрерывные случайные величины}
+\textbf{Определение.} Случайная величина $X$ называется непрерывной, если существует функция $f:\mathbb R\to\mathbb R$, такая что для любого $x\in\mathbb R$
+\[
+ F(x)=\int_{-\infty}^{x} f(t)\,dt,
+\]
+где $F$ — функция распределения случайной величины $X$.
+
+При этом функцию $f$ называют функцией плотности распределения вероятностей случайной величины $X$.
+
+\textbf{Замечание.} В определении непрерывной случайной величины интеграл вычисляется по области $\{t\in\mathbb R:t\in(-\infty;x]\}$. Для интеграла выбор скобки «)» или «]» значения не имеет.
+\pictureline{.85}{density}
+
+\textbf{Замечание.} 1) Для всех представляющих практический интерес случайных величин плотность $f(x)$ является кусочно-непрерывной функцией. Это означает, что функция распределения, имеющая вид
+
+\sheet{40}
+\[
+ F(x)=\int_{-\infty}^{x}f(t)\,dt,
+\]
+является непрерывной функцией. В каждой точке непрерывности~$f$ по теореме о производной интеграла с переменным верхним пределом
+\[
+ F'(x)=\frac{d}{dx}\int_{-\infty}^{x}f(t)\,dt=f(x).
+\]
+
+2) Таким образом, в точках непрерывности~$f$
+\[
+ F(x)=\int_{-\infty}^{x}f(t)\,dt \quad\Longrightarrow\quad f(x)=F'(x).
+\]
+
+Это означает, что функция плотности, как и функция распределения, содержит всю информацию о законе распределения случайной величины.
+\heading{Свойства непрерывности случайной величины}
+$1^\circ.\ \forall x\quad f(x)\ge0$
+
+$2^\circ.\ P\{x_1\le X<x_2\}=\int_{x_1}^{x_2}f(x)\,dx$
+
+$3^\circ.\ \int_{-\infty}^{+\infty} f(x)\,dx=1$ — условие нормировки
+
+$4^\circ.\ P\{x_0\le X<x_0+\Delta x\}\approx f(x_0)\Delta x$, если $x_0$ — точка непрерывности $f(x)$, а $\Delta x$ мало.
+
+$5^\circ.$ Если $X$ — непрерывная случайная величина, то для любого заданного до эксперимента $x_0$ \quad $P\{X=x_0\}=0$.
+
+\textbf{Доказательство}
+
+$1^\circ.\ f(x)=F'(x)$. Так как $F(x)$ — неубывающая функция, то
+\[
+ F'(x)\ge0\Rightarrow f(x)\ge0.
+\]
+
+\sheet{41}
+$2^\circ.$ По свойству функции распределения
+\[
+\begin{gathered}P(x_1\le X<x_2)=F(x_2)-F(x_1)=\\
+\reason{\text{по формуле Ньютона–Лейбница,}\\
+        \text{так как $F$ — первообразная для $f$}}\\
+=\int_{x_1}^{x_2} f(x)\,dx.\end{gathered}
+\]
+$3^\circ.\ \displaystyle\int_{-\infty}^{+\infty}f(x)\,dx=\lim_{x\to+\infty}F(x)-\lim_{x\to-\infty}F(x)=1-0=1$.
+
+$F$ — первообразная для $f$. Свойства функции распределения.\par Интеграл несобственный. $F(+\infty)-F(-\infty)$.
+
+$4^\circ.\ P\{x_0\le X<x_0+\Delta x\}=F(x_0+\Delta x)-F(x_0)=$
+
+\[
+=\reason{\text{так как $f(x)$ непрерывна в окрестности $x_0$,}\\
+         \text{то воспользуемся теоремой Лагранжа для $F$}}=
+\]
+
+$=F'(\xi)\cdot\Delta x=f(\xi)\Delta x$, где $\xi\in\{x_0,x_0+\Delta x\}$.
+\pictureline{.31}{increment}
+Так как $\Delta x$ «мало», а $f(x)$ непрерывна, то $f(\xi)\approx f(x_0)$.
+
+$5^\circ.\ P\{x_0\le X<x_0+\Delta x\}=F(x_0+\Delta x)-F(x_0)$.
+
+Тогда
+\[
+P\{X=x_0\}=\lim_{\Delta x\to0}\{x_0\le X<x_0+\Delta x\}=\lim_{\Delta x\to0}[F(x_0+\Delta x)-F(x_0)]=
+\]
+
+\[
+=\reason[5]{F(x)\ \text{непрерывна}\Rightarrow\\
+         \lim_{\Delta x\to0}F(x_0+\Delta x)=F(x_0)}=F(x_0)-F(x_0)=0.
+\]
+
+$f$ предполагается кусочно-непрерывной. $\blacksquare$
+\par\endgroup
