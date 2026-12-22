@@ -1,0 +1,211 @@
+\begingroup
+\graphicspath{{seminar_16_regular/imgs/}}
+\large
+\midline{\Large\red{Семинар 16}}
+\midline{\red{19.12.26}}
+\midline{\Large\red{Числовые характеристики}}
+$X$ — дискретная случайная величина.
+\[
+\arr{c||ccc}{\hline X&x_1&\ldots&x_n\\\hline p&p_1&\ldots&p_n\\\hline}
+\]
+Математическое ожидание
+\[ MX=\sum_{i=1}^n x_i p_i \]
+Дисперсия
+\[
+\text{Определение}\qquad DX=\sum_{i=1}^n(x_i-MX)^2\cdot p_i
+\]
+Свойства
+\[ DX=M[X^2]-(MX)^2=\sum_{i=1}^n x_i^2 p_i-(MX)^2\qquad \sigma_X=\sqrt{DX} \]
+\red{Задача}
+\[
+\arr{|c||c|c|c|c|}{\hline X&0&1&2&3\\\hline p&0{,}41&0{,}43&0{,}11&0{,}05\\\hline}
+\]
+\[
+\begin{aligned}
+MX&=0\cdot0{,}41+1\cdot0{,}43+2\cdot0{,}11+3\cdot0{,}05=\\
+&=0{,}43+0{,}22+0{,}15=0{,}65+0{,}15=0{,}8\\[6pt]
+DX&=1\cdot0{,}43+4\cdot0{,}11+9\cdot0{,}05-0{,}64=\\
+&=0{,}43+0{,}44+0{,}45-0{,}64=\\
+&=0{,}43+0{,}45-0{,}2=0{,}43+0{,}25=0{,}68
+\end{aligned}
+\]
+\[\sigma_X=\sqrt{0{,}68}\approx0{,}82\]
+\clearpage
+$X$ — непрерывная случайная величина.
+
+$f(x)$ — плотность распределения
+\[MX=\int_{-\infty}^{+\infty}x\cdot f(x)\,dx\]
+\[DX=\int_{-\infty}^{+\infty}(x-MX)^2 f(x)\,dx\]
+\[DX=\int_{-\infty}^{+\infty}x^2 f(x)\,dx-(MX)^2\]
+\[\sigma_X=\sqrt{DX}\]
+\red{Задача}
+\[
+f(x)=\begin{cases}
+\frac12\cos x,&x\in(-\frac\pi2,\frac\pi2)\\
+0,&x\notin(-\frac\pi2,\frac\pi2)
+\end{cases}
+\]
+\[
+\begin{aligned}
+MX&=\int_{-\infty}^{+\infty}xf(x)\,dx=\\
+&=\int_{-\infty}^{-\pi/2}0\cdot x\,dx+
+\int_{-\pi/2}^{\pi/2}\frac12\cos x\cdot x\,dx+
+\int_{\pi/2}^{+\infty}0\cdot x\,dx=\\
+&=\int_{-\pi/2}^{\pi/2}\frac12\cos x\cdot x\,dx
+\end{aligned}
+\]
+\[
+\left\{\arr{c}{\int u\,dv=uv-\int v\,du\\x=u\quad du=dx\\\cos x\,dx=dv\quad v=\sin x}\right\}
+\]
+\[
+=\frac12\left(\left.x\sin x\right|_{-\pi/2}^{\pi/2}-\int_{-\pi/2}^{\pi/2}\sin x\,dx\right)
+=\left.\frac12(x\sin x+\cos x)\right|_{-\pi/2}^{\pi/2}=
+\]
+\[=\left.\frac12 x\sin x\right|_{-\pi/2}^{\pi/2}=\frac12\left(1\cdot\frac\pi2-\frac\pi2\right)=0\]
+\clearpage
+\[
+DX=\int_{-\infty}^{+\infty}x^2f(x)\,dx-(MX)^2=
+\]
+\[=\frac12\int_{-\pi/2}^{\pi/2}\cos x\cdot x^2\,dx-0=\]
+\[
+=\left|\arr{l}{x^2=u\\\cos x\,dx=dv\\v=\sin x\\2x\,dx=du}\right|=
+\]
+\[=\frac12\left(\left.x^2\sin x\right|_{-\pi/2}^{\pi/2}-\int_{-\pi/2}^{\pi/2}\sin x\cdot2x\,dx\right)=\]
+\[=\left.\frac12 x^2\sin x\right|_{-\pi/2}^{\pi/2}-\int_{-\pi/2}^{\pi/2}\sin x\cdot x\,dx=\]
+\[=\left|\arr{l}{-\sin x\,dx=dv\\v=\cos x\\x=u}\right|=\]
+\[=\left.\left(\frac12 x^2\sin x+x\cos x\right)\right|_{-\pi/2}^{\pi/2}-\int_{-\pi/2}^{\pi/2}\cos x\,dx=\]
+\[=\left.\left(\frac12 x^2\sin x+\underbrace{x\cos x}_{0}-\sin x\right)\right|_{-\pi/2}^{\pi/2}=\]
+\[=\frac12\cdot\frac{\pi^2}4\cdot1-1+\frac12\cdot\frac{\pi^2}4\cdot1-1=\frac{\pi^2}4-2\]
+\[\sigma_X=\sqrt{\frac{\pi^2}4-2}\]
+\clearpage
+\[f(x)=\begin{cases}2x,&x\in(0,1)\\0,&x\notin(0,1)\end{cases}\]
+\[M[X]=\int_{-\infty}^{+\infty}x f(x)\,dx=\int_0^1x\cdot2x\,dx
+=\left.2\frac{x^3}3\right|_0^1=\frac23\]
+\[
+\begin{aligned}
+D[X]&=\int_{-\infty}^{+\infty}x^2f(x)\,dx-(M[X])^2
+=\int_0^1x^2\cdot2x\,dx-\frac49=\\
+&=\left.2\frac{x^4}4\right|_0^1-\frac49=\frac12-\frac49=\frac{9-8}{18}=\frac1{18}
+\end{aligned}
+\]
+\[\sigma_X=\sqrt{D[X]}=\frac1{3\sqrt2}\]
+\midline{\red{Ковариация}}
+\[\operatorname{cov}(X,Y)\]
+\midline{Коэффициент корреляции}
+\[\rho(X,Y)\]
+\midline{Матрица ковариации}
+\[\Sigma=(\operatorname{cov}(X_i,X_j))\]
+\midline{Матрица корреляции}
+\[P=(\rho(X_i,X_j))\]
+\red{Задача}
+
+$(X,Y)$ — дискретный случайный вектор.
+\[
+\text{1) Определение}\quad\operatorname{cov}(X,Y)=\sum_{i,j}(x_i-MX)(y_j-MY)p_{ij}
+\]
+\[
+\text{2) Свойства}\quad\operatorname{cov}(X,Y)=\sum_{i,j}x_i y_j p_{ij}-MX\cdot MY
+\]
+\clearpage
+$(X,Y)$ — непрерывный случайный вектор.
+
+1) Определение
+\[
+\operatorname{cov}(X,Y)=\iint_{\mathbb R^2}(x-MX)(y-MY)f(x,y)\,dx\,dy
+\]
+Свойства
+\[
+\operatorname{cov}(X,Y)=\iint_{\mathbb R^2}x\cdot y\cdot f(x,y)\,dx\,dy-MX\cdot MY
+\]
+\[
+2)\qquad \rho_{XY}=\rho(X,Y)=\frac{\operatorname{cov}(X,Y)}{\sqrt{DX\cdot DY}}
+\]
+\[
+3)\qquad\Sigma=\begin{pmatrix}DX&\operatorname{cov}(X,Y)\\\operatorname{cov}(X,Y)&DY\end{pmatrix}
+\qquad P=\begin{pmatrix}1&\rho_{XY}\\\rho_{XY}&1\end{pmatrix}
+\]
+\bigskip
+\red{Задача из рубежного контроля}
+
+Дан непрерывный случайный вектор
+\[
+f(x,y)=\begin{cases}4xy e^{-x^2-y^2},&x>0,\ y>0\\0,&\text{иначе}\end{cases}
+\]
+\midline{\includegraphics[width=25mm]{graph2.png}}
+Найти
+\[MX,\ MY,\ DX,\ DY,\ \operatorname{cov}(X,Y),\ \rho(X,Y),\ \Sigma,\ P\]
+\clearpage
+1) Ищем маргинальные плотности
+\[
+f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy=
+\begin{cases}\displaystyle\int_0^{+\infty}4xy e^{-x^2-y^2}\,dy,&x>0\\0,&x\le0\end{cases}
+\]
+\[
+=\begin{cases}\displaystyle4x e^{-x^2}\int_0^{+\infty}y e^{-y^2}\,dy
+=2x e^{-x^2}\int_0^{+\infty}e^{-y^2}\,d(y^2),&x>0\\0,&x\le0\end{cases}
+\]
+\[
+=\begin{cases}\left.-2x e^{-x^2}e^{-y^2}\right|_0^{+\infty},&x>0\\0,&x\le0\end{cases}
+=\begin{cases}2x e^{-x^2},&x>0\\0,&x\le0\end{cases}
+\]
+\[
+f_Y(y)=\begin{cases}2y e^{-y^2},&y>0\\0,&y\le0\end{cases}
+\]
+\[
+MX=\int_{-\infty}^{+\infty}xf_X(x)\,dx=\int_0^{+\infty}2x^2 e^{-x^2}\,dx=
+\]
+\[=\left|\arr{l}{x=u\\2x e^{-x^2}\,dx=dv\\v=-e^{-x^2}}\right|=
+\underbrace{\left.-xe^{-x^2}\right|_0^{+\infty}}_{0}
++\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}2\]
+\[\int_{-\infty}^{+\infty}e^{-x^2}\,dx=\sqrt\pi\]
+\[\lim_{b\to+\infty}(-be^{-b^2}+0\cdot e^{-0})=
+\lim_{b\to+\infty}\frac{-b}{e^{b^2}}=
+\lim_{b\to+\infty}\frac{-1}{2be^{b^2}}=0\]
+\[2)\quad MY=\frac{\sqrt\pi}2\]
+\clearpage
+\[3)\quad DX=\int_{-\infty}^{+\infty}x^2f_X(x)\,dx-(MX)^2=
+1-\left(\frac{\sqrt\pi}2\right)^2=\frac{4-\pi}4\]
+\[
+\int_{-\infty}^{+\infty}x^2f_X(x)\,dx=\int_0^{+\infty}x^2\cdot2xe^{-x^2}\,dx=
+\int_0^{+\infty}x^2 e^{-x^2}\,d(x^2)=
+\]
+\[=\left.-x^2e^{-x^2}\right|_0^{+\infty}+\int_0^{+\infty}e^{-x^2}\,d(x^2)
+=\left.-e^{-x^2}\right|_0^{+\infty}=1\]
+\[DY=\frac{4-\pi}4\]
+\[4)\quad\operatorname{cov}(X,Y)=M[XY]-MX\cdot MY\]
+\[M[XY]=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xy f(x,y)\,dx\,dy=
+\int_0^{+\infty}2x^2e^{-x^2}\,dx\cdot\int_0^{+\infty}2y^2e^{-y^2}\,dy=\]
+\[=\int_0^{+\infty}x e^{-x^2}\,d(x^2)\cdot\int_0^{+\infty}y e^{-y^2}\,d(y^2)
+=\frac{\sqrt\pi}2\cdot\frac{\sqrt\pi}2=\frac\pi4\]
+\[\operatorname{cov}(X,Y)=\frac\pi4-\frac\pi4=0\]
+\[5)\quad\rho_{XY}=\rho(X,Y)=\frac{\operatorname{cov}(X,Y)}{\sqrt{DX\cdot DY}}=0\]
+\[6)\quad\Sigma=\begin{pmatrix}\frac{4-\pi}4&0\\0&\frac{4-\pi}4\end{pmatrix}
+\qquad 7)\quad P=\begin{pmatrix}1&0\\0&1\end{pmatrix}\]
+\clearpage
+\[f(x,y)=\begin{cases}Ax^2y,&(x,y)\in D\\0,&(x,y)\notin D\end{cases}
+\qquad D:\quad y=0,\ x=1,\ y=\sqrt x\]
+\midline{\includegraphics[width=32mm]{graph192.png}}
+1) $A$ — ?\qquad 2) $f_X(x),\ f_Y(y)$\qquad 3) $\operatorname{cov}(X,Y)$
+\[1)\quad\iint_D f(x,y)\,dx\,dy=1\quad\text{— условие нормировки}\]
+\[\int_0^1dx\int_0^{\sqrt x}Ax^2y\,dy
+=A\int_0^1x^2\left(\left.\frac{y^2}2\right|_0^{\sqrt x}\right)\,dx=\]
+\[=\frac A2\int_0^1x^3\,dx=\frac A2\left.\frac{x^4}4\right|_0^1
+=\frac A8=1\quad\Rightarrow\quad A=8\]
+\[f(x,y)=\begin{cases}8x^2y,&(x,y)\in D\\0,&\text{иначе}\end{cases}\]
+\[2)\quad f_X(x)=\begin{cases}\displaystyle8x^2\int_0^{\sqrt x}y\,dy,&x\in(0,1)\\0,&x\notin(0,1)\end{cases}
+=\begin{cases}4x^3,&x\in(0,1)\\0,&x\notin(0,1)\end{cases}\]
+\[f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,dx=
+\begin{cases}\displaystyle\int_{y^2}^1 8x^2y\,dx,&y\in(0,1)\\0,&\text{иначе}\end{cases}=\]
+\[=\begin{cases}\left.8y\frac{x^3}3\right|_{y^2}^1,&y\in(0,1)\\0,&\text{иначе}\end{cases}
+=\begin{cases}\frac83(y-y^7),&y\in(0,1)\\0,&\text{иначе}\end{cases}\]
+\clearpage
+\[3)\quad MX=\int_{-\infty}^{+\infty}xf_X(x)\,dx=\int_0^1 4x^3\cdot x\,dx=
+\left.\frac{4x^5}5\right|_0^1=\frac45\]
+\[MY=\int_{-\infty}^{+\infty}yf_Y(y)\,dy=\int_0^1\frac83(y^2-y^8)\,dy=\]
+\[=\left.\frac83\left(\frac{y^3}3-\frac{y^9}9\right)\right|_0^1=
+\frac83\left(\frac13-\frac19\right)=\frac{16}{27}\]
+\[\operatorname{cov}(X,Y)=\iint_{\mathbb R^2}xy f(x,y)\,dx\,dy-MX\cdot MY=\]
+\[=\iint_D8x^3y^2\,dx\,dy-\frac45\cdot\frac{16}{27}
+=\frac{16}{33}-\frac45\cdot\frac{16}{27}
+=\frac{16}{33\cdot45}\]
+\endgroup
