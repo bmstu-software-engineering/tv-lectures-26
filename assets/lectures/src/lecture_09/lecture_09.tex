@@ -1,0 +1,384 @@
+\begingroup
+\graphicspath{{lecture_09/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{50}
+{\LARGE\bfseries\raggedright Лекция \the\lecture. Случайные векторы и независимость (11.11.2026)\par}
+
+Вспомним свойство $5^\circ$.
+\[
+ \lim_{x_2\to+\infty}
+ \underbrace{F(x_1,x_2)}_{\substack{\text{функция распределения}\\\text{вектора }\vec X=(X_1,X_2)}}
+ =F_{X_1}(x_1),
+\]
+\[
+ \lim_{x_1\to+\infty}F(x_1,x_2)=F_{X_2}(x_2).
+\]
+
+\heading{Замечание}
+
+$F(x_1,x_2)$ — функция распределения случайного вектора $(X_1,X_2)$.
+
+$F_{X_i}(x_i)$ — функция распределения случайной величины $X_i$.
+
+1) $F(x_1,x_2)$ называется совместной функцией распределения случайных
+величин $X_1$ и $X_2$.
+
+2) $F_{X_i}(x_i)$ называется частной (маргинальной, одномерной) функцией
+распределения случайной величины $X_i$.
+
+3) Если известна совместная функция распределения $F(x_1,x_2)$, то
+в соответствии со свойством $5^\circ$ можно найти одномерные функции
+распределения, то есть
+\[
+ F(x_1,x_2)\quad\Longrightarrow\quad
+ \begin{cases}F_{X_1}(x_1),\\F_{X_2}(x_2).\end{cases}
+\]
+
+Если знаем по отдельности законы распределения компонент, надо ещё знать,
+как они связаны между собой.
+\[
+ \left.\begin{aligned}F_{X_1}(x_1)\\F_{X_2}(x_2)\end{aligned}\right\}
+ \Longrightarrow F(x_1,x_2)\quad\text{— неверно.}
+\]
+
+4) Обратное неверно. Зная $F_{X_1}(x_1)$ и $F_{X_2}(x_2)$, не всегда можно найти $F(x_1,x_2)$.
+
+Причина в том, что неизвестна связь между $X_1$ и $X_2$.
+\sheet{51}
+
+\heading{\textcircled{\small 2} Дискретные случайные векторы}
+
+\textbf{Определение 2.1.} Случайный вектор $(X_1,\ldots,X_n)$ называется
+дискретным, если каждая из случайных величин $X_i$, $i=\overline{1,n}$,
+является дискретной.
+
+Рассмотрим двумерный случайный вектор $(X,Y)$. Как и в случае одномерной
+дискретной случайной величины, закон распределения вектора $(X,Y)$
+можно задать с использованием таблицы. Для простоты будем считать,
+что $X$ и $Y$ могут принимать конечные множества значений
+\[
+ X\in\{x_1,\ldots,x_m\},\qquad Y\in\{y_1,\ldots,y_n\}.
+\]
+Тогда случайный вектор $(X,Y)$ может принимать значения
+\[
+ (X,Y)\in\{(x_i,y_j):i=\overline{1,m},\ j=\overline{1,n}\}.
+\]
+
+Соответствующая таблица будет иметь вид
+\[
+ \renewcommand{\arraystretch}{1.55}
+ \begin{array}{c|ccccc|c}
+ X\backslash Y & y_1 & \cdots & y_j & \cdots & y_n & p_{X,i}\\\hline
+ x_1 & p_{11} & \cdots & p_{1j} & \cdots & p_{1n} & p_{X,1}\\
+ \vdots & \vdots & & \vdots & & \vdots & \vdots\\
+ x_i & p_{i1} & \cdots & p_{ij} & \cdots & p_{in} & p_{X,i}\\
+ \vdots & \vdots & & \vdots & & \vdots & \vdots\\
+ x_m & p_{m1} & \cdots & p_{mj} & \cdots & p_{mn} & p_{X,m}\\\hline
+ p_{Y,j} & p_{Y,1} & \cdots & p_{Y,j} & \cdots & p_{Y,n} & 1
+ \end{array}
+\]
+где
+\[
+ p_{ij}=P\{(X,Y)=(x_i,y_j)\}=P\bigl\{\{X=x_i\}\cdot\{Y=y_j\}\bigr\}.
+\]
+
+\sheet{52}
+Указанную таблицу принято дополнять строкой для $p_Y$ и столбцом для $p_X$.
+
+В $i$-м элементе столбца для $p_X$ пишут сумму элементов $i$-й строки, то есть
+\[
+ p_{X,i}=\sum_{j=1}^n p_{ij},\qquad p_{Y,j}=\sum_{i=1}^m p_{ij}.
+\]
+Оказывается,
+\begin{equation*}
+ p_{X,i}=P\{X=x_i\},\quad i=\overline{1,m}.\tag{*}
+\end{equation*}
+\[
+ p_{Y,j}=P\{Y=y_j\},\quad j=\overline{1,n}.\tag{**}
+\]
+Докажем $(*)$.
+\[
+ \begin{aligned}
+ P\{X=x_i\}&=P\bigl\{\{(X,Y)=(x_i,y_1)\}+\{(X,Y)=(x_i,y_2)\}\\
+ &\hspace{43mm}{}+\ldots+\{(X,Y)=(x_i,y_n)\}\bigr\}\\
+ &=\reason{\text{все события попарно несовместны}\\
+             \Rightarrow\ \text{аксиома сложения}}\\
+ &=P\{(X,Y)=(x_i,y_1)\}+\ldots+P\{(X,Y)=(x_i,y_n)\}\\
+ &=p_{i1}+\ldots+p_{in}=\sum_{j=1}^n p_{ij}.
+ \end{aligned}
+\]
+
+Доказательство $(**)$ аналогично.
+
+\textbf{Пример.} Симметричную монету подбрасывают два раза.
+$X$ — число выпадений герба. $Y$ — номер броска, при котором герб выпал
+в первый раз. Если герб ни разу не выпал, то $Y=3$.
+
+\begin{minipage}{.45\linewidth}
+\[
+ \renewcommand{\arraystretch}{1.5}
+ \setlength{\arraycolsep}{8pt}\begin{array}{c|ccc|c}
+ X\backslash Y&1&2&3&p_X\\\hline
+ 0&0&0&\tfrac14&\tfrac14\\
+ 1&\tfrac14&\tfrac14&0&\tfrac12\\
+ 2&\tfrac14&0&0&\tfrac14\\\hline
+ p_Y&\tfrac12&\tfrac14&\tfrac14&1
+ \end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.53\linewidth}
+$P\{(X,Y)=(0,1)\}=0$.
+
+$P\{(X,Y)=(0,2)\}=0$.
+
+$P\{(X,Y)=(0,3)\}=$
+
+$=P\{(\text{решка},\text{решка})\}=\tfrac14$.
+
+$P\{(X,Y)=(1,2)\}=$
+
+$=P\{(\text{решка},\text{герб})\}=\tfrac14$.
+\end{minipage}
+
+$p_Y$ — маргинальный закон распределения $Y$.
+
+$p_X$ — маргинальный закон распределения $X$.
+
+\sheet{53}
+\[
+ P\{Y=1\}=\frac12,\qquad P\{X=0\}=\frac14.
+\]
+\heading{\textcircled{\small 3} Непрерывные случайные векторы}
+
+\textbf{Определение 3.1.} Случайный вектор $(X_1,\ldots,X_n)$ называется непрерывным,
+если существует функция $f\colon\mathbb R^n\to\mathbb R$, такая что
+\[
+ F(x_1,\ldots,x_n)=\int_{-\infty}^{x_1}dt_1\ldots
+ \int_{-\infty}^{x_n} f(t_1,\ldots,t_n)\,dt_n,
+\]
+где $F$ — функция распределения случайного вектора $(X_1,\ldots,X_n)$.
+При этом предполагается, что указанный несобственный интеграл сходится
+для всех $(x_1,\ldots,x_n)\in\mathbb R^n$.
+
+Функция $f(x_1,\ldots,x_n)$ называется (совместной) плотностью распределения
+вероятностей случайного вектора $(X_1,\ldots,X_n)$.
+
+\beside{.32}{region}{\textbf{Замечания.} 1) $n=2$, $(X_1,X_2)$.
+\[
+ F(x_1,x_2)=\int_{-\infty}^{x_1}dt_1
+ \int_{-\infty}^{x_2}f(t_1,t_2)\,dt_2.
+\]}
+
+2) В дальнейшем будем предполагать, что совместная плотность
+непрерывна всюду, кроме, быть может, множества меры нуль.
+В двумерном случае это означает, что $f(x_1,x_2)$ непрерывна всюду,
+кроме, быть может, отдельных точек или линий.
+
+3) Для $n=2$ с использованием теоремы о производной интеграла
+с переменным верхним пределом получаем (для точек непрерывности $f(x_1,x_2)$)
+\[
+ f(x_1,x_2)=\frac{\partial^2 F(x_1,x_2)}{\partial x_1\,\partial x_2}.
+\]
+$f\Rightarrow F$ по определению непрерывного случайного вектора.
+
+\sheet{54}
+Для произвольного $n$
+\[
+ f(x_1,\ldots,x_n)=\frac{\partial^n F(x_1,\ldots,x_n)}
+ {\partial x_1\ldots\partial x_n},\qquad F\Rightarrow f.
+\]
+
+4) Таким образом, совместная плотность содержит всю информацию о законе распределения непрерывного случайного вектора.
+При этом закон распределения можно задать как с помощью функции распределения, так и с помощью плотности.
+
+\heading{\raggedright Свойства двумерных непрерывных случайных векторов\\(свойства функции плотности)}
+
+$1^\circ.\quad f(x_1,x_2)\ge0$.
+
+$2^\circ.\quad\displaystyle P\{a_1\le X_1<b_1,\ a_2\le X_2<b_2\}
+ =\int_{a_1}^{b_1}dx_1\int_{a_2}^{b_2}f(x_1,x_2)\,dx_2$.
+
+$3^\circ.\quad\displaystyle\iint_{\mathbb R^2}f(x_1,x_2)\,dx_1\,dx_2=1$
+(условие нормировки).
+
+$4^\circ.\quad P\{x_1\le X_1<x_1+\Delta x_1,\ x_2\le X_2<x_2+\Delta x_2\}
+ \approx f(x_1,x_2)\,\Delta x_1\,\Delta x_2$,
+
+если $(x_1,x_2)$ — точка непрерывности функции $f$, а $\Delta x_1,\Delta x_2$
+малы. Длины сторон малого прямоугольника — $\Delta x_1,\Delta x_2$.
+
+$5^\circ.$ Для любой наперёд заданной точки $(x_1^0,x_2^0)$
+\[
+ P\{(X_1,X_2)=(x_1^0,x_2^0)\}=0,
+\]
+если $(X_1,X_2)$ — непрерывный случайный вектор.
+
+$6^\circ.\quad\displaystyle P\{(X_1,X_2)\in D\}
+ =\iint_D f(x_1,x_2)\,dx_1\,dx_2$.
+
+$7^\circ.\quad\displaystyle f_{X_1}(x_1)=\int_{-\infty}^{+\infty} f(x_1,x_2)\,dx_2,$
+\[
+ f_{X_2}(x_2)=\int_{-\infty}^{+\infty} f(x_1,x_2)\,dx_1,
+\]
+где $f_{X_i}(x_i)$ — частная (маргинальная) плотность распределения
+вероятностей случайной величины $X_i$.
+
+\sheet{55}
+\heading{Доказательство}
+
+$1^\circ$–$5^\circ$ доказываются аналогично одномерному случаю.
+
+$6^\circ$ — обобщение свойства $2^\circ$ на случай произвольной области.
+
+$7^\circ.$ а) Докажем
+$\displaystyle f_{X_1}(x_1)=\int_{-\infty}^{+\infty} f(x_1,x_2)\,dx_2$.
+
+По свойству двумерной функции распределения
+\[
+ F_{X_1}(x_1)=F(x_1,+\infty)
+ \overset{\substack{\text{определение непрерывного}\\\text{случайного вектора}}}{=}
+ \int_{-\infty}^{x_1}dt_1\int_{-\infty}^{+\infty}f(t_1,t_2)\,dt_2.
+\]
+Тогда по теореме о производной интеграла с переменным верхним пределом
+\[
+ f_{X_1}(x_1)=\frac{dF_{X_1}(x_1)}{dx_1}
+ =\int_{-\infty}^{+\infty} f(x_1,t_2)\,dt_2.
+\]
+б) Доказывается аналогично. $\blacksquare$
+
+\textbf{Пример.} Найти одномерные плотности распределения случайных величин
+$X_1$ и $X_2$, если совместная плотность имеет вид
+
+\beside{.32}{square}{\[
+ f(x_1,x_2)=\begin{cases}
+ c\,x_1 x_2,&(x_1,x_2)\in K,\\
+ 0,&\text{иначе},
+ \end{cases}
+\]
+где $K=[0,1]\times[0,1]$ — единичный квадрат.}
+
+\textbf{Решение.} 1) Найти постоянную $c$ из условия нормировки
+\[
+ 1=\iint_{\mathbb R^2}f(x_1,x_2)\,dx_1\,dx_2
+ \overset{\text{аддитивность}}{=}\iint_K f(x_1,x_2)\,dx_1\,dx_2=
+\]
+
+\sheet{56}
+\[
+ =c\int_0^1 dx_1\int_0^1 x_1x_2\,dx_2
+ =c\underbrace{\left(\int_0^1 x_1\,dx_1\right)}_{1/2}
+ \underbrace{\left(\int_0^1 x_2\,dx_2\right)}_{1/2}=\frac c4.
+\]
+
+Таким образом, $\dfrac c4=1\Rightarrow c=4$.
+
+2) Найдём $f_{X_1}(x_1)$.
+\[
+ f_{X_1}(x_1)=\int_{-\infty}^{+\infty}f(x_1,t_2)\,dt_2
+ =\begin{cases}
+ \displaystyle\int_{-\infty}^{+\infty}0\,dt_2,&x_1\notin[0,1],\\[5pt]
+ \displaystyle 4\int_0^1 x_1t_2\,dt_2,&x_1\in[0,1].
+ \end{cases}
+\]
+
+\beside{.35}{slice}{Вне квадрата $f(x_1,x_2)=0$.
+
+$4x_1x_2$ интегрируем от 0 до 1.
+\[
+ f_{X_1}(x_1)=\begin{cases}
+  0,&x_1\notin[0,1],\\
+  2x_1,&x_1\in[0,1].
+ \end{cases}
+\]}
+
+Таким образом,
+\[
+ f_{X_1}(x_1)=\begin{cases}2x_1,&x_1\in[0,1],\\0,&\text{иначе}.\end{cases}
+\]
+\[
+ \int_{-\infty}^{+\infty}f_{X_1}(x_1)\,dx_1
+ =2\int_0^1 x_1\,dx_1=\left.\frac22 x_1^2\right|_0^1=1.
+\]
+
+Аналогично
+\[
+ f_{X_2}(x_2)=\begin{cases}2x_2,&x_2\in[0,1],\\0,&\text{иначе}.\end{cases}
+\]
+
+\sheet{57}
+\heading{\textcircled{\small 4} Независимые случайные величины}
+
+Вспомним, что события $A$ и $B$ называются независимыми, если
+\[
+ P(AB)=P(A)P(B).
+\]
+
+Рассмотрим двумерный дискретный случайный вектор $(X,Y)$.
+Пусть
+\[
+ X\in\{x_1,\ldots,x_m\},\qquad Y\in\{y_1,\ldots,y_n\}.
+\]
+Множество возможных значений этого вектора конечно.
+
+По аналогии с независимостью событий определение независимости
+случайных величин в этом случае удобно сформулировать в виде
+
+$X$ и $Y$ независимы, если для любых возможных значений $x_i$ и $y_j$
+\[
+ P\{X=x_i,\ Y=y_j\}=P\{X=x_i\}\cdot P\{Y=y_j\}.
+\]
+Здесь $i=\overline{1,m}$, $j=\overline{1,n}$.
+
+Посмотрим, что в этом случае можно сказать о совместной функции
+распределения вектора $(X,Y)$.
+
+\sheet{58}
+\heading{Совместная функция распределения}
+
+Пусть $x_1<\ldots<x_m$, $y_1<\ldots<y_n$.
+Обозначим через $k$ число значений $x_i<x$, а через $\ell$ — число значений $y_j<y$.
+\[
+\begin{aligned}
+ &F(x,y)=P\{X<x,\ Y<y\}=\\
+ &\quad=\reason[3]{X,\ Y\text{ — дискретные случайные величины}}\\
+ &\quad=P\{X\in\{x_1,\ldots,x_k\},\ Y\in\{y_1,\ldots,y_\ell\}\}\\
+ &\quad=P\{(X,Y)\in\{(x_i,y_j):i=\overline{1,k},\ j=\overline{1,\ell}\}\}\\
+ &\quad=\reason[5]{\text{события }\{(X,Y)=(x_i,y_j)\}\\\text{попарно несовместны}}
+ =\sum_{i=1}^{k}\sum_{j=1}^{\ell}P\{X=x_i,\ Y=y_j\}\\
+ &\quad=\reason[3]{X,\ Y\text{ независимы}}
+ =\sum_{i=1}^{k}\sum_{j=1}^{\ell}P\{X=x_i\}P\{Y=y_j\}\\
+ &\quad=\left(\sum_{i=1}^{k}P\{X=x_i\}\right)
+ \left(\sum_{j=1}^{\ell}P\{Y=y_j\}\right)\\
+ &\quad=P\{X\in\{x_1,\ldots,x_k\}\}P\{Y\in\{y_1,\ldots,y_\ell\}\}\\
+ &\quad=P\{X<x\}P\{Y<y\}=F_X(x)F_Y(y).
+\end{aligned}
+\]
+
+Таким образом, для произвольных случайных величин $X$ и $Y$ удобно дать следующее определение.
+
+\textbf{Определение 4.1.} Случайные величины $X$ и $Y$ называются независимыми, если
+\[
+ F(x,y)=F_X(x)F_Y(y),
+\]
+где $F$ — совместная функция распределения случайного вектора $(X,Y)$,
+$F_X$, $F_Y$ — маргинальные функции распределения компонент этого вектора.
+\endgroup
