@@ -1,0 +1,298 @@
+\begingroup
+\graphicspath{{lecture_13/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{261}
+{\LARGE\bfseries Лекция \the\lecture\par}
+\heading{\textcircled{\small 2} Дисперсия}
+
+\textbf{Определение 6.4.} Дисперсией случайной величины $X$ называется число
+\[
+ \boxed{DX=M\bigl[(X-m)^2\bigr],}
+\]
+где $m=MX$ — математическое ожидание случайной величины $X$.
+
+\textbf{Замечание 1.}
+
+1) $X$ — дискретная случайная величина.
+\[
+ DX=\sum_{i\in I}(x_i-m)^2p_i,\qquad p_i=P\{X=x_i\}.
+\]
+2) $X$ — непрерывная случайная величина.
+\[
+ DX=\int_{-\infty}^{+\infty}(x-m)^2f(x)\,dx,
+\]
+где $f(x)$ — плотность распределения случайной величины $X$.
+
+\textbf{Замечание 2. Механический смысл дисперсии.}
+Дисперсия является моментом инерции относительно точки $m$.
+Чем больше дисперсия, тем больше разброс.
+\pictureline{.52}{spread}
+
+\textbf{Пример 6.1.} $X\sim B(1,p)$, $q=1-p$, $MX=p$.
+\[
+ \renewcommand{\arraystretch}{1.25}
+ \begin{array}{c|cc}
+ X&0&1\\\hline
+ P&q&p
+ \end{array}
+ \qquad
+ \begin{aligned}
+ DX&=(0-p)^2q+(1-p)^2p\\
+ &=p^2q+q^2p=pq(p+q)=pq.
+ \end{aligned}
+\]
+
+\sheet{262}
+\heading{Свойства дисперсии}
+
+$1^\circ.$ Для любой случайной величины $X$ $DX\ge0$.
+
+$2^\circ.$ Если $P\{X=x_0\}=1$, то $DX=0$.
+
+$3^\circ.\quad D[aX+b]=a^2DX$.
+
+$4^\circ.\quad DX=M[X^2]-(MX)^2$.
+
+$5^\circ.$ Если $X_1$ и $X_2$ — независимые случайные величины, то
+\[
+ D[X_1+X_2]=DX_1+DX_2.
+\]
+
+\heading{Доказательства}
+
+$1^\circ.\quad DX=MY$, где $Y=(X-m)^2\ge0 \Rightarrow MY\ge0$. Что и требовалось доказать.
+
+$2^\circ.$
+\[
+ \begin{array}{c|c}X&x_0\\\hline P&1\end{array}
+ \qquad DX=(x_0-x_0)^2\cdot1=0\cdot1=0.\quad\text{Что и требовалось доказать.}
+\]
+
+$3^\circ.$
+\[
+\begin{aligned}
+ D[aX+b]&=\reason[2]{\text{по определению}}=M\bigl[(aX+b-M[aX+b])^2\bigr]\\
+ &=M\bigl[(aX+b-aM[X]-b)^2\bigr]\\
+ &=M\bigl[a^2(X-M[X])^2\bigr]\\
+ &=a^2M\bigl[(X-M[X])^2\bigr]=a^2DX.\quad\text{Что и требовалось доказать.}
+\end{aligned}
+\]
+
+$4^\circ.\quad DX=M[X^2]-(MX)^2$.
+\[
+\begin{aligned}
+ DX&=\reason[2]{\text{по определению}}=M\bigl[(X-MX)^2\bigr]\\ &=\reason[3]{m=MX}=M\bigl[(X-m)^2\bigr]\\
+ &=M[X^2-2mX+m^2]=M[X^2]-2mMX+m^2\\
+ &=M[X^2]-2m^2+m^2=M[X^2]-m^2=M[X^2]-(MX)^2.\\ &\text{Что и требовалось доказать.}
+\end{aligned}
+\]
+
+\sheet{263}
+
+$5^\circ.\quad m_1=MX_1,\quad m_2=MX_2$.
+\[
+\begin{aligned}
+ &D[X_1+X_2]=M\bigl[(X_1+X_2-M[X_1+X_2])^2\bigr]\\
+ &\quad=M\bigl[(X_1+X_2-m_1-m_2)^2\bigr]\\
+ &\quad=M\bigl[((X_1-m_1)+(X_2-m_2))^2\bigr]\\
+ &\quad=M\bigl[(X_1-m_1)^2+2(X_1-m_1)(X_2-m_2)+(X_2-m_2)^2\bigr]\\
+ &\quad=M[(X_1-m_1)^2]+M[(X_2-m_2)^2]\\
+ &\qquad{}+\underbrace{2M[(X_1-m_1)(X_2-m_2)]}_{0}\\
+ &\quad=DX_1+DX_2,
+\end{aligned}
+\]
+так как
+\[
+\begin{aligned}
+ &M[(X_1-m_1)(X_2-m_2)]\\
+ &\quad=M[X_1X_2-m_1X_2-m_2X_1+m_1m_2]\\
+ &\quad=M[X_1X_2]-m_1MX_2-m_2MX_1+m_1m_2\\
+ &\quad=(MX_1)(MX_2)-m_1m_2-m_2m_1+m_1m_2\\
+ &\quad=m_1m_2-m_1m_2=0.
+\end{aligned}
+\]
+Что и требовалось доказать.
+
+\textbf{Замечание.}
+
+1) Можно показать, что утверждение, обратное свойству $2^\circ$, также справедливо
+\[
+ DX=0\quad\Longrightarrow\quad P\{X=x_0\}=1
+.
+\]
+2) Свойство $5^\circ$ справедливо для любого числа попарно независимых случайных величин $X_1,\ldots,X_n$.
+\[
+ D[X_1+\ldots+X_n]=DX_1+\ldots+DX_n.
+\]
+
+\sheet{264}
+
+3) $DX$ имеет размерность квадрата случайной величины $X$, что не очень удобно, поэтому наряду с $DX$ рассматривают величину
+\[
+ \sigma_X=\sqrt{DX}
+\]
+— среднее квадратическое отклонение случайной величины $X$.
+
+\heading{\raggedright\textcircled{\small 3} Математическое ожидание и дисперсия основных случайных величин}
+
+\heading{I. Биномиальная случайная величина}
+
+$X\sim B(n,p)$, $q=1-p$ — вероятность неудачи.
+\[
+ P\{X=k\}=C_n^k p^k q^{n-k},\qquad k=0,1,\ldots,n.
+\]
+\[
+ X=\sum_{i=1}^n X_i,
+\]
+где $X_i$ — случайная величина, соответствующая каждому опыту.
+\[
+ X_i=\begin{cases}
+ 1,&\text{успех в }i\text{-м опыте},\\
+ 0,&\text{неудача в }i\text{-м опыте}.
+ \end{cases}
+\]
+$X_i\sim B(1,p)$.
+
+$X_i$ попарно независимы (по определению схемы Бернулли).
+\[
+ MX=M\left[\sum_{i=1}^n X_i\right]
+ =\reason[2]{\text{свойство }3^\circ}=\sum_{i=1}^n M[X_i]=\sum_{i=1}^n p=np.
+\]
+\[
+ DX=D\left[\sum_{i=1}^n X_i\right]
+ =\sum_{i=1}^n D[X_i]=\sum_{i=1}^n pq=npq.
+\]
+\[
+ X\sim B(n,p)\quad\Rightarrow\quad\boxed{MX=np,\qquad DX=npq,\qquad \sigma_X=\sqrt{npq}.}
+\]
+
+\sheet{265}
+\heading{II. Распределение Пуассона}
+
+$X\sim\Pi(\lambda)$ — Пуассоновская случайная величина.
+\[
+ P\{X=k\}=\frac{\lambda^k e^{-\lambda}}{k!},\qquad k=0,1,\ldots
+\]
+\[
+\begin{aligned}
+ MX&=\sum_{k=0}^{+\infty}kp_k
+ =\sum_{k=0}^{+\infty}k\cdot\frac{\lambda^k e^{-\lambda}}{k!}
+ =\sum_{k=1}^{+\infty}\frac{k\lambda^k e^{-\lambda}}{k!}\\
+ &=e^{-\lambda}\sum_{k=1}^{+\infty}\frac{\lambda^k}{(k-1)!}
+ =\lambda e^{-\lambda}\sum_{k=1}^{+\infty}\frac{\lambda^{k-1}}{(k-1)!}
+ =\reason[2]{i=k-1}
+ =\lambda e^{-\lambda}\sum_{i=0}^{+\infty}\frac{\lambda^i}{i!}\\
+ &=\reason[5]{\text{ряд Маклорена}\quad e^x=\displaystyle\sum_{n=0}^{+\infty}\frac{x^n}{n!}}
+ =\lambda e^{-\lambda}e^\lambda=\lambda.
+\end{aligned}
+\]
+\[
+ DX=M[X^2]-(MX)^2=\lambda.
+\]
+\[
+\begin{aligned}
+ M[X^2]&=\sum_{k=0}^{+\infty}\frac{k^2\lambda^k e^{-\lambda}}{k!}
+ =\sum_{k=1}^{+\infty}\frac{k\lambda^k e^{-\lambda}}{(k-1)!}
+ =\lambda e^{-\lambda}\sum_{k=1}^{+\infty}\frac{k\lambda^{k-1}}{(k-1)!}\\
+ &=\reason[2]{i=k-1}
+ =\lambda e^{-\lambda}\sum_{i=0}^{+\infty}\frac{(i+1)\lambda^i}{i!}\\
+ &=\reason[4]{\text{абсолютно сходящийся ряд можно}\\\text{разбить на сумму рядов}}\\
+ &=\lambda e^{-\lambda}\left(\sum_{i=0}^{+\infty}\frac{i\lambda^i}{i!}+
+ \sum_{i=0}^{+\infty}\frac{\lambda^i}{i!}\right)
+ =\lambda e^{-\lambda}\left(\sum_{i=1}^{+\infty}\frac{i\lambda^i}{i!}+e^\lambda\right)\\
+ &=\lambda e^{-\lambda}\left(\sum_{i=1}^{+\infty}\frac{\lambda^i}{(i-1)!}+e^\lambda\right)
+ =\reason[2]{p=i-1}
+ =\lambda e^{-\lambda}\left(\sum_{p=0}^{+\infty}\frac{\lambda^{p+1}}{p!}+e^\lambda\right)\\
+ &=\lambda e^{-\lambda}(\lambda e^\lambda+e^\lambda)=\lambda^2+\lambda.
+\end{aligned}
+\]
+\[
+ DX=\lambda^2+\lambda-\lambda^2=\lambda.
+\]
+\[
+ X\sim\Pi(\lambda)\quad\Rightarrow\quad
+ \boxed{MX=\lambda,\qquad DX=\lambda,\qquad \sigma_X=\sqrt{\lambda}.}
+\]
+
+\sheet{266}
+\heading{III. Геометрическое распределение}
+
+\[
+ P\{X=k\}=q^k p,\qquad k=0,1,2,\ldots
+\]
+\[
+\begin{aligned}
+ MX&=\sum_{k=0}^{+\infty}kq^kp
+ =p\sum_{k=0}^{+\infty}kq^k
+ =pq\sum_{k=1}^{+\infty}kq^{k-1}\\
+ &=pq\overbrace{\left(\sum_{k=0}^{+\infty}q^k\right)'}^{\text{производная}}\\
+ &=\reason[5]{\text{это убывающая геометрическая прогрессия}\quad\dfrac{b}{1-q}}\\
+ &=pq\left(\frac1{1-q}\right)'
+ \quad\text{(сумма убывающей геометрической прогрессии)}\\
+ &=pq\cdot\frac1{(1-q)^2}=pq\cdot\frac1{p^2}=\frac qp.
+\end{aligned}
+\]
+Можно доказать, что
+\[
+ DX=\frac q{p^2}.
+\]
+
+\sheet{267}
+\heading{IV. Равномерное распределение}
+
+\beside{.27}{uniform}{$X\sim R(a,b)$
+\[
+ f(x)=\begin{cases}
+ \dfrac1{b-a},&x\in(a,b),\\[5pt]
+ 0,&x\notin(a,b).
+ \end{cases}
+\]}
+
+\[
+\begin{aligned}
+ MX&=\int_{-\infty}^{+\infty}xf(x)\,dx
+ =\int_a^b x\cdot\frac1{b-a}\,dx
+ =\left.\frac1{b-a}\cdot\frac{x^2}{2}\right|_a^b\\
+ &=\frac1{2(b-a)}(b^2-a^2)
+ =\frac{(b-a)(b+a)}{2(b-a)}=\frac{a+b}{2}.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+ DX&=\int_{-\infty}^{+\infty}(x-MX)^2f(x)\,dx\\
+ &=\int_a^b\left(x-\frac{a+b}{2}\right)^2\frac1{b-a}\,dx\\
+ &=\left.\frac1{b-a}\cdot\frac{\left(x-\frac{a+b}{2}\right)^3}{3}\right|_a^b\\
+ &=\frac1{3(b-a)}\left[
+ \left(b-\frac{a+b}{2}\right)^3-\left(a-\frac{a+b}{2}\right)^3\right]\\
+ &=\frac1{3(b-a)}\left[
+ \left(\frac{b-a}{2}\right)^3-\left(\frac{a-b}{2}\right)^3\right]\\
+ &=\frac1{3(b-a)}\cdot\frac{2(b-a)^3}{8}
+ =\frac{(b-a)^2}{12}.
+\end{aligned}
+\]
+Если $X\sim R(a,b)$, то
+\[
+ \boxed{MX=\frac{a+b}{2},\qquad DX=\frac{(b-a)^2}{12},
+ \qquad \sigma_X=\frac{b-a}{2\sqrt3}.}
+\]
+\endgroup
