@@ -16,10 +16,10 @@
 \large
 \newcommand{\cov}{\operatorname{cov}}
 \sheet{268}
-{\LARGE\bfseries\raggedright Лекция \the\lecture. Моменты и ковариация (16.12.2026)\par}
-\heading{V. Экспоненциальное распределение}
+{\LARGE\bfseries Лекция \the\lecture\quad 16.12.26\par}
+\heading{V. Экспоненциальный закон распределения}
 
-Пусть $X\sim\operatorname{Exp}(\lambda)$, $\lambda>0$. Тогда
+$X\sim\operatorname{Exp}(\lambda)$
 \[
  f(x)=\begin{cases}
  \lambda e^{-\lambda x},&x>0,\\
@@ -27,7 +27,6 @@
  \end{cases}
 \]
 
-\textbf{Математическое ожидание.}
 \[
 \begin{aligned}
  MX&=\int_{-\infty}^{+\infty}xf(x)\,dx
@@ -40,60 +39,67 @@
 \end{aligned}
 \]
 
-\textbf{Дисперсия.}
 \[
 \begin{aligned}
  DX&=\int_{-\infty}^{+\infty}(x-MX)^2 f(x)\,dx\\
  &=\int_0^{+\infty}\left(x-\frac1\lambda\right)^2
  \lambda e^{-\lambda x}\,dx\\
- &=\reason[4]{\text{два раза интегрируем по частям}}
+ &=\reason[4]{\text{два раза интегрировать по частям}}
  =\frac1{\lambda^2}.
 \end{aligned}
 \]
 
 Если $X\sim\operatorname{Exp}(\lambda)$, то
 \[
- \boxed{MX=\frac1\lambda,\qquad DX=\frac1{\lambda^2},\qquad
- \sigma_X=\frac1\lambda.}
+ MX=\frac1\lambda,\qquad DX=\frac1{\lambda^2},\qquad
+ \sigma_X=\frac1\lambda.
 \]
 
 \sheet{269}
-\heading{VI. Нормальное распределение}
+\heading{VI. Нормальный закон распределения}
 
-Пусть $X\sim N(m,\sigma^2)$, $\sigma>0$.
+$X\sim N(m,\sigma^2)$
 \[
  f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}
  e^{-\frac{(x-m)^2}{2\sigma^2}}.
 \]
 \[
 \begin{aligned}
- MX&=\int_{-\infty}^{+\infty}x\cdot\frac{1}{\sqrt{2\pi}\,\sigma}
+ MX&=\int_{-\infty}^{+\infty}xf(x)\,dx
+ =\int_{-\infty}^{+\infty}x\cdot\frac{1}{\sqrt{2\pi}\,\sigma}
  e^{-\frac{(x-m)^2}{2\sigma^2}}\,dx\\
- &=\reason[5]{y=\dfrac{x-m}{\sigma},\quad x=m+\sigma y,\quad dx=\sigma\,dy}\\
+ &=\reason[4]{y=\dfrac{x-m}{\sigma},\quad x=m+y\sigma,\quad dx=\sigma\,dy}\\
  &=\frac{1}{\sqrt{2\pi}\,\sigma}\int_{-\infty}^{+\infty}
- (m+\sigma y)e^{-y^2/2}\,\sigma\,dy\\
+ (y\sigma+m)e^{-y^2/2}\,\sigma\,dy\\
  &=\frac{\sigma}{\sqrt{2\pi}}\underbrace{\int_{-\infty}^{+\infty}
- ye^{-y^2/2}\,dy}_{0\ \text{в силу нечётности}}
+ ye^{-y^2/2}\,dy}_{0}
  +\frac{m}{\sqrt{2\pi}}\underbrace{\int_{-\infty}^{+\infty}
- e^{-y^2/2}\,dy}_{\sqrt{2\pi}}\\
+ e^{-y^2/2}\,dy}_{\text{интеграл Пуассона}}\\
+ &=\reason[4]{f(y)=ye^{-y^2/2}\text{ нечётная}\\
+ \Rightarrow\text{ первый интеграл }=0}
+ \quad\reason[6]{\int_{-\infty}^{+\infty}e^{-x^2}\,dx=\sqrt\pi\\
+ \int_{-\infty}^{+\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}}\\
  &=\frac{m}{\sqrt{2\pi}}\cdot\sqrt{2\pi}=m.
 \end{aligned}
 \]
 \[
 \begin{aligned}
- DX&=\int_{-\infty}^{+\infty}(x-m)^2\cdot\frac{1}{\sqrt{2\pi}\,\sigma}
+ DX&=\int_{-\infty}^{+\infty}(x-MX)^2f(x)\,dx\\
+ &=\int_{-\infty}^{+\infty}(x-m)^2\cdot\frac{1}{\sqrt{2\pi}\,\sigma}
  e^{-\frac{(x-m)^2}{2\sigma^2}}\,dx\\
- &=\reason[5]{y=\dfrac{x-m}{\sigma},\quad dx=\sigma\,dy}
- =\frac{\sigma^2}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}y^2e^{-y^2/2}\,dy\\
+ &=\reason[4]{y=\dfrac{x-m}{\sigma},\quad dx=\sigma\,dy}
+ =\int_{-\infty}^{+\infty}y^2\sigma^2\cdot
+ \frac{1}{\sqrt{2\pi}\,\sigma}e^{-y^2/2}\,\sigma\,dy\\
  &=-\frac{\sigma^2}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}y\,d(e^{-y^2/2})\\
- &=-\left.\frac{\sigma^2}{\sqrt{2\pi}}ye^{-y^2/2}\right|_{-\infty}^{+\infty}
- +\frac{\sigma^2}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-y^2/2}\,dy\\
+ &=-\frac{\sigma^2}{\sqrt{2\pi}}
+ \underbrace{\left.ye^{-y^2/2}\right|_{-\infty}^{+\infty}}_{0\ \text{(экспонента растёт быстрее)}}
+ +\frac{\sigma^2}{\sqrt{2\pi}}\underbrace{\int_{-\infty}^{+\infty}e^{-y^2/2}\,dy}_{\text{интеграл Пуассона}}\\
  &=\frac{\sigma^2}{\sqrt{2\pi}}\cdot\sqrt{2\pi}=\sigma^2.
 \end{aligned}
 \]
 Если $X\sim N(m,\sigma^2)$, то
 \[
- \boxed{MX=m,\qquad DX=\sigma^2,\qquad \sigma_X=\sigma.}
+ MX=m,\qquad DX=\sigma^2,\qquad \sigma_X=\sigma.
 \]
 
 \sheet{270}
@@ -107,12 +113,12 @@
  m_k=M[X^k].
 \]
 
-\textbf{Определение.} Центральным моментом $k$-го порядка случайной величины $X$ называется число
+\textbf{Определение.} Центральным моментом ($k$-м центральным моментом) случайной величины $X$ называется число
 \[
  \mathring m_k=M\bigl[(X-MX)^k\bigr].
 \]
 
-\heading{Замечания}
+\textbf{Замечание.}
 
 1) Если $X$ — дискретная случайная величина, то
 \[
@@ -128,15 +134,10 @@
  \end{aligned}
 \]
 
-3) Первый начальный момент — математическое ожидание
+3) $m_1$ — математическое ожидание.
 \[
- m_1=MX.
+ m_1=MX,\qquad \mathring m_1=0\quad\text{(доказательство самостоятельно).}
 \]
-Первый центральный момент равен нулю
-\[
- \mathring m_1=0\qquad\text{(доказать самостоятельно).}
-\]
-Второй центральный момент — дисперсия
 \[
  \mathring m_2=DX.
 \]
@@ -159,20 +160,18 @@
  m_1=MX,\qquad m_2=MY.
 \]
 
-\heading{Замечания}
+\textbf{Замечания.}
 
 1) Пусть $(X,Y)$ — дискретный случайный вектор. Тогда
 \[
- \cov(X,Y)=\sum_i\sum_j(x_i-m_1)(y_j-m_2)\,p_{ij},
+ \cov(X,Y)=\sum_{i,j}(x_i-m_1)(y_j-m_2)\,p_{ij}.
 \]
-где $p_{ij}=P\{X=x_i,\ Y=y_j\}$.
 
 2) Пусть $(X,Y)$ — непрерывный случайный вектор. Тогда
 \[
  \cov(X,Y)=\iint_{\mathbb R^2}
- (x-m_1)(y-m_2)f(x,y)\,dx\,dy,
+ (x-m_1)(y-m_2)f(x,y)\,dx\,dy.
 \]
-где $f(x,y)$ — совместная плотность распределения случайных величин $X$ и $Y$.
 % END: covariance
 
 \sheet{272}
@@ -192,7 +191,7 @@ $4^\circ.\quad\cov(a_1X+a_2,b_1Y+b_2)=a_1b_1\cov(X,Y)$.
 
 $5^\circ.\quad |\cov(X,Y)|\le\sqrt{DX\cdot DY}$.
 
-При $DX>0$ равенство достигается тогда и только тогда, когда $X$ и $Y$ связаны линейной зависимостью
+Причём $|\cov(X,Y)|=\sqrt{DX\cdot DY}\ \Longleftrightarrow$ $X$ и $Y$ связаны линейной зависимостью
 \[
  Y=aX+b.
 \]
@@ -200,9 +199,9 @@ $5^\circ.\quad |\cov(X,Y)|\le\sqrt{DX\cdot DY}$.
 $6^\circ.\quad\cov(X,Y)=M[XY]-(MX)(MY)$.
 % END: covariance-properties
 
-\heading{Доказательство}
+\textbf{Доказательство.}
 
-Пусть $m_1=MX$, $m_2=MY$.
+$m_1=MX$, $m_2=MY$.
 
 $1^\circ.$
 \[
@@ -223,7 +222,7 @@ $2^\circ.$
 
 \sheet{273}
 
-$3^\circ.$ Пусть $X$ и $Y$ — независимые случайные величины. Тогда
+$3^\circ.$ $X$, $Y$ — независимые случайные величины.
 \[
  \begin{aligned}
  \cov(X,Y)&=M[(X-m_1)(Y-m_2)]\\
@@ -232,22 +231,23 @@ $3^\circ.$ Пусть $X$ и $Y$ — независимые случайные �
  \end{aligned}
 \]
 
-$4^\circ.$ Так как
+$4^\circ.$
 \[
  M[a_1X+a_2]=a_1m_1+a_2,\qquad
  M[b_1Y+b_2]=b_1m_2+b_2,
 \]
-то
 \[
  \begin{aligned}
- &\cov(a_1X+a_2,b_1Y+b_2)\\
+ &\Rightarrow\quad\cov(a_1X+a_2,b_1Y+b_2)\\
  &\quad=M\bigl[(a_1X+a_2-a_1m_1-a_2)(b_1Y+b_2-b_1m_2-b_2)\bigr]\\
  &\quad=M\bigl[a_1(X-m_1)b_1(Y-m_2)\bigr]\\
  &\quad=a_1b_1M[(X-m_1)(Y-m_2)]=a_1b_1\cov(X,Y).
  \end{aligned}
 \]
 
-$5^\circ.$ Рассмотрим случайную величину $Z(t)=tX-Y$, где $t\in\mathbb R$.
+$5^\circ.$ $Z(t)=tX-Y$, где $t\in\mathbb R$, — случайная величина.
+
+1)
 \[
  \begin{aligned}
  D[Z(t)]&=D[tX-Y]\\
@@ -256,40 +256,26 @@ $5^\circ.$ Рассмотрим случайную величину $Z(t)=tX-Y$,
  \end{aligned}
 \]
 
-Так как $D[Z(t)]\ge0$ при всех $t\in\mathbb R$, то при $DX>0$ квадратный трёхчлен в правой части имеет неположительный дискриминант
+Так как $D[Z(t)]\ge0$ всегда, то квадратный трёхчлен правой части имеет неположительный дискриминант.
 \[
- \Delta=4\cov^2(X,Y)-4DX\cdot DY\le0.
+ 4\cov^2(X,Y)-4DX\cdot DY\le0.
 \]
-Отсюда
 \[
- \cov^2(X,Y)\le DX\cdot DY,\qquad
- \boxed{|\cov(X,Y)|\le\sqrt{DX\cdot DY}.}
+ \cov^2(X,Y)\le DX\cdot DY,
+\]
+\[
+ |\cov(X,Y)|\le\sqrt{DX\cdot DY}.
 \]
 
 \sheet{274}
 
-Пусть $DX>0$ и
+2) Пусть $|\cov(X,Y)|=\sqrt{DX\cdot DY}$ $\Rightarrow$ дискриминант равен нулю $\Rightarrow$ квадратный трёхчлен имеет корень, притом только один.
 \[
- |\cov(X,Y)|=\sqrt{DX\cdot DY}.
+ t=a\ \Rightarrow\ Z(a)=aX-Y\ \Rightarrow\ D[Z(a)]=0
 \]
-Тогда дискриминант равен нулю. Квадратный трёхчлен
+$\Rightarrow$ случайная величина принимает единственное значение $(-b)$.
 \[
- t^2DX-2t\cov(X,Y)+DY
-\]
-имеет только один корень. Обозначим его через $a$.
-
-При $t=a$ имеем
-\[
- Z(a)=aX-Y,\qquad D[Z(a)]=0.
-\]
-
-Следовательно, случайная величина $Z(a)$ принимает единственное значение $-b$ с вероятностью единица.
-\[
- Z(a)=aX-Y=-b.
-\]
-Отсюда
-\[
- \boxed{Y=aX+b.}
+ Z(a)=aX-Y=-b\ \Rightarrow\ Y=aX+b.
 \]
 
 \endgroup
