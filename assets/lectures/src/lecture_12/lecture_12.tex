@@ -1,0 +1,393 @@
+\begingroup
+\graphicspath{{lecture_12/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{72}
+{\LARGE\bfseries Лекция \the\lecture\ (02.12.2026)\par}
+
+Найдём плотность распределения случайной величины
+\[
+ Y=\sqrt{X_1^2+X_2^2}.
+\]
+\textbf{Решение.}
+\beside{.29}{cone}{
+\[
+ F_Y(y)=\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2,
+\]
+где $D(y)=\{(x_1,x_2):\varphi(x_1,x_2)<y\}$,
+\[
+ \begin{cases}
+ \varphi(x_1,x_2)=\sqrt{x_1^2+x_2^2},\\
+ (X_1,X_2)\sim R(K).
+ \end{cases}
+\]}
+
+\textbf{Разбор случаев.}
+
+1) $y\le0$.
+\[
+ D(y)=\varnothing\quad\Rightarrow\quad F_Y(y)=0.
+\]
+
+2) $0<y\le R$.
+\[
+ \begin{aligned}
+ D(y)&=\{(x_1,x_2):\sqrt{x_1^2+x_2^2}<y\}\\
+ &=\{(x_1,x_2):x_1^2+x_2^2<y^2\}\quad\text{— круг радиуса }y.
+ \end{aligned}
+\]
+\[
+ \begin{aligned}
+ F_Y(y)&=\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2
+ =\reason[3]{D(y)\subseteq K}
+ =\iint_{D(y)}\frac{1}{\pi R^2}\,dx_1\,dx_2\\
+ &=\frac{1}{\pi R^2}\cdot\text{Площадь}\bigl(D(y)\bigr)
+ =\frac{\pi y^2}{\pi R^2}=\frac{y^2}{R^2}.
+ \end{aligned}
+\]
+\beside{.21}{circles}{3) $y>R$.
+\[
+ \begin{aligned}
+ F_Y(y)&=\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2
+ =\reason[4]{f(x_1,x_2)=0\\\text{вне }K}\\
+ &=\iint_K\frac{1}{\pi R^2}\,dx_1\,dx_2=1.
+ \end{aligned}
+\]}
+
+\sheet{73}
+
+Итого
+\[
+ F_Y(y)=\begin{cases}
+ 0,&y\le0,\\[2pt]
+ \dfrac{y^2}{R^2},&0<y\le R,\\[4pt]
+ 1,&y>R.
+ \end{cases}
+\]
+Функция плотности
+\[
+ f_Y(y)=[F_Y(y)]'=\begin{cases}
+ 0,&y<0,\\[2pt]
+ \dfrac{2y}{R^2},&0<y<R,\\[4pt]
+ 0,&y>R
+ \end{cases}
+ =\begin{cases}
+ \dfrac{2y}{R^2},&y\in(0,R),\\[5pt]
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+
+\heading{\textcircled{\small 3} Формула свёртки}
+\textbf{Теорема.} Пусть
+
+1) $(X_1,X_2)$ — непрерывный случайный вектор,
+
+2) $X_1$, $X_2$ — независимые случайные величины,
+
+3) $Y=X_1+X_2$.
+
+Тогда
+\[
+ f_Y(y)=\int_{-\infty}^{+\infty} f_{X_1}(x)f_{X_2}(y-x)\,dx
+ \quad\text{— формула свёртки.}
+\]
+
+\textbf{Доказательство.}
+\[
+ \begin{aligned}
+ F_Y(y)&=\reason[3]{\text{по определению функции распределения}}
+ =P\{Y<y\}\\
+ &=P\{X_1+X_2<y\}=P\{(X_1,X_2)\in D(y)\}\\
+ &=\reason[4]{\text{используем доказанную}\\\text{в предыдущем пункте формулу}}
+ =\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2.
+ \end{aligned}
+\]
+
+\sheet{74}
+
+\beside{.27}{area}{
+\[
+ \begin{aligned}
+ F_Y(y)&=\reason[5]{\varphi(x_1,x_2)=x_1+x_2\\
+ D(y)=\{(x_1,x_2):x_1+x_2<y\}}\\
+ &=\int_{-\infty}^{+\infty}dx_1
+ \int_{-\infty}^{y-x_1} f(x_1,x_2)\,dx_2\\
+ &=\reason[5]{X_1,\ X_2\text{ независимы}\ \Rightarrow\\
+ f(x_1,x_2)=f_{X_1}(x_1)f_{X_2}(x_2)}\\
+ &=\int_{-\infty}^{+\infty}f_{X_1}(x_1)\,dx_1
+ \int_{-\infty}^{y-x_1} f_{X_2}(x_2)\,dx_2.
+ \end{aligned}
+\]}
+
+Переходим к поиску плотности. Тогда
+\[
+\begin{aligned}
+ f_Y(y)&=[F_Y(y)]'=\frac{d}{dy}\left[\int_{-\infty}^{+\infty}f_{X_1}(x_1)
+ \left(\int_{-\infty}^{y-x_1} f_{X_2}(x_2)\,dx_2\right)dx_1\right]\\
+ &=\reason[6]{\displaystyle\frac{d}{dy}\int_{-\infty}^{+\infty}g(x,y)\,dx
+ =\int_{-\infty}^{+\infty}\frac{\partial}{\partial y}g(x,y)\,dx}\\
+ &=\int_{-\infty}^{+\infty}f_{X_1}(x_1)
+ \frac{d}{dy}\left(\int_{-\infty}^{y-x_1} f_{X_2}(x_2)\,dx_2\right)dx_1\\
+ &=\reason[5]{\text{теорема о производной интеграла}\\
+ \text{с переменным верхним пределом}}\\
+ &=\int_{-\infty}^{+\infty}f_{X_1}(x_1)f_{X_2}(y-x_1)
+ \underbrace{\frac{d}{dy}(y-x_1)}_{1}\,dx_1\\
+ &=\int_{-\infty}^{+\infty}f_{X_1}(x_1)f_{X_2}(y-x_1)\,dx_1.\quad\blacksquare
+\end{aligned}
+\]
+
+\textbf{Замечание.} 1) Выражение
+\[
+ (f_{X_1}*f_{X_2})(y)=\int_{-\infty}^{+\infty} f_{X_1}(x)f_{X_2}(y-x)\,dx
+\]
+называется свёрткой функций $f_{X_1}$ и $f_{X_2}$.
+
+2) Легко показать, что свёртка коммутативна, то есть
+$f_{X_1}*f_{X_2}=f_{X_2}*f_{X_1}$.
+
+\sheet{75}
+\textbf{Доказательство.}
+\[
+ \begin{aligned}
+ (f_{X_1}*f_{X_2})(y)
+ &=\int_{-\infty}^{+\infty} f_{X_1}(x)f_{X_2}(y-x)\,dx\\
+ &=\reason[9]{\text{Замена}\quad y-x=t\\ dx=-dt\\
+ x\to-\infty\ \Rightarrow\ t\to+\infty\\
+ x\to+\infty\ \Rightarrow\ t\to-\infty}\\
+ &=-\int_{+\infty}^{-\infty} f_{X_1}(y-t)f_{X_2}(t)\,dt\\
+ &=\int_{-\infty}^{+\infty} f_{X_2}(t)f_{X_1}(y-t)\,dt
+ =(f_{X_2}*f_{X_1})(y).\quad\blacksquare
+ \end{aligned}
+\]
+
+\heading{Числовые характеристики случайных величин}
+\heading{\textcircled{\small 1} Математическое ожидание}
+
+\textbf{I. Случай дискретной случайной величины.}
+
+Пусть дискретная случайная величина $X$ имеет закон распределения
+\[
+ P\{X=x_i\}=p_i,\qquad i\in I,
+\]
+где $I$ — не более чем счётное множество. Например, $I=\{1,\ldots,n\}$ или $I=\mathbb N$.
+
+\textbf{Определение 6.1.} Математическим ожиданием (средним значением или просто средним) случайной величины $X$ называется число
+\[
+ M[X]=\sum_{i\in I}x_i p_i.
+\]
+
+\textbf{Замечание.} 1) Если $X$ принимает счётное множество значений (то есть $I$ счётно), то в определении подразумевается, что соответствующий ряд сходится абсолютно, то есть сходится ряд
+\[
+ \sum_{i\in I}|x_i|p_i.
+\]
+В противном случае говорят, что $\nexists\,M[X]$.
+
+\sheet{76}
+
+2) Если интерпретировать закон распределения вероятностей случайной величины $X$ как правило, задающее распределение 1 кг вероятностной массы вдоль числовой прямой, то $M[X]$ — координата центра масс этой системы.
+
+\beside{.33}{mass}{В самом деле,
+\[
+ x_{\text{ц. м.}}=\frac{\sum_i x_i m_i}{\sum_i m_i}.
+\]}
+\[
+ x_{\text{ц. м.}}=\underbrace{\frac{1}{\sum_i p_i}}_{\substack{1\\\text{(условие нормировки)}}}
+ \cdot\sum_i x_i p_i=\sum_i x_i p_i.
+\]
+В этом заключается механическая интерпретация математического ожидания.
+
+\textbf{Пример 6.1.} Пусть $X\sim B(1,p)$ — число успехов в одном испытании по схеме Бернулли с вероятностью $p$ успеха. Найти $MX$.
+
+\textbf{Решение.}
+\[
+ \renewcommand{\arraystretch}{1.35}
+ \begin{array}{c|cc}
+ X&0&1\\\hline
+ P&q&p
+ \end{array}
+ \qquad q=1-p.
+\]
+\[
+ MX=0\cdot q+1\cdot p=p.
+\]
+Можно писать просто $MX$ без $[\,]$, если нет путаницы, например $M[2X+3]$.
+
+\heading{II. Случай непрерывной случайной величины}
+
+Пусть $X$ — непрерывная случайная величина, имеющая функцию плотности $f(x)$. Если интерпретировать $f$ как линейную плотность материала бесконечного стержня, то координата его центра масс
+\[
+ x_{\text{ц. м.}}=\frac{1}{\underbrace{m}_{1}}\cdot\int_{-\infty}^{+\infty}x f(x)\,dx,
+\]
+
+\sheet{77}
+поэтому
+
+\textbf{Определение 6.2.} Математическим ожиданием случайной величины $X$ называется число
+\[
+ M[X]=\int_{-\infty}^{+\infty}x f(x)\,dx.
+\]
+
+\textbf{Замечание.} 1) В определении подразумевается, что несобственный интеграл сходится абсолютно, то есть сходится интеграл
+\[
+ \int_{-\infty}^{+\infty}|x|f(x)\,dx.
+\]
+В противном случае говорят, что $\nexists\,MX$.
+
+\textbf{Пример 6.2.} Пусть $X$ — случайная величина, распределённая по закону Коши, то есть
+\[
+ f(x)=\frac1\pi\cdot\frac1{1+x^2},\qquad x\in\mathbb R.
+\]
+Тогда
+\[
+ MX=\frac1\pi\int_{-\infty}^{+\infty}\frac{x\,dx}{1+x^2}.
+\]
+
+Этот интеграл имеет две особенности в нижнем и верхнем пределах, поэтому разобьём его.
+\[
+ MX=\frac1\pi\underbrace{\int_{-\infty}^{-1}\frac{x\,dx}{1+x^2}}_{\substack{\text{несобственный}\\\text{первого рода}}}
+ +\frac1\pi\underbrace{\int_{-1}^{1}\frac{x\,dx}{1+x^2}}_{\text{собственный}}
+ +\frac1\pi\underbrace{\int_{1}^{+\infty}\frac{x\,dx}{1+x^2}}_{\substack{\text{несобственный}\\\text{первого рода}}}.
+\]
+Так как
+\[
+ \frac{x}{1+x^2}\sim\frac1x\quad
+ \text{при }x\to-\infty\text{ и при }x\to+\infty,
+\]
+то оба несобственных интеграла расходятся $\Rightarrow\nexists\,MX$.
+
+\sheet{78}
+
+\textbf{Замечание.} 1) Пусть $X$ — случайная величина, $\varphi\colon\mathbb R\to\mathbb R$ — некоторая функция. $Y=\varphi(X)$ — случайная величина. Тогда
+
+а) Если $X$ — дискретная случайная величина, то
+\[
+ MY=M[\varphi(X)]=\sum_{i\in I}\varphi(x_i)p_i,\qquad
+ MY=\sum_i p_i y_i=\sum_i p_i\varphi(x_i).
+\]
+
+б) Если $X$ — непрерывная случайная величина, то
+\[
+ M[\varphi(X)]=\int_{-\infty}^{+\infty}\varphi(x)f(x)\,dx,\qquad
+ MX=\int_{-\infty}^{+\infty}xf(x)\,dx.
+\]
+
+2) Если $\vec X=(X_1,X_2)$ — двумерный случайный вектор, а $\varphi\colon\mathbb R^2\to\mathbb R$ — некоторая функция двух переменных, $Y=\varphi(X_1,X_2)$, то
+
+а) если $\vec X$ — дискретный случайный вектор, то
+\[
+ M[\varphi(X_1,X_2)]=\sum_i\sum_j\varphi(x_{1i},x_{2j})\,p_{ij},
+\]
+где $p_{ij}=P\{(X_1,X_2)=(x_{1i},x_{2j})\}$,
+
+б) если $\vec X$ — непрерывный случайный вектор, то
+\[
+ M[\varphi(X_1,X_2)]=\iint_{\mathbb R^2}\varphi(x_1,x_2)f(x_1,x_2)\,dx_1\,dx_2,
+\]
+где $f$ — совместная плотность распределения случайных величин $X_1$ и $X_2$ (плотность распределения вектора $\vec X$).
+
+\heading{Свойства математического ожидания}
+
+$1^\circ.$ Если $P\{X=x_0\}=1$ (то есть $X$ является детерминированной величиной), то $MX=x_0$.
+
+$2^\circ.\quad M[aX+b]=aMX+b$, где $a$, $b$ — постоянные.
+
+$3^\circ.\quad M[X_1+X_2]=MX_1+MX_2$.
+
+$4^\circ.$ Если $X_1$ и $X_2$ — независимые случайные величины, то
+\[
+ M[X_1X_2]=(MX_1)(MX_2).
+\]
+
+\sheet{79}
+\textbf{Доказательство.}
+
+$1^\circ.$ Ряд распределения
+\[
+ \begin{array}{c|c}X&x_0\\\hline P&1\end{array}
+ \qquad \text{По определению}\quad MX=x_0\cdot1=x_0.
+\]
+
+$2^\circ.$ Докажем для случая непрерывной случайной величины $X$.
+\[
+\begin{aligned}
+ M[aX+b]&=\reason[3]{\varphi(x)=ax+b}
+ =\int_{-\infty}^{+\infty}\varphi(x)f(x)\,dx\\
+ &=\int_{-\infty}^{+\infty}(ax+b)f(x)\,dx\\
+ &=a\underbrace{\int_{-\infty}^{+\infty}xf(x)\,dx}_{MX}
+ +b\underbrace{\int_{-\infty}^{+\infty}f(x)\,dx}_{1\;\text{(условие нормировки)}}=aMX+b.
+\end{aligned}
+\]
+
+$3^\circ.$ Докажем для дискретного случайного вектора $(X_1,X_2)$.
+При этом будем предполагать, что
+\[
+ \begin{aligned}
+ \text{а)}\quad P\{X_1=x_{1i}\}&=p_{1,i},\qquad i\in I,\\
+ \text{б)}\quad P\{X_2=x_{2j}\}&=p_{2,j},\qquad j\in J,\\
+ \text{в)}\quad P\{(X_1,X_2)=(x_{1i},x_{2j})\}&=p_{ij},\qquad (i,j)\in I\times J.
+ \end{aligned}
+\]
+Тогда
+\[
+\begin{aligned}
+ M[\overbrace{X_1+X_2}^{Y}]&=\reason[3]{\varphi(x_1,x_2)=x_1+x_2}
+ =\sum_{i\in I}\sum_{j\in J}\varphi(x_{1i},x_{2j})p_{ij}\\
+ &=\sum_{i\in I}\sum_{j\in J}(x_{1i}+x_{2j})p_{ij}\\
+ &=\sum_{i\in I}\sum_{j\in J}\overbrace{x_{1i}}^{\text{не зависит от }j}p_{ij}
+ +\sum_{i\in I}\sum_{j\in J}\overbrace{x_{2j}}^{\text{не зависит от }i}p_{ij}\\
+ &=\sum_{i\in I}x_{1i}\underbrace{\sum_{j\in J}p_{ij}}_{P\{X_1=x_{1i}\}=p_{1,i}}
+ +\sum_{j\in J}x_{2j}\underbrace{\sum_{i\in I}p_{ij}}_{P\{X_2=x_{2j}\}=p_{2,j}}.
+\end{aligned}
+\]
+
+\sheet{80}
+
+\[
+ M[X_1+X_2]=\underbrace{\sum_{i\in I}x_{1i}p_{1,i}}_{MX_1}
+ +\underbrace{\sum_{j\in J}x_{2j}p_{2,j}}_{MX_2}=MX_1+MX_2.
+\]
+
+$4^\circ.$ Докажем для непрерывного случайного вектора $(X_1,X_2)$, имеющего функцию плотности $f(x_1,x_2)$.
+\[
+\begin{aligned}
+ M[X_1X_2]&=\reason[3]{\varphi(x_1,x_2)=x_1x_2}\\
+ &=\iint_{\mathbb R^2}\varphi(x_1,x_2)
+ \underbrace{f(x_1,x_2)}_{f_{X_1}(x_1)f_{X_2}(x_2)}\,dx_1\,dx_2\\
+ &=\iint_{\mathbb R^2}x_1x_2\underbrace{f_{X_1}(x_1)f_{X_2}(x_2)}_{\text{так как }X_1,\ X_2\text{ независимы}}\,dx_1\,dx_2\\
+ &=\reason[4]{\text{сведём двойной интеграл к повторному}}\\
+ &=\int_{-\infty}^{+\infty}dx_1\int_{-\infty}^{+\infty}
+ x_1x_2f_{X_1}(x_1)f_{X_2}(x_2)\,dx_2\\
+ &=\reason[3]{x_1 f_{X_1}(x_1)\text{ не зависит от }x_2}\\
+ &=\underbrace{\int_{-\infty}^{+\infty}x_1f_{X_1}(x_1)\,dx_1}_{MX_1}
+ \underbrace{\int_{-\infty}^{+\infty}x_2f_{X_2}(x_2)\,dx_2}_{MX_2}\\
+ &=MX_1\cdot MX_2.\quad\blacksquare
+\end{aligned}
+\]
+
+\textbf{Домашнее задание.} Доказать свойства 2 и 4 для дискретного случайного вектора, свойство 3 — для непрерывного случайного вектора.
+
+Пусть $\vec X=(X_1,\ldots,X_n)$ — $n$-мерный случайный вектор.
+
+\textbf{Определение 6.3.} Вектором математических ожиданий (вектором средних) вектора $\vec X$ называется вектор
+\[
+ M\vec X=(MX_1,\ldots,MX_n).
+\]
+\endgroup
