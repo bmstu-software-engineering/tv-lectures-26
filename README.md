@@ -20,6 +20,8 @@
 | 8 | 17–23 | Случайный вектор и его функция распределения |
 | 9 | 24–32 | Совместное и маргинальное распределения, совместная плотность, независимость случайных величин |
 | 10 | 33–40 | Попарная независимость и независимость в совокупности, функция случайной величины, смешанное распределение |
+| 11 | 41–48 | Функции случайных величин и преобразование плотности |
+| 12 | 49–57 | Свёртка и математическое ожидание |
 
 ### Лекции, пока не вошедшие в `main`
 
@@ -27,8 +29,6 @@
 
 | Лекция | Страницы | Тема |
 |---|---|---|
-| [11](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-11/tv-lectures-26.pdf) | 41–48 | Функции случайных величин |
-| [12](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-12/tv-lectures-26.pdf) | 49–57 | Свёртка и математическое ожидание |
 | [13](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-13/tv-lectures-26.pdf) | 58–64 | Дисперсия и характеристики распределений |
-| [14](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-14/tv-lectures-26.pdf) | 65–71 | Моменты и ковариация |
+| [14](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-14/tv-lectures-26.pdf) | 65–71 | Моменты, квантили и ковариация |
 | [15](https://github.com/bmstu-software-engineering/tv-lectures-26/blob/add-lecture-15/tv-lectures-26.pdf) | 73–91 | Корреляция, условные распределения и нормальные векторы |
