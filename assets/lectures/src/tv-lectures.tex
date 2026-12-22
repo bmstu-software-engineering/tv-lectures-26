@@ -17,7 +17,36 @@
   \begin{minipage}[c]{\dimexpr\linewidth-#1-1em\relax}#3\end{minipage}\hfill
   \begin{minipage}[c]{#1}\includegraphics[width=\linewidth]{#2}\end{minipage}\par}
 
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{174766}
+\hypersetup{hidelinks,hypertexnames=false}
+\newcommand{\courseCover}[6]{%
+\begin{titlepage}
+  \raggedright
+  {\Large#1\par}
+  \vspace{1em}
+  {\color{ink}\hrule height 1pt}
+  \vfill
+  {\color{ink}\fontsize{32}{38}\selectfont\bfseries #2\par}
+  \medskip
+  {\LARGE#3\par}
+  \vspace{2em}
+  {\Large Дисциплина\par}
+  {\Huge\bfseries#4\par}
+  \medskip
+  \if\relax\detokenize{#5}\relax\else{\Large #5\par}\fi
+  \vfill
+  {\color{ink}\hrule}
+  \bigskip
+  {\large #6\par}
+  \smallskip
+  {\color{ink}\href{https://github.com/bmstu-software-engineering/tv-lectures-26}%
+    {github.com/bmstu-software-engineering/tv-lectures-26}\par}
+\end{titlepage}}
+
 \begin{document}
+\courseCover{ИУ7 · 3-й курс · 5-й семестр}{Конспект лекций}
+  {Только модуль 3}{Теория вероятности}{}{2026–2027}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
 
