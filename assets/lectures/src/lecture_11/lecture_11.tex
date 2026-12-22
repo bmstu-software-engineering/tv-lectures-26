@@ -31,13 +31,15 @@
 
 3) $\varphi\colon\mathbb R\to\mathbb R$ — монотонная, непрерывно дифференцируемая функция,
 
-4) $\psi$ — дифференцируемая функция, обратная к $\varphi$,
+4) $\psi$ — функция, обратная к $\varphi$,
+
+Так как $\varphi$ монотонна, то $\exists\,\varphi^{-1}=\psi$.
 
 5) $Y=\varphi(X)$.
 
 Тогда $Y$ — непрерывная случайная величина, плотность распределения которой можно найти по формуле
 \[
- \boxed{f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.}
+ f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.
 \]
 
 \textbf{Доказательство.} По определению функции распределения
@@ -58,13 +60,14 @@
 
 Таким образом,
 
-а) для возрастающей $\varphi$
 \[
- F_Y(y)=P\{X<\psi(y)\}=F_X\bigl(\psi(y)\bigr),
-\]
-б) для убывающей $\varphi$
-\[
- F_Y(y)=P\{X>\psi(y)\}=1-P\{X\le\psi(y)\}=1-F_X\bigl(\psi(y)\bigr).
+\begin{aligned}
+ \text{а)}\quad F_Y(y)&=P\{X<\psi(y)\}=F_X\bigl(\psi(y)\bigr)
+ &&\text{(для возрастающей $\varphi$)},\\
+ \text{б)}\quad F_Y(y)&=P\{X>\psi(y)\}=1-P\{X\le\psi(y)\}
+ &&\text{(для убывающей $\varphi$)}\\
+ &=1-F_X\bigl(\psi(y)\bigr).
+\end{aligned}
 \]
 
 Тогда, так как $f_Y(y)=[F_Y(y)]'$, то
@@ -72,76 +75,79 @@
 \begin{aligned}
  \text{а)}\quad f_Y(y)&=\frac{d}{dy}F_X\bigl(\psi(y)\bigr)
  =F_X'\bigl(\psi(y)\bigr)\cdot\psi'(y)\\
- &=f_X\bigl(\psi(y)\bigr)\cdot\psi'(y),\\[5pt]
- \text{б)}\quad f_Y(y)&=-f_X\bigl(\psi(y)\bigr)\cdot\psi'(y).
+ &=f_X\bigl(\psi(y)\bigr)\cdot\psi'(y)\quad\text{(для возрастающей $\varphi$)},\\[5pt]
+ \text{б)}\quad f_Y(y)&=-f_X\bigl(\psi(y)\bigr)\cdot\psi'(y)\quad\text{(для убывающей $\varphi$)}.
 \end{aligned}
 \]
 Оба случая описываются одной формулой
 \[
- f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.\quad\blacksquare
+ f_Y(y)=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|.
 \]
 
-\textbf{Пример.} Пусть $X\sim\operatorname{Exp}(\lambda)$, то есть
+\textbf{Пример.} Пусть 1) $X\sim\operatorname{Exp}(\lambda)$, то есть
 \[
  f_X(x)=\begin{cases}
  \lambda e^{-\lambda x},&x>0,\\
- 0,&x\le0,
+ 0,&x<0,
  \end{cases}
- \qquad Y=e^X.
+ \qquad \text{2) }Y=e^X.
 \]
 Найдём закон распределения случайной величины $Y$.
 
-\beside{.27}{exp}{\textbf{Решение.} 1) $\varphi(x)=e^x$ монотонна, следовательно, существует обратная функция.
+\beside{.27}{exp}{\textbf{Решение.} 1) $\varphi(x)=e^x$ монотонна $\Rightarrow\exists\,\varphi^{-1}$.
 \[
  y=e^x\ \Longleftrightarrow\ x=\ln y.
 \]
-Таким образом, $\psi(y)=\ln y$.}
+то есть $\psi(y)=\ln y$.}
 
 \sheet{67}
 
-2) а) Если $y\le1$, то $f_Y(y)=0$, так как $Y>1$.
+2) а) Если $y<1$, то $f_Y(y)=0$, так как $Y>1$.
 
 б) Если $y>1$, то
 \[
 \begin{aligned}
  f_Y(y)&=f_X\bigl(\psi(y)\bigr)\,\bigl|\psi'(y)\bigr|\\
- &=\reason[5]{\psi(y)=\ln y,\quad y>1\ \Rightarrow\ \ln y>0\\
- \text{используем верхнюю строку формулы для }f_X}\\
+ &=\reason[5]{\psi(y)=\ln y,\quad\text{так как }y>1,\text{ то }\ln y>0\\
+ \Rightarrow\text{используем верхнюю формулу для }f_X}\\
  &=\lambda e^{-\lambda\ln y}\left|\frac1y\right|
- =\frac{\lambda}{y}e^{\ln y^{-\lambda}}
- =\frac{\lambda}{y}y^{-\lambda}=\lambda y^{-\lambda-1}.
+ \reason[3]{y>1\Rightarrow y>0}=\frac{\lambda}{y}e^{\ln y^{-\lambda}}\\
+ &=\frac{\lambda}{y}y^{-\lambda}=\lambda y^{-\lambda-1}.
 \end{aligned}
 \]
 
-\beside{.26}{tail}{\textbf{Ответ.}
+\textbf{Ответ.}
 \[
  f_Y(y)=\begin{cases}
  \lambda y^{-\lambda-1},&y>1,\\
- 0,&y\le1.
+ 0,&y<1.
  \end{cases}
-\]}
+\]
+\beside{.21}{tail}{\textbf{Замечание.}}
 
-\textbf{Пример.} Пусть $X$ — непрерывная случайная величина, которая имеет функцию распределения $F(x)$. Функция $F(x)$ непрерывна.
+\beside{.23}{cdf}{\textbf{Пример.} Пусть 1) $X$ — непрерывная случайная величина, которая имеет функцию распределения $F(x)$,
+
+2) $F(x)$ непрерывна.}
 
 Найдём закон распределения случайной величины $Y=F(X)$, то есть $\varphi=F$.
 
-\beside{.27}{range}{Очевидно, $Y\in[0,1]$.
+\beside{.22}{range}{Очевидно, $Y\in[0,1]$. \quad $F_Y,\ f_Y$ — ?
 \[
  F_Y(y)=P\{Y<y\}.
 \]}
 
 а) Если $y\le0$, то $F_Y(y)=0$, так как $Y\ge0$.
 
-б) Если $y>1$, то $F_Y(y)=1$, так как $Y\le1$.
+б) Если $y>1$, то $F_Y(y)=1$, так как все значения $Y$ левее $1$, $Y\le1$.
 
 \sheet{68}
 
-в) Если $0<y<1$, то, как в доказательстве теоремы для возрастающей $\varphi$,
+в) Если $y\in(0;1)$, то (смотрите доказательство теоремы для возрастающей $\varphi$)
 \[
- Y=F(X)\quad\Longleftrightarrow\quad X=F^{-1}(Y),
+ F_Y(y)=F\bigl(\psi(y)\bigr)=F\bigl(F^{-1}(y)\bigr)=y,
 \]
 \[
- F_Y(y)=F\bigl(\psi(y)\bigr)=F\bigl(F^{-1}(y)\bigr)=y.
+ Y=F(X)\quad\Longleftrightarrow\quad X=F^{-1}(Y).
 \]
 \beside{.25}{uniform}{Таким образом,
 \[
@@ -153,7 +159,7 @@
 \]
 Отсюда
 \[
- f_Y(y)=\begin{cases}
+ F_Y'(y)=f_Y(y)=\begin{cases}
  1,&0<y<1,\\
  0,&\text{иначе}.
  \end{cases}
@@ -163,9 +169,12 @@
 
 \textbf{Замечание.} Из предыдущего примера следует, что если $Y\sim R[0,1]$, то случайная величина $X=F^{-1}(Y)$ будет иметь функцию распределения $F(x)$.
 
-Этот факт широко применяется при моделировании случайных величин, так как для генерации значений случайной величины $X$ с известной функцией распределения $F(x)$ достаточно иметь генератор случайных чисел для $Y\sim R[0,1]$.
+Этот факт широко применяется при моделировании случайных величин, так как для генерирования значений случайной величины $X$ с известной функцией распределения $F(x)$ достаточно иметь генератор случайных чисел для $Y\sim R[0,1]$.
 
-Подставляя значения в обратную функцию $X=F^{-1}(Y)$, получим набор реализаций случайной величины $X$.
+Полученные значения следует подвергнуть преобразованию $X=F^{-1}(Y)$, тогда получим набор реализаций случайной величины $X$.
+\[
+ Y\sim R[0,1],\qquad F^{-1}(Y)=X.
+\]
 
 \sheet{69}
 
@@ -181,18 +190,14 @@
 
 5) $Y=\varphi(X)$,
 
-6) для данного $y\in\mathbb R$ величины $x_1=x_1(y),\ldots,x_k=x_k(y)$ — все решения уравнения
-\[
- \varphi(x)=y,
-\]
-причём $x_j\in I_j$, где $I_j$ — интервал монотонности, $k\le n$.
+6) для данного $y\in\mathbb R$ \quad $x_1=x_1(y),\ldots,x_k=x_k(y)$ — все решения уравнения $\varphi(x)=y$, при этом $x_j\in I_j$, где $I_j$ — $j$-й интервал монотонности ($k\le n$ — смотрите рисунок).
 \pictureline{.55}{branches}
 
 7) $\psi_1(y),\ldots,\psi_k(y)$ — функции, обратные к $\varphi$ на интервалах $I_1,\ldots,I_k$ соответственно.
 
 Тогда
 \[
- \boxed{f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\,\bigl|\psi_j'(y)\bigr|.}
+ f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\,\bigl|\psi_j'(y)\bigr|.
 \]
 
 Без доказательства.
@@ -204,7 +209,7 @@
 
 1) $(X_1,X_2)$ — случайный вектор,
 
-2) $\varphi\colon\mathbb R^2\to\mathbb R$ — измеримая функция.
+2) $\varphi\colon\mathbb R^2\to\mathbb R$ — некоторая функция.
 
 Тогда $Y=\varphi(X_1,X_2)$ — случайная величина (одномерная).
 
@@ -226,13 +231,15 @@
  \varphi(x_{1i},x_{2j}).
 \]
 
+Смотрите пример.
+
 \sheet{71}
 
-\textbf{Пример.} Пусть проводятся два независимых испытания по схеме Бернулли с вероятностью успеха $p$. Вероятность неудачи $q=1-p$.
+\textbf{Пример.} Пусть проводятся два испытания по схеме Бернулли с вероятностью успеха $p$, неудачи $q$.
 \[
  X_i=\begin{cases}
  1,&\text{в }i\text{-м испытании успех},\\
- 0,&\text{неудача}.
+ 0,&\text{иначе}.
  \end{cases}
  \qquad \varphi(x_1,x_2)=x_1+x_2.
 \]
@@ -240,16 +247,17 @@ $Y=X_1+X_2$ — общее число успехов в двух испытан�
 
 Закон распределения случайного вектора $(X_1,X_2)$
 \[
- \renewcommand{\arraystretch}{1.3}
+ \setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.3}
  \begin{array}{c|cc}
  X_1\backslash X_2&0&1\\\hline
  0&q^2&qp\\
  1&pq&p^2
  \end{array}
- \qquad
+ \quad
  \begin{aligned}
- P\{X_1=0,\ X_2=0\}&=P\{X_1=0\}P\{X_2=0\}\\
- &=q\cdot q=q^2.
+ P\bigl\{\{X_1=0\}\cdot\{X_2=0\}\bigr\}
+ &=\reason[4]{\text{испытания}\\\text{независимы}}\\
+ &=P\{X_1=0\}\cdot P\{X_2=0\}=q^2.
  \end{aligned}
 \]
 Тогда
@@ -273,7 +281,8 @@ $Y=X_1+X_2$ — общее число успехов в двух испытан�
 \[
  F_Y(y)=\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2,\tag{*}
 \]
-где $f(x_1,x_2)$ — совместная плотность распределения случайных величин $X_1$ и $X_2$,
+Если путаницы нет, можно писать просто $f(x)$, а не $f_X(x)$.
+Здесь $f(x_1,x_2)$ — совместная плотность распределения случайных величин $X_1$ и $X_2$,
 \[
  D(y)=\{(x_1,x_2):\varphi(x_1,x_2)<y\}.
 \]
@@ -283,16 +292,16 @@ $Y=X_1+X_2$ — общее число успехов в двух испытан�
 
 В соответствии с определением
 \[
- F_Y(y)=P\{Y<y\}=P\{\varphi(X_1,X_2)<y\}.
+ F_Y(y)=P\{Y<y\}.
 \]
 
 \beside{.28}{surface}{События $\{Y<y\}$ и $\{(X_1,X_2)\in D(y)\}$ являются эквивалентными, поэтому}
 \[
  F_Y(y)=P\{(X_1,X_2)\in D(y)\}
- =\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2.
+ \underset{\substack{\text{свойство непрерывного}\\\text{случайного вектора}}}{=}\iint_{D(y)}f(x_1,x_2)\,dx_1\,dx_2.
 \]
 
-\textbf{Пример.} Пусть координаты $(X_1,X_2)$ точки попадания при стрельбе по плоской мишени распределены равномерно в круге радиуса $R$.
+\textbf{Пример.} Пусть $(X_1,X_2)$ — координаты точки попадания пули при стрельбе по мишени радиуса $R$. Пусть вектор распределён в этой области равномерно.
 
 \beside{.23}{disk}{
 \[
@@ -302,11 +311,17 @@ $(X_1,X_2)\sim R(K)$ — вектор равномерно распределё�
 \[
  f(x_1,x_2)=\begin{cases}c,&(x_1,x_2)\in K,\\0,&\text{иначе}.\end{cases}
 \]}
+Одномерный случай
+\[
+ X\sim R[a,b],\qquad f(x)=\begin{cases}
+ c,&x\in[a,b],\\0,&\text{иначе},
+ \end{cases}\qquad c=\frac1{b-a}.
+\]
 
 Из условия нормировки
 \[
 \begin{aligned}
- 1&=\iint_{\mathbb R^2}f(x_1,x_2)\,dx_1\,dx_2\\
+ 1&=\iint_{\mathbb R^2}f(x_1,x_2)\,dx_1\,dx_2\quad\text{(по свойству аддитивности двойного интеграла)}\\
  &=\iint_{\mathbb R^2\setminus K}0\,dx_1\,dx_2+\iint_K c\,dx_1\,dx_2\\
  &=c\cdot\text{площадь}(K)=c\pi R^2
  \quad\Longrightarrow\quad c=\frac1{\pi R^2}.
