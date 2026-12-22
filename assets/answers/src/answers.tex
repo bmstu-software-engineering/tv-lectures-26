@@ -1,0 +1,35 @@
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{174766}
+\hypersetup{pdftitle={\coverDiscipline. \coverAssessment. \coverModule. \coverTitle},hidelinks,hypertexnames=false}
+\newcommand{\sheet}[1]{}
+\newcommand{\heading}[1]{\par\medskip\textbf{#1}\par\nobreak}
+\newcommand{\question}[3]{%
+  \pdfbookmark[1]{Вопрос #1}{q#1}%
+  {\color{ink}\large\bfseries Вопрос #1\hfill{\small\normalfont #3}\par}\nobreak
+  {\raggedright\bfseries #2\par}\nobreak\smallskip}
+\newcommand{\pending}[1]{\par{\color{ink}\itshape
+  \if\relax\detokenize{#1}\relax\else #1 --- \fi will be later\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\begin{titlepage}
+  \raggedright
+  {\Large\coverAudience\par}
+  \vspace{1em}
+  {\color{ink}\hrule height 1pt}
+  \vfill
+  {\color{ink}\fontsize{32}{38}\selectfont\bfseries \coverAssessment\par}
+  \medskip
+  {\LARGE\coverModule\par}
+  \vspace{2em}
+  {\Large Дисциплина\par}
+  {\Huge\bfseries\coverDiscipline\par}
+  \medskip
+  {\Large\coverTitle\par}
+  \vfill
+  {\color{ink}\hrule}
+  \bigskip
+  {\large\coverYear\par}
+\end{titlepage}
+\pagestyle{myheadings}
+\markright{\answerSubject{} \quad / \quad \answerGroup{} \quad / \quad \coverModule}
