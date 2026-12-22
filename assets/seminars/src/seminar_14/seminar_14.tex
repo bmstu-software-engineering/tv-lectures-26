@@ -1,0 +1,277 @@
+\begingroup
+\large
+\graphicspath{{seminar_14/imgs/}}
+\midline{\Large\red{Семинар 14}}
+\midline{\red{05.12.26}}
+\[
+\arr{c|cc|c}{
+ X\backslash Y&0&1&P_{X,i}\\\hline
+ 0&0{,}25&0{,}25&0{,}5\\
+ 1&0{,}25&0{,}25&0{,}5\\\hline
+ P_{Y,j}&0{,}5&0{,}5&1}
+\qquad\arr{l}{i=\overline{1,2}\\ j=\overline{1,2}}
+\]
+\[
+\begin{aligned}
+1)\quad p_{11}&=P\{(X,Y)=(0,0)\}=P\{\{X=0\}\cdot\{Y=0\}\}\\
+ &=P\{\{\text{чётное число на первом кубике}\}\cdot\{\text{сумма чётная}\}\}\\
+ &=P\{\text{чётное на первом кубике}\}\\
+ &\quad{}\cdot P\{\text{чётное число на втором кубике}\}\\
+ &=\frac36\cdot\frac36=\frac14\\
+ &\ldots
+\end{aligned}
+\]
+\[
+2)\qquad
+\arr{c|cc}{X&0&1\\\hline P_{X,i}&0{,}5&0{,}5}
+\qquad
+\arr{c|cc}{Y&0&1\\\hline P_{Y,j}&0{,}5&0{,}5}
+\]
+3) $X$ и $Y$ независимы
+\[
+ \forall i,j\quad P\{(X,Y)=(x_i,y_j)\}=P\{X=x_i\}\cdot P\{Y=y_j\}
+\]
+\red{5.29}
+\[
+\arr{c|cccc|c}{
+ X\backslash Y&10&20&30&40&P_{X,i}\\\hline
+ 0{,}5&0{,}05&0{,}12&0{,}08&0{,}04&0{,}29\\
+ 2{,}5&0{,}09&0{,}30&0{,}11&0{,}21&0{,}71\\\hline
+ P_{Y,j}&0{,}14&0{,}42&0{,}19&0{,}25&1}
+\]
+1) Маргинальные распределения
+
+2) Зависимы или независимы $X$ и $Y$?
+
+3) $F(2{,}5;25)$,\qquad $F(9;11)$
+\[
+ F(x,y)=P\{X<x,Y<y\}
+\]
+4) $P\{2\le X<9,\ 10\le Y<30\}$
+
+\clearpage
+1) Маргинальные распределения
+\[
+\arr{c|cc}{X&0{,}5&2{,}5\\\hline P_{X,i}&0{,}29&0{,}71}
+\qquad
+\arr{c|cccc}{Y&10&20&30&40\\\hline P_{Y,j}&0{,}14&0{,}42&0{,}19&0{,}25}
+\]
+2) $p_{11}\ne P_{X,1}\cdot P_{Y,1}$
+
+Значит, случайные величины $X$ и $Y$ зависимы.
+\[
+\begin{aligned}
+3)\quad F(2{,}5;25)&=P\{X<2{,}5;\ Y<25\}=0{,}05+0{,}12\\
+ &=0{,}17=p_{11}+p_{12}\\[8pt]
+ F(9;11)&=P\{X<9;\ Y<11\}=p_{11}+p_{21}\\
+ &=0{,}05+0{,}09=0{,}14
+\end{aligned}
+\]
+\[
+\begin{aligned}
+4)\quad P\{2\le X<9,\ 10\le Y<30\}&=p_{21}+p_{22}\\
+ &=0{,}09+0{,}3=0{,}39
+\end{aligned}
+\]
+\bigskip
+\red{Определение.} Случайный вектор $\vec Z=(X,Y)$ непрерывен, если существует такая функция $f(x,y)$, что
+\[
+ F(x,y)=\int_{-\infty}^x\int_{-\infty}^y f(t,v)\,dv\,dt
+\]
+1) $f(x,y)$ — совместная плотность распределения.
+
+2) $F(x,y)$ — совместная функция распределения.
+\[
+ F(x,y)=P\{X<x,\ Y<y\}
+\]
+\[
+ f(x,y)=\frac{\partial^2 F(x,y)}{\partial x\,\partial y}
+\]
+
+\clearpage
+\red{I.} $f(x,y)$ — совместная плотность.
+
+1) $f(x,y)\ge0$
+\[
+2)\quad \iint_{\mathbb R^2}f(x,y)\,dx\,dy
+ =\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}f(x,y)\,dx\,dy=1
+\]
+\midline{(условие нормировки)}
+\[
+\begin{aligned}
+3)\quad P\{a\le X\le b,\ c\le Y\le d\}
+ &=\int_a^b dx\int_c^d f(x,y)\,dy\\
+ &=\int_c^d dy\int_a^b f(x,y)\,dx
+\end{aligned}
+\]
+\[
+4)\quad P\{(X,Y)\in D\}=\iint_D f(x,y)\,dx\,dy
+\]
+5) Маргинальные распределения
+\[
+ f_X(x)=\int_{-\infty}^{+\infty} f(x,y)\,dy
+ \qquad f_Y(y)=\int_{-\infty}^{+\infty} f(x,y)\,dx
+\]
+\bigskip
+\red{II.} $F(x,y)$ — совместная функция распределения.
+\[
+1)\quad \lim_{\substack{x\to+\infty\\y\to+\infty}}F(x,y)=1
+\qquad \lim_{\substack{x\to-\infty\\y\to-\infty}}F(x,y)=0
+\]
+\[
+\begin{aligned}
+2)\quad &P\{a\le X\le b,\ c\le Y\le d\}\\
+ &=F(b,d)-F(b,c)-F(a,d)+F(a,c)
+\end{aligned}
+\]
+
+\clearpage
+\[
+\begin{aligned}
+3)\quad F_X(x)&=\lim_{y\to+\infty} F(x,y)\\[6pt]
+ F_Y(y)&=\lim_{x\to+\infty} F(x,y)
+\end{aligned}
+\]
+\red{III.} $X$, $Y$ — независимые случайные величины.
+\[
+ f(x,y)=f_X(x)\cdot f_Y(y)
+\]
+\[
+ F(x,y)=F_X(x)\cdot F_Y(y)
+\]
+\bigskip
+\red{Задача 1}
+\[
+ f(x,y)=\begin{cases}
+ A&x^2+y^2\le R^2\\
+ 0&x^2+y^2>R^2
+ \end{cases}
+\]
+\midline{\includegraphics[width=.61\linewidth]{disk.png}}
+
+1) $A$ — ?
+
+2) $f_X(x)$,\quad $f_Y(y)$
+
+\clearpage
+\[
+\begin{aligned}
+1)\quad &\iint_{\mathbb R^2}f(x,y)\,dx\,dy=1\ \Rightarrow\ \iint_D A\,dx\,dy=\\
+ &=A\int_0^{2\pi}d\varphi\int_0^R\rho\,d\rho
+ =A\left.\varphi\right|_0^{2\pi}\left.\frac{\rho^2}2\right|_0^R\\
+ &=A\cdot2\pi\cdot\frac{R^2}2=A\pi R^2
+ \qquad A=\frac1{\pi R^2}
+\end{aligned}
+\]
+\[
+2)\quad f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy=
+\]
+\[
+ =\begin{cases}
+ 0\\
+ \displaystyle\int_{-\sqrt{R^2-x^2}}^{\sqrt{R^2-x^2}}
+ \frac{1}{\pi R^2}\,dy=\frac{2}{\pi R^2}\sqrt{R^2-x^2}\\
+ \displaystyle\int_{-\infty}^{-\sqrt{R^2-x^2}}0\,dy=0
+ \end{cases}
+\]
+\midline{\includegraphics[width=.6\linewidth]{section.png}}
+\[
+ f_X(x)=\begin{cases}
+ \dfrac{2\sqrt{R^2-x^2}}{\pi R^2},&|x|\le R\\[6pt]
+ 0,&|x|>R
+ \end{cases}
+\]
+$f_Y(y)$ — то же самое, только от $y$.
+
+\clearpage
+\red{Задача 2}
+\[
+ f(x,y)=\frac{A}{(x^2+y^2+\pi)^2}
+\]
+\[
+ \iint_{\mathbb R^2} f(x,y)\,dx\,dy
+ =\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} f(x,y)\,dx\,dy=1
+\]
+\[
+ A\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}
+ \frac{dx\,dy}{(x^2+y^2+\pi)^2}=1\ \Rightarrow
+\]
+\[
+ \begin{aligned}
+ x&=\rho\cos\varphi\\
+ y&=\rho\sin\varphi
+ \end{aligned}
+\]
+\[
+\begin{aligned}
+ &\Rightarrow A\int_0^{2\pi}d\varphi\int_0^{+\infty}
+ \frac{1}{(\rho^2+\pi)^2}\rho\,d\rho=\\[8pt]
+ &=\frac A2\int_0^{2\pi}d\varphi\int_0^{+\infty}
+ \frac{d(\rho^2+\pi)}{(\rho^2+\pi)^2}\\[8pt]
+ &=\frac A2\int_0^{2\pi}d\varphi
+ \left.\left(-\frac1{\rho^2+\pi}\right)\right|_0^{+\infty}\\[8pt]
+ &=-\frac A2\int_0^{2\pi}d\varphi
+ \lim_{b\to+\infty}\left(\frac1{b^2+\pi}-\frac1{0+\pi}\right)=
+\end{aligned}
+\]
+
+\clearpage
+\[
+ =\frac A2\int_0^{2\pi}\frac1\pi\,d\varphi
+ =\frac{A}{2\pi}\,2\pi=1\ \Rightarrow\ \underline{A=1}
+\]
+\red{Задача 3}
+\[
+ F(x,y)=\frac1{\pi^2}\left(\operatorname{arctg}x+\frac\pi2\right)
+ \left(\operatorname{arctg}y+\frac\pi2\right)
+\]
+\[
+\begin{aligned}
+ f(x,y)&=\frac{\partial^2 F(x,y)}{\partial x\,\partial y}\\
+ &=\frac1{\pi^2}\cdot\frac{\partial}{\partial y}
+ \left(\left(\operatorname{arctg}y+\frac\pi2\right)\cdot\frac1{1+x^2}\right)\\
+ &=\frac1{\pi^2}\cdot\frac1{1+x^2}\cdot\frac1{1+y^2}
+\end{aligned}
+\]
+\red{Задача 4 (5.11)}
+\[
+ f(x,y)=\begin{cases}
+ 0&x\le0\text{ или }y\le0\\
+ 3^{-x-y}\ln^2 3&x>0,\ y>0
+ \end{cases}
+\]
+1) $F(x,y)$ — ?
+
+2) $f_X(x)$,\qquad $f_Y(y)$
+
+3) Зависимы или независимы $X$ и $Y$?
+
+4) $P\{1<X<2;\ 0<Y<3\}$
+\[
+\begin{aligned}
+ F(x,y)&=\int_{-\infty}^x\int_{-\infty}^y f(t,v)\,dv\,dt\\
+ &=\int_0^x\int_0^y 3^{-t}\cdot 3^{-v}\ln^2 3\,dv\,dt=
+\end{aligned}
+\]
+
+\clearpage
+\[
+\begin{aligned}
+ &=\ln^2 3\int_0^x 3^{-t}\,dt\int_0^y 3^{-v}\,dv\\[8pt]
+ &=\ln^2 3\int_0^x 3^{-t}\,dt
+ \left(\left.\frac{-3^{-v}}{\ln 3}\right|_0^y\right)\\[8pt]
+ &=\ln^2 3\left.\frac{-3^{-t}}{\ln 3}\right|_0^x
+ \cdot\left.\frac{-3^{-v}}{\ln 3}\right|_0^y\\[8pt]
+ &=(3^{-x}-1)(3^{-y}-1)=
+\end{aligned}
+\]
+\bigskip
+\[
+ \left[\arr{l}{
+ \text{12.12, 19.12 — дополнительные пары}\\
+ \text{26.12 — рубежный контроль № 3}
+ }\right]
+\]
+\bigskip
+{\color{home}Домашнее задание \quad 5.35, 5.52}
+\endgroup
