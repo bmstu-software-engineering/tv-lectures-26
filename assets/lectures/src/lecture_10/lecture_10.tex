@@ -1,0 +1,354 @@
+\begingroup
+\graphicspath{{lecture_10/imgs/}}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
+% Волнистые линии отделяют пояснение от математических выражений.
+\newcommand{\wavebar}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{1pt}%
+    \begin{picture}(7,#10)
+      \linethickness{.85pt}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,0)(-1,2.5)(3.5,5)}
+      \multiput(0,0)(0,10){#1}{\qbezier(3.5,5)(8,7.5)(3.5,10)}
+    \end{picture}}}}
+\newcommand{\reason}[2][4]{\wavebar{#1}\;\begin{gathered}#2\end{gathered}\;\wavebar{#1}}
+\newcommand{\beside}[3]{\par\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\raggedright #3\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2.png}\end{minipage}\par}
+
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\large
+\sheet{58}
+{\LARGE\bfseries Лекция \the\lecture. Независимость и функции случайных величин (18.11.2026)\par}
+\heading{Свойства независимых случайных величин}
+
+$1^\circ.$ Случайные величины $X$, $Y$ независимы тогда и только тогда,
+когда для любых $x,y\in\mathbb R$ события
+\[
+ \{X<x\}\quad\text{и}\quad\{Y<y\}
+\]
+являются независимыми.
+
+$2^\circ.$ Случайные величины $X$, $Y$ независимы тогда и только тогда,
+когда для любых $x_1,x_2\in\mathbb R$, $y_1,y_2\in\mathbb R$ события
+\[
+ \{x_1\le X<x_2\}\quad\text{и}\quad\{y_1\le Y<y_2\}
+\]
+независимы.
+
+$3^\circ.$ Случайные величины $X$, $Y$ независимы тогда и только тогда,
+когда для любых $M_1$, $M_2$ события
+\[
+ \{X\in M_1\}\quad\text{и}\quad\{Y\in M_2\}
+\]
+независимы, где $M_1$, $M_2$ — промежутки или объединения промежутков
+в $\mathbb R$.
+
+$4^\circ.$ Если $X$, $Y$ — дискретные случайные величины,
+\[
+ p_{ij}=P\{(X,Y)=(x_i,y_j)\},\quad
+ p_{X,i}=P\{X=x_i\},\quad p_{Y,j}=P\{Y=y_j\},
+\]
+то
+\[
+ X,\ Y\text{ независимы}\ \Longleftrightarrow\
+ p_{ij}=p_{X,i}\cdot p_{Y,j}\quad\text{для всех }i,j.
+\]
+
+$5^\circ.$ Если $X$, $Y$ — непрерывные случайные величины с совместной
+плотностью $f$, то
+\[
+ X,\ Y\text{ независимы}\ \Longleftrightarrow\
+ f(x,y)=f_X(x)\cdot f_Y(y)\quad\text{почти всюду},
+\]
+где $f$ — совместная плотность распределения случайного вектора $(X,Y)$,
+$f_X$, $f_Y$ — маргинальные плотности распределения его компонент.
+
+\sheet{59}
+\heading{Доказательство}
+
+$1^\circ.$ Непосредственно следует из определения.
+\[
+ \begin{aligned}
+ X,\ Y\text{ независимы}
+ &\Longleftrightarrow F(x,y)=F_X(x)F_Y(y)\\
+ &\Longleftrightarrow P\{X<x,\ Y<y\}=P\{X<x\}P\{Y<y\}\\
+ &\Longleftrightarrow \text{события }\{X<x\},\ \{Y<y\}\text{ независимы}.
+ \end{aligned}
+\]
+
+$2^\circ.$ а) Необходимость. Пусть $F(x,y)=F_X(x)F_Y(y)$.
+Тогда по свойству функции распределения
+\[
+\begin{aligned}
+ &P\{x_1\le X<x_2,\ y_1\le Y<y_2\}\\
+ &\quad=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)\\
+ &\quad=F_X(x_2)F_Y(y_2)-F_X(x_1)F_Y(y_2)\\
+ &\qquad{}-F_X(x_2)F_Y(y_1)+F_X(x_1)F_Y(y_1)\\
+ &\quad=[F_X(x_2)-F_X(x_1)]\,[F_Y(y_2)-F_Y(y_1)]\\
+ &\quad=P\{x_1\le X<x_2\}P\{y_1\le Y<y_2\}.
+\end{aligned}
+\]
+События независимы.
+
+б) Достаточность. Пусть
+\[
+ P\{x_1\le X<x_2,\ y_1\le Y<y_2\}
+ =P\{x_1\le X<x_2\}P\{y_1\le Y<y_2\}.
+\]
+Положим $x_2=x$, $y_2=y$ и перейдём к пределу при
+$x_1\to-\infty$, $y_1\to-\infty$. Тогда
+\[
+\begin{aligned}
+ F(x,y)&=P\{X<x,\ Y<y\}\\
+ &=P\{-\infty<X<x,\ -\infty<Y<y\}\\
+ &=P\{-\infty<X<x\}P\{-\infty<Y<y\}=F_X(x)F_Y(y).
+\end{aligned}
+\]
+
+$3^\circ.$ Является обобщением свойств $1^\circ$ и $2^\circ$ (без доказательства).
+
+$4^\circ.$ Достаточность была доказана выше, до определения независимых
+случайных величин. Необходимость доказывается аналогично (самостоятельно).
+
+\sheet{60}
+\heading{Свойство 5. Необходимость и достаточность}
+
+а) Необходимость. Пусть $X$, $Y$ независимы.
+Тогда по определению
+\[
+ F(x,y)=F_X(x)F_Y(y).
+\]
+По свойствам непрерывных случайных величин и векторов
+\[
+\begin{aligned}
+ f(x,y)&=\frac{\partial^2 F(x,y)}{\partial x\,\partial y}
+ =\frac{\partial^2}{\partial x\,\partial y}\bigl[F_X(x)F_Y(y)\bigr]\\
+ &=\underbrace{\frac{dF_X(x)}{dx}}_{f_X(x)}
+ \cdot\underbrace{\frac{dF_Y(y)}{dy}}_{f_Y(y)}
+ =f_X(x)f_Y(y).
+\end{aligned}
+\]
+
+\beside{.29}{region}{б) Достаточность. Пусть
+\[
+ f(x,y)=f_X(x)f_Y(y).
+\]
+Нужно доказать, что
+\[
+ F(x,y)=F_X(x)F_Y(y).
+\]}
+
+Тогда по определению непрерывного случайного вектора
+\[
+\begin{aligned}
+ F(x,y)&=\iint_{\substack{-\infty<t_1<x\\-\infty<t_2<y}}
+ f(t_1,t_2)\,dt_1\,dt_2\\
+ &=\iint_{\substack{-\infty<t_1<x\\-\infty<t_2<y}}
+ f_X(t_1)f_Y(t_2)\,dt_1\,dt_2\\
+ &=\int_{-\infty}^{x}dt_1\int_{-\infty}^{y}f_X(t_1)f_Y(t_2)\,dt_2\\
+ &=\left(\int_{-\infty}^{x}f_X(t_1)\,dt_1\right)
+ \left(\int_{-\infty}^{y}f_Y(t_2)\,dt_2\right)\\
+ &=F_X(x)F_Y(y).
+\end{aligned}
+\]
+Последнее равенство следует из определения одномерной непрерывной
+случайной величины. $\blacksquare$
+
+\sheet{61}
+\heading{Примеры}
+
+\textbf{Пример 1.} Симметричную монету подбрасывают два раза.
+$X$ — число выпадений герба, $Y$ — номер броска, при котором герб
+впервые выпал. Если герб не выпал ни разу, полагаем $Y=3$.
+В таблице строки соответствуют значениям $X$, столбцы — значениям $Y$.
+\[
+ \renewcommand{\arraystretch}{1.5}
+ \setlength{\arraycolsep}{12pt}
+ \begin{array}{c|ccc|c}
+ X\backslash Y&1&2&3&p_X\\\hline
+ 0&0&0&\tfrac14&\tfrac14\\
+ 1&\tfrac14&\tfrac14&0&\tfrac12\\
+ 2&\tfrac14&0&0&\tfrac14\\\hline
+ p_Y&\tfrac12&\tfrac14&\tfrac14&1
+ \end{array}
+\]
+\[
+ P\{X=0,\ Y=1\}=0,\qquad
+ P\{X=0\}P\{Y=1\}=\frac14\cdot\frac12=\frac18\ne0.
+\]
+Таким образом, $p_{11}\ne p_{X,1}\cdot p_{Y,1}$. В силу свойства $4^\circ$
+случайные величины $X$ и $Y$ зависимы.
+
+\textbf{Пример 2.} Рассмотрим непрерывный случайный вектор из пункта 3.
+\[
+ f(x,y)=\begin{cases}
+ 4xy,&(x,y)\in K,\\
+ 0,&\text{иначе},
+ \end{cases}
+ \qquad K=[0,1]\times[0,1].
+\]
+\beside{.30}{square}{В примере было получено, что
+\[
+ f_X(x)=\begin{cases}2x,&x\in[0,1],\\0,&\text{иначе},\end{cases}
+\]
+\[
+ f_Y(y)=\begin{cases}2y,&y\in[0,1],\\0,&\text{иначе}.\end{cases}
+\]}
+Очевидно, для всех $(x,y)$
+\[
+ f(x,y)=f_X(x)f_Y(y).
+\]
+В квадрате $4xy=(2x)(2y)$, а вне квадрата обе части равны нулю.
+Следовательно, случайные величины $X$ и $Y$ независимы.
+
+\sheet{62}
+\heading{Независимость в совокупности}
+
+\textbf{Определение.} Случайные величины $X_1,\ldots,X_n$, заданные
+на одном и том же вероятностном пространстве, называются
+
+1) попарно независимыми, если для любых $i\ne j$ случайные величины
+$X_i$ и $X_j$ независимы,
+\[
+ F_{X_i,X_j}(x_i,x_j)=F_{X_i}(x_i)F_{X_j}(x_j),
+\]
+
+2) независимыми в совокупности, если
+\[
+ F(x_1,\ldots,x_n)=F_{X_1}(x_1)\cdots F_{X_n}(x_n),
+\]
+где $F$ — функция распределения случайного вектора $(X_1,\ldots,X_n)$,
+$F_{X_i}$ — маргинальная функция распределения его $i$-й компоненты.
+
+\heading{Замечания}
+
+1) Можно доказать, что если $X_1,\ldots,X_n$ независимы в совокупности,
+то $X_1,\ldots,X_n$ попарно независимы. Обратное неверно.
+
+2) Обобщения свойств $1^\circ$–$5^\circ$ будут верны для любого числа
+случайных величин, независимых в совокупности.
+
+Условие из обобщения свойства $4^\circ$
+\[
+ \begin{aligned}
+ p_{i_1\ldots i_n}
+ &=P\{(X_1,\ldots,X_n)=(x_{1,i_1},\ldots,x_{n,i_n})\}\\
+ &=p_{X_1,i_1}\cdots p_{X_n,i_n}.
+ \end{aligned}
+\]
+Условие из обобщения свойства $5^\circ$
+\[
+ \underbrace{f(x_1,\ldots,x_n)}_{\substack{\text{совместная плотность}\\
+ \text{вектора }(X_1,\ldots,X_n)}}
+ =\underbrace{f_{X_1}(x_1)\cdots f_{X_n}(x_n)}_{\text{маргинальные плотности}}.
+\]
+
+\sheet{63}
+\heading{Функции от случайных величин}
+\heading{Скалярная функция одномерной случайной величины}
+
+Пусть $X=X(\omega)$ — некоторая случайная величина,
+$\varphi\colon\mathbb R\to\mathbb R$ — измеримая скалярная функция.
+Тогда $\varphi(X)$ также будет одномерной случайной величиной.
+
+\textbf{Пример.} Пусть для некоторого изделия, имеющего форму цилиндра,
+$X$ — случайная величина, равная радиусу вала.
+Тогда площадь поперечного сечения вала $Y=\pi X^2$ — тоже случайная
+величина. В этом примере $\varphi(x)=\pi x^2$.
+
+\textbf{Основной вопрос.} Как, зная закон распределения случайной величины
+$X$ и функцию $\varphi$, найти закон распределения случайной величины
+$Y=\varphi(X)$?
+
+\textbf{I.} Пусть $X$ — дискретная случайная величина, имеющая ряд распределения
+\[
+ \renewcommand{\arraystretch}{1.4}
+ \begin{array}{c|ccccc}
+ X&x_1&\ldots&x_i&\ldots&x_n\\\hline
+ p_X&p_1&\ldots&p_i&\ldots&p_n
+ \end{array}
+\]
+\[
+ Y=\varphi(X),\qquad Y\in\{\varphi(x_i):i=\overline{1,n}\}.
+\]
+Случайная величина $Y=\varphi(X)$ в этом случае тоже будет дискретной,
+так как она не может принимать больше значений, чем $X$.
+
+При этом очевидно, что ряд распределения случайной величины $X$
+трансформируется в таблицу
+\[
+ \renewcommand{\arraystretch}{1.4}
+ \begin{array}{c|ccccc}
+ Y&\varphi(x_1)&\ldots&\varphi(x_i)&\ldots&\varphi(x_n)\\\hline
+ p&p_1&\ldots&p_i&\ldots&p_n
+ \end{array}
+\]
+
+\sheet{64}
+\heading{Преобразование ряда распределения}
+
+\textbf{Пример.} $Y=X^2$.
+\[
+ \renewcommand{\arraystretch}{1.5}
+ \begin{array}{c|ccc}
+ X&-1&0&1\\\hline
+ p&0{,}2&0{,}5&0{,}3
+ \end{array}
+ \qquad\Longrightarrow\qquad
+ \begin{array}{c|ccc}
+ \varphi(X)&1&0&1\\\hline
+ p&0{,}2&0{,}5&0{,}3
+ \end{array}
+\]
+\[
+ \begin{aligned}
+ P\{Y=1\}&=P\bigl\{\{X=-1\}+\{X=1\}\bigr\}\\
+ &=\reason[3]{\text{аксиома сложения}}=P\{X=-1\}+P\{X=1\}\\
+ &=0{,}2+0{,}3=0{,}5.
+ \end{aligned}
+\]
+\[
+ \renewcommand{\arraystretch}{1.5}
+ \begin{array}{c|cc}
+ Y&0&1\\\hline
+ p&0{,}5&0{,}5
+ \end{array}
+\]
+
+\begingroup\raggedright Если некоторые значения $\varphi(x_i)$ и $\varphi(x_j)$ совпадают, то
+соответствующие столбцы следует объединить, приписав этому значению
+суммарную вероятность.\par\endgroup
+
+\textbf{II.} Если $X$ — непрерывная случайная величина, то в зависимости
+от функции $\varphi$ случайная величина $Y=\varphi(X)$ может быть как
+непрерывной, так и дискретной или смешанного типа.
+
+\sheet{65}
+\heading{Случайная величина смешанного типа}
+
+\textbf{Пример.} Пусть $X\sim R[0,1]$.
+\[
+ f_X(x)=\begin{cases}
+ 1,&x\in[0,1],\\
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+\pictureline{.52}{uniform}
+\[
+ \varphi(x)=\begin{cases}
+ x^2,&x\in[0,\tfrac12],\\[3pt]
+ 1,&x\in(\tfrac12,1],\\[3pt]
+ 0,&\text{иначе}.
+ \end{cases}
+\]
+\[
+ Y=\varphi(X)\quad\Longrightarrow\quad
+ Y\in\left[0,\frac14\right]\cup\{1\}.
+\]
+\pictureline{.52}{mixed}
+
+$Y$ — случайная величина смешанного типа.
+\endgroup
