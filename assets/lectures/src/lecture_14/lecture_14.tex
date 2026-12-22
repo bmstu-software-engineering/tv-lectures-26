@@ -1,4 +1,5 @@
 \begingroup
+\graphicspath{{lecture_14/imgs/}}
 \setlength{\parskip}{6pt}
 \newcommand{\heading}[1]{\par{\Large\bfseries #1\par}}
 \newcommand{\sheet}[1]{\clearpage\typeout{Source page #1}}
@@ -16,7 +17,7 @@
 \large
 \newcommand{\cov}{\operatorname{cov}}
 \sheet{268}
-{\LARGE\bfseries\raggedright Лекция \the\lecture. Моменты и ковариация (16.12.2026)\par}
+{\LARGE\bfseries\raggedright Лекция \the\lecture. Моменты, квантили и ковариация (16.12.2026)\par}
 \heading{V. Экспоненциальное распределение}
 
 Пусть $X\sim\operatorname{Exp}(\lambda)$, $\lambda>0$. Тогда
@@ -140,8 +141,61 @@
  \mathring m_2=DX.
 \]
 
+\clearpage
+\heading{\textcircled{\small 5} Квантиль и медиана}
+
+Пусть $X$ — случайная величина, $\alpha\in(0,1)$.
+
+\textbf{Определение} \quad Квантилью уровня $\alpha$ случайной величины $X$ называют число $q_\alpha$, для которого
+\[
+ P\{X<q_\alpha\}\leqslant\alpha,\qquad
+ P\{X>q_\alpha\}\leqslant1-\alpha.
+\]
+\textbf{Замечание} \quad Если $X$ — непрерывная случайная величина, то $q_\alpha$ является решением уравнения
+
+\begin{minipage}{.5\linewidth}
+\includegraphics[width=\linewidth]{quantile.png}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}
+\[
+\begin{gathered}
+ \int_{-\infty}^{q_\alpha} f(x)\,dx=\alpha\\
+ \Updownarrow\\
+ F(q_\alpha)=\alpha.
+\end{gathered}
+\]
+\end{minipage}
+
+\textbf{Определение} \quad Медианой случайной величины $X$ называют её квантиль уровня $1/2$.
+
+\textbf{Пример} \quad $X\sim\mathrm{Exp}(\lambda)$. Найдём $\alpha$-квантиль и медиану.
+
+\textbf{Решение}
+
+\begin{minipage}{.53\linewidth}
+\[
+ f(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&\text{иначе}.\end{cases}
+\]
+\bigskip
+\[
+ F(x)=\begin{cases}0,&x\le0,\\1-e^{-\lambda x},&x>0.\end{cases}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}
+\includegraphics[width=\linewidth]{exponential.png}
+\end{minipage}
+\[
+ F(x)=\alpha\ \Longleftrightarrow\ 1-e^{-\lambda x}=\alpha
+ \ \Longleftrightarrow\ -\lambda x=\ln(1-\alpha).
+\]
+То есть
+\[
+ q_\alpha=-\frac{\ln(1-\alpha)}{\lambda},\qquad
+ q_{1/2}=-\frac{\ln(1/2)}{\lambda}=\frac{\ln 2}{\lambda}.
+\]
+
 \sheet{271}
-\heading{\textcircled{\small 5} Ковариация}
+\heading{\textcircled{\small 6} Ковариация}
 
 До сих пор мы рассматривали числовые характеристики одномерных случайных величин. Ковариация является характеристикой случайного вектора.
 
@@ -266,11 +320,11 @@ $5^\circ.$ Рассмотрим случайную величину $Z(t)=tX-Y$,
 \[
  |\cov(X,Y)|=\sqrt{DX\cdot DY}.
 \]
-Тогда дискриминант равен нулю. Квадратный трёхчлен
+\illustrated{.15\linewidth}{discriminant.png}{Тогда дискриминант равен нулю. Квадратный трёхчлен
 \[
  t^2DX-2t\cov(X,Y)+DY
 \]
-имеет только один корень. Обозначим его через $a$.
+имеет только один корень. Обозначим его через $a$.}
 
 При $t=a$ имеем
 \[
@@ -286,4 +340,14 @@ $5^\circ.$ Рассмотрим случайную величину $Z(t)=tX-Y$,
  \boxed{Y=aX+b.}
 \]
 
+Обратно, если $Y=aX+b$, то $Z(a)=aX-Y=-b$.
+Значит, $D[Z(a)]=0$. При $DX>0$ неотрицательный квадратный трёхчлен имеет корень, поэтому его дискриминант равен нулю и $|\cov(X,Y)|=\sqrt{DX\cdot DY}$.
+
+$6^\circ.$ По определению ковариации
+\begin{align*}
+ \cov(X,Y)&=M((X-m_1)(Y-m_2))\\
+ &=M[XY-m_1Y-m_2X+m_1m_2]\\
+ &=M[XY]-m_1m_2-m_2m_1+m_1m_2\\
+ &=M[XY]-m_1m_2=M[XY]-(MX)(MY).\quad\blacksquare
+\end{align*}
 \endgroup
