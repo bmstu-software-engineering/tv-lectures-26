@@ -154,9 +154,9 @@ f_Y(y)=\begin{cases}2y e^{-y^2},&y>0\\0,&y\le0\end{cases}
 \[
 MX=\int_{-\infty}^{+\infty}xf_X(x)\,dx=\int_0^{+\infty}2x^2 e^{-x^2}\,dx=
 \]
-\[=\left|\arr{l}{x=u\\2x e^{-x^2}\,dx=dv\\v=-e^{-x^2}}\right|=
+\[=\left|\arr{l}{\text{По частям}\\x=u,\quad du=dx\\2x e^{-x^2}\,dx=dv\\v=-e^{-x^2}}\right|=
 \underbrace{\left.-xe^{-x^2}\right|_0^{+\infty}}_{0}
-+\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}2\]
++\underbrace{\int_0^{+\infty}e^{-x^2}\,dx}_{\text{интеграл Пуассона}}=\frac{\sqrt\pi}2\]
 \[\int_{-\infty}^{+\infty}e^{-x^2}\,dx=\sqrt\pi\]
 \[\lim_{b\to+\infty}(-be^{-b^2}+0\cdot e^{-0})=
 \lim_{b\to+\infty}\frac{-b}{e^{b^2}}=
@@ -173,7 +173,8 @@ MX=\int_{-\infty}^{+\infty}xf_X(x)\,dx=\int_0^{+\infty}2x^2 e^{-x^2}\,dx=
 =\left.-e^{-x^2}\right|_0^{+\infty}=1\]
 \[DY=\frac{4-\pi}4\]
 \[4)\quad\operatorname{cov}(X,Y)=M[XY]-MX\cdot MY\]
-\[M[XY]=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xy f(x,y)\,dx\,dy=
+\[M[XY]=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}xy f(x,y)\,dx\,dy=\]
+\[=\int_0^{+\infty}\int_0^{+\infty}4x^2y^2e^{-x^2}e^{-y^2}\,dx\,dy=
 \int_0^{+\infty}2x^2e^{-x^2}\,dx\cdot\int_0^{+\infty}2y^2e^{-y^2}\,dy=\]
 \[=\int_0^{+\infty}x e^{-x^2}\,d(x^2)\cdot\int_0^{+\infty}y e^{-y^2}\,d(y^2)
 =\frac{\sqrt\pi}2\cdot\frac{\sqrt\pi}2=\frac\pi4\]
