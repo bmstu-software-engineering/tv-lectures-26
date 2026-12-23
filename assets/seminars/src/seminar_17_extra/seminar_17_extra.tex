@@ -27,6 +27,7 @@
 \qquad P\approx\begin{pmatrix}1&0{,}218\\0{,}218&1\end{pmatrix}
 \]
 \clearpage
+\red{Свойства числовых характеристик}
 \[
 \begin{aligned}
 1)\quad &M[aX+b]=aMX+b\\
@@ -37,6 +38,9 @@
 6)\quad &\scov(X+Y,Z)=\scov(X,Z)+\scov(Y,Z)
 \end{aligned}
 \]
+\bigskip
+Если $X$ и $Y$ независимы, то $\scov(X,Y)=0$.
+
 \bigskip
 \red{7.53}
 \[
@@ -101,7 +105,7 @@ DZ&=D[3X-2Y]=9DX+4DY+2\scov(3X,-2Y)=\\
 \[\rho_{XY}=-0{,}2\]
 \[Z=3X-2Y+4\]
 \[X:\qquad MX=-1,\qquad DX=4\]
-\[Y:\qquad MY=\frac{1+11}2=6,\qquad DY=\frac{(11-1)^2}{12}=\frac{25}3\]
+\[Y:\qquad MY=\frac{a+b}2=\frac{1+11}2=6,\qquad DY=\frac{(b-a)^2}{12}=\frac{(11-1)^2}{12}=\frac{25}3\]
 \midline{(середина отрезка равномерного распределения)}
 \[\scov(X,Y)=\rho_{XY}\sqrt{DX\cdot DY}
 =-0{,}2\cdot\sqrt{4\cdot\frac{25}3}=-\frac2{\sqrt3}\]
@@ -113,8 +117,9 @@ DZ&=D[3X-2Y+4]=9DX+4DY-2\cdot3\cdot2\scov(X,Y)=\\
 \end{aligned}
 \]
 \clearpage
+$(X,Y)$ — двумерный нормальный случайный вектор.
 \[
- (X,Y)\qquad\vec\mu=(-1,2)\qquad\Sigma=\begin{pmatrix}4&2\\2&9\end{pmatrix}
+ \vec\mu=(-1,2)\qquad\Sigma=\begin{pmatrix}4&2\\2&9\end{pmatrix}
 \]
 \[MX=-1,\qquad MY=2\]
 \[DX=4,\qquad DY=9,\qquad \scov(X,Y)=2\]
@@ -135,6 +140,8 @@ DZ&=D[X+2Y]=D[X]+D[2Y]+2\scov(X,2Y)=\\
 &=DX+4DY+4\scov(X,Y)=4+4\cdot9+4\cdot2=48
 \end{aligned}
 \]
+Если $X\sim N(m,\sigma^2)$ и $\sigma>0$, то
+\[P\{a<X<b\}=\Phi_0\left(\frac{b-m}{\sigma}\right)-\Phi_0\left(\frac{a-m}{\sigma}\right).\]
 \[\sigma_Z=\sqrt{DZ}=\sqrt{48}=4\sqrt3\]
 \[
 \begin{aligned}
@@ -163,7 +170,7 @@ P\{Z<0\}&=\Phi_0\left(\frac{0+4}{\sqrt{33}}\right)
 \end{aligned}
 \]
 \bigskip
-Условное распределение одной компоненты при условии, что другая компонента принимает конкретное значение, является нормальным законом распределения со следующими параметрами.
+Если $(X,Y)$ — двумерный нормальный случайный вектор, то при $Y=y$ условное распределение первой компоненты также является нормальным со следующими параметрами.
 \[
 M(X\mid Y=y)=m_1+\rho\frac{\sigma_1}{\sigma_2}(y-m_2)
 \]

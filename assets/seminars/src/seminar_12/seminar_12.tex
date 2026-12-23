@@ -157,7 +157,9 @@ $X$ — число успехов в схеме Бернулли при $n$ оп
 \bigskip
 \red{Задача 3}
 
-Тест из 5 вопросов. На каждый вопрос дано 4 варианта ответа, ровно один из них правильный. Студент знает ниху* и выбирает ответ случайно.
+Тест из 5 вопросов. На каждый вопрос дано 4 варианта ответа, ровно один из них правильный. Студент не знает ни одного ответа и выбирает ответ случайно.
+
+Составить ряд распределения, построить график и записать закон распределения.
 
 \medskip
 $X$ — число правильных ответов.
@@ -233,11 +235,11 @@ $X$ — число вызовов за час \qquad $X\in\{0,\ldots,n,\ldots\}$
 $X\sim\Pi(5)$
 \[
 \begin{aligned}
-\text{а)}\quad P\{X=2\}&=\frac{25e^{-5}}2=0{,}086\\[12pt]
+\text{а)}\quad P\{X=2\}&=\frac{25e^{-5}}2\approx 0{,}084\\[12pt]
 \text{б)}\quad P\{X\le 2\}&=\sum_{i=0}^{2}\frac{5^ie^{-5}}{i!}
 =e^{-5}+5e^{-5}+\frac{5^2e^{-5}}2\\
-&=e^{-5}\left(6+\frac{25}2\right)\approx 0{,}127\\[12pt]
-\text{в)}\quad P\{X\ge 2\}&=1-P\{X<2\}=1-(e^{-5}+5e^{-5})=1-6e^{-5}\approx 0{,}959
+&=e^{-5}\left(6+\frac{25}2\right)\approx 0{,}125\\[12pt]
+\text{в)}\quad P\{X\ge 2\}&=1-P\{X<2\}=1-(e^{-5}+5e^{-5})=1-6e^{-5}\approx 0{,}960
 \end{aligned}
 \]
 \bigskip
@@ -291,11 +293,11 @@ $F(x)$ — функция распределения \qquad $F(x)=P\{X<x\}$
 \begin{center}
 $\displaystyle 1.\quad f(x)\ge0$
 
-$\displaystyle 2.\quad \int_{-\infty}^{+\infty}f(x)=1$
+$\displaystyle 2.\quad \int_{-\infty}^{+\infty}f(x)\,dx=1$
 
 $\displaystyle 3.\quad P\{x_1\le X\le x_2\}=\int_{x_1}^{x_2}f(x)dx=F(x_2)-F(x_1)$
 
-$\displaystyle 4.\quad P\{X=x_0\}=0$
+$\displaystyle 4.\quad P\{X=x_0\}=\int_{x_0}^{x_0}f(x)\,dx=0$
 \end{center}
 
 \bigskip
@@ -387,7 +389,7 @@ P\{X>0{,}7\}&=1-P\{X\le0{,}7\}=1-F(0{,}7)=1-0{,}49=0{,}51
 \[
 \begin{aligned}
  \int_{-\infty}^{+\infty}f(t)dt&=1=\int_{-\infty}^1 0\,dx+\int_1^{+\infty}\frac a{x^2}\,dx\\
- &=0+\lim_{b\to\infty}\int_1^b \frac{a\,dx}{x^2}\\
+ &=0+\lim_{b\to+\infty}\int_1^b \frac{a\,dx}{x^2}\\
  &=\lim_{b\to+\infty}\left.\left(-\frac ax\right)\right|_1^b
  =\lim_{b\to+\infty}\left(-\frac ab+a\right)=a=1
 \end{aligned}
@@ -397,7 +399,7 @@ P\{X>0{,}7\}&=1-P\{X\le0{,}7\}=1-F(0{,}7)=1-0{,}49=0{,}51
  0\qquad x<1\\
  \begin{aligned}\int_{-\infty}^x f(x)dx&=\int_{-\infty}^1 0\,dx+
  \int_1^x\frac1{x^2}dx=0+\left.\left(-\frac1x\right)\right|_1^x
- \\&=-\frac1x+1=1-\frac1x\end{aligned}
+ \\&=-\frac1x+1=1-\frac1x=\frac{x-1}x,\quad x\ge1\end{aligned}
  \end{cases}
 \]
 
@@ -470,6 +472,36 @@ $a=0,\ b=15$
 \]
 \bigskip
 \[
- P\{X>5\}=1-P\{X\le5\}=1-P(5)
+\begin{aligned}
+ P\{X>5\}&=1-P\{X\le5\}=1-F(5)=1-\frac5{15}=\frac23\\[5pt]
+ P\{4\le X\le11\}&=F(11)-F(4)=\frac{11-4}{15}=\frac7{15}\\[5pt]
+ P\{X=7\}&=0
+\end{aligned}
+\]
+\midline{\Large\red{Экспоненциальный закон распределения}}
+\pair{.54}{
+\[
+ X\sim\mathrm{Exp}(\lambda),\qquad \lambda>0
+\]
+\[
+ f(x)=\begin{cases}
+ 0&x<0\\
+ \lambda e^{-\lambda x}&x\ge0
+ \end{cases}
+\]
+\[
+ F(x)=\begin{cases}
+ 0&x<0\\
+ 1-e^{-\lambda x}&x\ge0
+ \end{cases}
+\]
+}{.43}{\includegraphics[width=.83\linewidth]{exponential.png}}
+
+\red{Задача 1}\qquad $X\sim\mathrm{Exp}(0{,}2)$
+\[
+\begin{aligned}
+ 1)\quad P\{0<X<2\}&=F(2)-F(0)=1-e^{-0{,}4}\\
+ 2)\quad P\{X>3\}&=1-P\{X\le3\}=1-F(3)=e^{-0{,}6}
+\end{aligned}
 \]
 \endgroup
