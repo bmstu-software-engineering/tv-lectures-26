@@ -4,7 +4,7 @@
 
 - [PDF лекций](./tv-lectures-26.pdf)
 - [Ответы на вопросы к РК3](./generated/tv-rk3-answers.pdf) · [Вопросы](./assets/answers/docs/tv-rk3.pdf)
-- PDF семинаров (will be later)
+- [PDF семинаров](./tv-seminars-26.pdf)
 
 ## Благодарности
 

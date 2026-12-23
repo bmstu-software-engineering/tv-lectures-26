@@ -1,0 +1,507 @@
+\begingroup
+\large
+\graphicspath{{seminar_12/imgs/}}
+\midline{\Large\red{Семинар 12}}
+\midline{\red{21.11.26}}
+\midline{\Large\red{Случайные величины. Дискретная случайная величина}}
+\red{Определение.}\quad $X:\ \Omega\to\mathbb R:$
+
+\hspace{3em}$\forall x\in\mathbb R:$ множество $\{\omega:X(\omega)<x\}\in\beta$ — случайное событие.
+
+\red{Определение.}\quad Дискретная случайная величина — случайная величина, для которой множество значений конечно или счётно.
+
+\medskip
+\red{Закон распределения}
+
+\red{--} аналитический способ
+\[
+\begin{gathered}
+X\in\{x_1,\ldots,x_n,\ldots\}\\
+P\{X=x_i\}=F(x_i)
+\end{gathered}
+\]
+\red{--} ряд распределения
+\[
+\arr{|c|cccc|c|}{\hline X&x_1&x_2&\ldots&x_n&\ldots\\\hline
+P&p_1&p_2&\ldots&p_n&\ldots\\\hline}
+\qquad \sum p_i=1
+\]
+\pair{.60}{
+\red{--} функция распределения
+\[
+ F(x)=P\{X<x\}
+\]
+\[
+F(x)=\begin{cases}
+0,&x\le x_1\\
+p_1,&x_1<x\le x_2\\
+p_1+p_2,&x_2<x\le x_3\\
+\ldots&\vdots\\
+p_1+p_2+\ldots+p_{n-1},&x_{n-1}<x\le x_n\\
+\ldots&x>x_n
+\end{cases}
+\]
+}{.395}{\includegraphics[width=1\linewidth]{discrete.png}}
+\[
+ P\{x_1\le X<x_2\}=F(x_2)-F(x_1)
+\]
+\red{Задача 1.}
+
+\pair{.4}{Один раз бросают кость.
+
+чётное число $\Rightarrow\quad+8$
+
+нечётное число, но $>1\quad\Rightarrow-1$
+
+$1\Rightarrow\quad-10$}{.56}{
+$X$ — выигрыш игрока
+
+$X\in\{-10,-1,8\}$
+
+$\Omega=\{\text{‘1’, ‘2’, \ldots, ‘6’}\}$
+
+$A=\{\text{‘2’, ‘4’, ‘6’}\}$
+
+$B=\{\text{‘3’, ‘5’}\}$
+
+$C=\{\text{‘1’}\}$}
+
+\clearpage
+\[
+\begin{aligned}
+P\{X=-10\}&=P(C)=\tfrac16\\
+P\{X=-1\}&=P(B)=\tfrac26\\
+P\{X=8\}&=P(A)=\tfrac36
+\end{aligned}
+\]
+Ряд распределения
+\[
+\arr{cccc}{X&-10&-1&8\\P&\frac16&\frac26&\frac36}
+\]
+\pair{.44}{Функция распределения
+\[
+ F(x)=\begin{cases}
+ 0&x\le-10\\
+ \frac16&-10<x\le-1\\
+ \frac36&-1<x\le8\\
+ 1&x>8
+ \end{cases}
+\]}{.52}{\includegraphics[width=1\linewidth]{dice.png}}
+
+\medskip
+\red{Задача 2.}
+
+Из 10 деталей, среди которых 2 бракованные, выбирают 3.
+
+$X$ — число бракованных деталей среди трёх выбранных.
+
+$X\in\{0,1,2\}$
+\[
+\begin{aligned}
+\Omega&=\{\{x_1,x_2,x_3\}:x_i\in\{1,\ldots,10\}, i=\overline{1,3},\ x_i\ne x_j\text{ при }i\ne j\}\\
+A&=\{\{x_1,x_2,x_3\}:x_i\in\{3,\ldots,10\},i=\overline{1,3},\ x_i\ne x_j\text{ при }i\ne j\}\\
+B&=\{\{x_1,x_2,x_3\}:x_1\in\{1,2\},\ x_{2,3}\in\{3,\ldots,10\},\ x_i\ne x_j\text{ при }i\ne j\}\\
+C&=\{\{x_1,x_2,x_3\}:x_{1,2}\in\{1,2\},\ x_3\in\{3,\ldots,10\},\ x_i\ne x_j\text{ при }i\ne j\}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+P(X=0)&=P(A)=\frac{C_8^3}{C_{10}^3}
+=\frac{8!}{3!5!}\cdot\frac{3!7!}{10!}
+=\frac{8\cdot7}{9\cdot10}=\frac7{15}\\[5pt]
+P(X=1)&=P(B)=\frac{C_2^1\cdot C_8^2}{C_{10}^3}
+=\frac{2!\cdot8!}{2!\,6!}\cdot\frac{3!\cdot7!}{10!}
+=\frac{7\cdot8\cdot3!}{9\cdot10}=\frac7{15}\\[5pt]
+P(X=2)&=P(C)=\frac{C_2^2\cdot C_8^1}{C_{10}^3}
+=\frac{8!}{1!\,7!}\cdot\frac{3!\cdot7!}{10!}=\frac1{15}
+\end{aligned}
+\]
+\[
+\arr{cccc}{X&0&1&2\\P&\frac7{15}&\frac7{15}&\frac1{15}}
+\]
+
+\clearpage
+\pair{.4}{
+\[
+F(x)=\begin{cases}
+0&x\le0\\
+\frac7{15}&0<x\le1\\
+\frac{14}{15}&1<x\le2\\
+1&x>2
+\end{cases}
+\]}{.53}{\includegraphics[width=1\linewidth]{defects.png}}
+\bigskip
+\midline{\Large\red{Биномиальное распределение}}
+\midline{\large Схема Бернулли}
+\[
+\begin{aligned}
+&n\text{ независимых опытов}\\
+&A=\{\text{успех}\}&&p=P(A)\\
+&\bar A=\{\text{неудача}\}&&q=1-p
+\end{aligned}
+\]
+$X$ — число успехов в схеме Бернулли при $n$ опытах.
+\[
+ X=\{0,1,\ldots,n\}\qquad i=\overline{0,n}
+\]
+\[
+ P\{X=i\}=C_n^i\,p^i q^{n-i}
+\]
+Ряд распределения для биномиального распределения
+\[
+\arr{cccccc}{X&0&1&2&\ldots&n\\P&q^n&C_n^1p q^{n-1}&C_n^2 p^2q^{n-2}&\ldots&p^n}
+\]
+\[
+ X\sim B(n,p)
+\]
+\bigskip
+\red{Задача 3}
+
+Тест из 5 вопросов. На каждый вопрос дано 4 варианта ответа, ровно один из них правильный. Студент не знает ни одного ответа и выбирает ответ случайно.
+
+Составить ряд распределения, построить график и записать закон распределения.
+
+\medskip
+$X$ — число правильных ответов.
+
+$X\in\{0,1,\ldots,5\}$
+
+\midline{Схема Бернулли}
+\midline{$n=5$ — число опытов}
+
+\clearpage
+\[
+\begin{aligned}
+A&=\{\text{правильный ответ}\}\text{ — успех} & p&=P(A)=\tfrac14\\
+\bar A&=\{\text{неправильный ответ}\}\text{ — неудача} &q&=1-p=\tfrac34
+\end{aligned}
+\]
+$X\sim B(5,\tfrac14)$
+
+Аналитический способ
+\[
+P\{X=i\}=C_5^i\,p^i q^{5-i}
+\]
+\[
+\setlength{\arraycolsep}{4pt}
+\arr{ccccccc}{
+X&0&1&2&3&4&5\\
+P&(\frac34)^5&5\cdot\frac14(\frac34)^4&10(\frac14)^2(\frac34)^3&
+10(\frac14)^3(\frac34)^2&5(\frac14)^4\frac34&(\frac14)^5}
+\]
+\[
+\arr{ccccccc}{X&0&1&2&3&4&5\\
+P&\frac{243}{1024}&\frac{405}{1024}&\frac{270}{1024}&\frac{90}{1024}&\frac{15}{1024}&\frac1{1024}}
+\]
+\[
+F(x)=\begin{cases}
+0&x\le0\\[3pt]
+\dfrac{243}{1024}&0<x\le1\\[5pt]
+\dfrac{648}{1024}&1<x\le2\\[5pt]
+\dfrac{918}{1024}&2<x\le3\\[5pt]
+\dfrac{1008}{1024}&3<x\le4\\
+&\ldots
+\end{cases}
+\]
+\bigskip
+\midline{\Large\red{Распределение Пуассона}}
+\midline{(закон редких явлений)}
+\midline{Схема Бернулли при $\ p\sim0$}
+\[
+ X\sim\Pi(\lambda)
+\]
+\[
+ P\{X=i\}=\frac{\lambda^i e^{-\lambda}}{i!}
+\]
+\[
+\arr{ccccccc}{X&0&1&2&\ldots&n&\ldots\\
+P&e^{-\lambda}&\lambda e^{-\lambda}&\frac{\lambda^2 e^{-\lambda}}{2}&\ldots&\frac{\lambda^n e^{-\lambda}}{n!}&\ldots}
+\]
+
+\clearpage
+\red{Задача 4.}
+
+Случайное число вызовов $X$ в течение часа распределено по закону Пуассона с параметром $\lambda=5$. Найти вероятности следующих событий.
+\[
+\begin{aligned}
+&\text{а)}\quad X=2\\
+&\text{б)}\quad X\le 2\\
+&\text{в)}\quad X\ge 2
+\end{aligned}
+\]
+\bigskip
+$X$ — число вызовов за час \qquad $X\in\{0,\ldots,n,\ldots\}$
+
+$X\sim\Pi(5)$
+\[
+\begin{aligned}
+\text{а)}\quad P\{X=2\}&=\frac{25e^{-5}}2\approx 0{,}084\\[12pt]
+\text{б)}\quad P\{X\le 2\}&=\sum_{i=0}^{2}\frac{5^ie^{-5}}{i!}
+=e^{-5}+5e^{-5}+\frac{5^2e^{-5}}2\\
+&=e^{-5}\left(6+\frac{25}2\right)\approx 0{,}125\\[12pt]
+\text{в)}\quad P\{X\ge 2\}&=1-P\{X<2\}=1-(e^{-5}+5e^{-5})=1-6e^{-5}\approx 0{,}960
+\end{aligned}
+\]
+\bigskip
+{\color{home}Домашнее задание \quad 4.24, 4.27, 4.29, 4.30}
+
+\bigskip
+\midline{\Large\red{Геометрическое распределение}}
+\midline{Схема Бернулли до первого успеха}
+\[
+\begin{aligned}
+&X\text{ — число испытаний до первого успеха}\\
+&X\in\{0,1,\ldots,n,\ldots\}\qquad X\sim Ge(p)\\
+&P\{X=i\}=p\cdot q^i
+\end{aligned}
+\]
+\[
+\arr{cccccccc}{X&0&1&2&3&\ldots&n&\ldots\\
+P&p&qp&q^2p&q^3p&\ldots&q^np&\ldots}
+\]
+
+\clearpage
+\midline{\Large\red{Непрерывная случайная величина}}
+\red{Определение.}\quad $X$ — непрерывная случайная величина, если
+\[
+ \exists\ f(x):\quad F(x)=\int_{-\infty}^{x} f(t)dt
+\]
+
+$F(x)$ — функция распределения \qquad $F(x)=P\{X<x\}$
+
+\pair{.57}{\raggedright
+\textbf{Закон распределения}
+
+1) плотность распределения $f(x)$
+
+\quad (дифференциальный закон распределения)
+
+2) функция распределения \qquad $F(x)$
+
+\quad (интегральный закон распределения)
+\[
+ (F(x))'=f(x)
+\]
+\[
+ F(x)=\int_{-\infty}^{x}f(t)dt
+\]
+}{.405}{
+\includegraphics[width=.196875\linewidth]{density-left.png}\includegraphics[width=.703125\linewidth]{density-right.png}\par
+\includegraphics[width=1\linewidth]{cumulative.png}
+}
+
+\begin{center}
+$\displaystyle 1.\quad f(x)\ge0$
+
+$\displaystyle 2.\quad \int_{-\infty}^{+\infty}f(x)\,dx=1$
+
+$\displaystyle 3.\quad P\{x_1\le X\le x_2\}=\int_{x_1}^{x_2}f(x)dx=F(x_2)-F(x_1)$
+
+$\displaystyle 4.\quad P\{X=x_0\}=\int_{x_0}^{x_0}f(x)\,dx=0$
+\end{center}
+
+\bigskip
+\red{Задача 1.}
+\[
+ F(x)=\begin{cases}0&x\le0\\x^2&0<x\le1\\1&x>1\end{cases}
+ \qquad
+ f(x)=\begin{cases}0&x\le0\\2x&0<x\le1\\0&x>1\end{cases}
+\]
+\pair{.34}{
+1) $f(x)$ — плотность
+
+2) $F(x)$ и $f(x)$
+
+3) $P\{0{,}25<X\le0{,}5\}$
+
+4) $P\{X<0{,}3\}$
+
+5) $P\{X>0{,}7\}$
+}{.64}{\includegraphics[width=1\linewidth]{square.png}}
+
+\clearpage
+\[
+\begin{aligned}
+P\{0{,}25<X\le0{,}5\}&=F(0{,}5)-F(0{,}25)=
+\left(\frac12\right)^2-\left(\frac14\right)^2
+=\frac14-\frac1{16}=\frac3{16}\\[6pt]
+P\{X<0{,}3\}&=F(0{,}3)=0{,}09\\[6pt]
+P\{X>0{,}7\}&=1-P\{X\le0{,}7\}=1-F(0{,}7)=1-0{,}49=0{,}51
+\end{aligned}
+\]
+\[
+ F(x)=b+a\cdot\operatorname{arctg}x
+\]
+1) \quad $a,b$ — ?
+
+2) \quad $f(x)$
+
+3) \quad $P\{-1\le X\le0\}$
+
+\pair{.715}{
+\[
+\left\{\begin{aligned}
+\lim_{x\to-\infty} F(x)&=0\\
+\lim_{x\to+\infty} F(x)&=1
+\end{aligned}\right.
+\quad
+\begin{aligned}
+\lim_{x\to-\infty}(b+a\operatorname{arctg}x)&=0\\
+\lim_{x\to+\infty}(b+a\operatorname{arctg}x)&=1
+\end{aligned}
+\]
+\[
+ F(x)=\frac12+\frac1\pi\operatorname{arctg}x
+\]
+\[
+ f(x)=(F(x))'=\frac a{1+x^2}=\frac1{\pi(1+x^2)}
+\]
+}{.28}{
+\[
+\begin{gathered}
+ b=\frac{a\pi}2\\
+ b=1-\frac{a\pi}2\\
+ 1-\frac{a\pi}2=\frac{a\pi}2\\
+ 1=a\pi\\
+ a=\tfrac1\pi\\
+ b=\tfrac12
+\end{gathered}
+\]}
+\[
+ P\{-1\le x\le0\}=F(0)-F(-1)=-\frac1\pi\left(-\frac\pi4\right)=\frac14
+\]
+\red{Задача 2.}
+\[
+ \underset{\text{плотность}}{f(x)}=\begin{cases}0&x<1\\\frac a{x^2}&x\ge1\end{cases}
+ \qquad\qquad\int_a^b 0\,dx=C-C
+\]
+\pair{.23}{
+1) \quad $a$ — ?
+
+2) \quad $F(x)$
+
+3) \quad $f(x)$ и $F(x)$
+
+4) \quad $P\{2<X<3\}$
+
+5) \quad $P\{X>5\}$
+}{.75}{
+\[
+\begin{aligned}
+ \int_{-\infty}^{+\infty}f(t)dt&=1=\int_{-\infty}^1 0\,dx+\int_1^{+\infty}\frac a{x^2}\,dx\\
+ &=0+\lim_{b\to+\infty}\int_1^b \frac{a\,dx}{x^2}\\
+ &=\lim_{b\to+\infty}\left.\left(-\frac ax\right)\right|_1^b
+ =\lim_{b\to+\infty}\left(-\frac ab+a\right)=a=1
+\end{aligned}
+\]}
+\[
+ F(x)=\begin{cases}
+ 0\qquad x<1\\
+ \begin{aligned}\int_{-\infty}^x f(x)dx&=\int_{-\infty}^1 0\,dx+
+ \int_1^x\frac1{x^2}dx=0+\left.\left(-\frac1x\right)\right|_1^x
+ \\&=-\frac1x+1=1-\frac1x=\frac{x-1}x,\quad x\ge1\end{aligned}
+ \end{cases}
+\]
+
+\clearpage
+\midline{\includegraphics[width=.95\linewidth]{inverse.png}}
+\[
+\begin{aligned}
+ P\{2<X<3\}&=F(3)-F(2)=\frac16\\[5pt]
+ P\{X>5\}&=1-P\{X\le5\}=1-\frac{5-1}5=\frac15
+\end{aligned}
+\]
+\midline{\Large\red{Равномерный закон распределения}}
+\pair{.485}{
+\[
+ f(x)=\begin{cases}
+ \dfrac1{b-a}&a\le x\le b\\[6pt]
+ 0&x>b\text{ или }x<a
+ \end{cases}
+\]
+}{.47}{\includegraphics[width=.9\linewidth]{uniform-density.png}}
+\pair{.485}{
+\[
+ F(x)=\begin{cases}
+ 0&x<a\\
+ \dfrac{x-a}{b-a}&a\le x\le b\\
+ 1&x>b
+ \end{cases}
+\]
+}{.47}{\includegraphics[width=.9\linewidth]{uniform-cdf.png}}
+
+1.
+
+Автобусы ходят с интервалом 15 минут.
+
+Студент приходит на остановку, не сверяясь с расписанием.
+
+\quad 1) $f(x)$
+
+\quad 2) $F(x)$
+
+\clearpage
+3) $P\{X>5\}$
+
+4) $P\{4\le X\le11\}$
+
+5) $P\{X=7\}=0$
+
+\bigskip
+$X$ — время ожидания автобуса. Распределение равномерное.
+
+\bigskip
+$a=0,\ b=15$
+\[
+ f(x)=\begin{cases}
+ \dfrac1{b-a}&a\le x\le b\\[5pt]
+ 0&x<a\ /\ x>b
+ \end{cases}
+ =
+ \begin{cases}
+ \dfrac1{15}&0\le x\le15\\[5pt]
+ 0&x<0,\ x>15
+ \end{cases}
+\]
+\[
+ F(x)=\begin{cases}
+ 0&x<0\\
+ \dfrac{x}{15}&0\le x\le15\\
+ 1&x>15
+ \end{cases}
+\]
+\bigskip
+\[
+\begin{aligned}
+ P\{X>5\}&=1-P\{X\le5\}=1-F(5)=1-\frac5{15}=\frac23\\[5pt]
+ P\{4\le X\le11\}&=F(11)-F(4)=\frac{11-4}{15}=\frac7{15}\\[5pt]
+ P\{X=7\}&=0
+\end{aligned}
+\]
+\midline{\Large\red{Экспоненциальный закон распределения}}
+\pair{.54}{
+\[
+ X\sim\mathrm{Exp}(\lambda),\qquad \lambda>0
+\]
+\[
+ f(x)=\begin{cases}
+ 0&x<0\\
+ \lambda e^{-\lambda x}&x\ge0
+ \end{cases}
+\]
+\[
+ F(x)=\begin{cases}
+ 0&x<0\\
+ 1-e^{-\lambda x}&x\ge0
+ \end{cases}
+\]
+}{.43}{\includegraphics[width=.83\linewidth]{exponential.png}}
+
+\red{Задача 1}\qquad $X\sim\mathrm{Exp}(0{,}2)$
+\[
+\begin{aligned}
+ 1)\quad P\{0<X<2\}&=F(2)-F(0)=1-e^{-0{,}4}\\
+ 2)\quad P\{X>3\}&=1-P\{X\le3\}=1-F(3)=e^{-0{,}6}
+\end{aligned}
+\]
+\endgroup
