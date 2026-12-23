@@ -1,0 +1,206 @@
+\begingroup
+\large
+\graphicspath{{seminar_13/imgs/}}
+\midline{\Large\red{Семинар 13}}
+\midline{\red{28.11.26}}
+\midline{\Large\red{Нормальное распределение}}
+\midline{(закон Гаусса)}
+\[
+ X\sim N(m,\sigma^2)
+\]
+$m$ — математическое ожидание (среднее значение)
+
+$\sigma^2$ — дисперсия
+
+$\sigma$ — среднее квадратическое отклонение
+
+$\sigma\ge 0$
+
+\medskip
+1) Функция плотности распределения
+\[
+ f_{m,\sigma^2}=\frac{1}{\sqrt{2\pi}\cdot\sigma}\,e^{-\frac{(x-m)^2}{2\sigma^2}}
+\]
+\midline{\includegraphics[width=.48\linewidth]{normal-density.png}}
+
+2) Функция распределения
+\[
+ F_{m,\sigma^2}=\frac{1}{\sqrt{2\pi}\,\sigma}
+ \int_{-\infty}^{x}e^{-\frac{(t-m)^2}{2\sigma^2}}\,dt
+\]
+\midline{\includegraphics[width=.63\linewidth]{normal-cdf.png}}
+
+\clearpage
+\[
+ X\sim N(0,1)
+\]
+\[
+ \Phi(x)=\frac1{\sqrt{2\pi}}\int_{-\infty}^{x}e^{-\frac{t^2}{2}}\,dt
+\]
+\[
+ \Phi_0(x)=\frac1{\sqrt{2\pi}}\int_0^{x}e^{-\frac{t^2}{2}}\,dt
+\]
+\[
+ \Phi_0(-x)=-\Phi_0(x)
+\]
+\midline{\includegraphics[width=.78\linewidth]{normal-area.png}}
+\[
+ \Phi(x)=P\{X<x\}
+\]
+\[
+ P\{a\le X\le b\}=\Phi(b)-\Phi(a)=\Phi_0(b)-\Phi_0(a)
+\]
+\bigskip
+\[
+ X\sim N(m,\sigma^2)
+\]
+\[
+\begin{aligned}
+ P\{a\le X\le b\}
+ &=\Phi\left(\frac{b-m}{\sigma}\right)-\Phi\left(\frac{a-m}{\sigma}\right)\\[6pt]
+ &=\Phi_0\left(\frac{b-m}{\sigma}\right)-\Phi_0\left(\frac{a-m}{\sigma}\right)
+\end{aligned}
+\]
+
+\clearpage
+\red{4.33}\qquad $X\sim N(2,1)$\hfill $m=2,\quad\sigma^2=1,\quad\sigma=1$
+\[
+\begin{aligned}
+ P\{1<X<5\}
+ &=\Phi\left(\frac{5-2}{1}\right)-\Phi\left(\frac{1-2}{1}\right)=\Phi(3)-\Phi(-1)\\
+ &=0{,}9986-0{,}1587=0{,}8399\\
+ &=\Phi_0(3)-\Phi_0(-1)=\Phi_0(3)+\Phi_0(1)\\
+ &=0{,}49865+0{,}34134=0{,}83999
+\end{aligned}
+\]
+\red{Задача 1.}
+
+$X$ — случайное отклонение размера детали от эталона.
+
+$X\sim N(1,4)$\qquad $m=1,\quad\sigma=2,\quad\sigma^2=4$
+
+1) $P\{-1<X<2\}$
+
+2) $P\{X<0\}$
+
+3) Процент деталей, которые отличаются от эталона не более чем на 5 мм.
+
+4) $P\{X<b\}=0{,}9$
+
+\red{Решение}
+\[
+\begin{aligned}
+1)\quad &\Phi_0\left(\frac{2-1}{2}\right)-\Phi_0\left(\frac{-1-1}{2}\right)
+ =\Phi_0(0{,}5)-\Phi_0(-1)\\
+ &=0{,}19146+0{,}34134=0{,}5328
+\end{aligned}
+\]
+\[
+\begin{aligned}
+2)\quad P\{-\infty<X<0\}
+ &=\Phi_0\left(\frac{0-1}{2}\right)-\Phi_0(-\infty)\\
+ &=\Phi_0(+\infty)-\Phi_0\left(\frac12\right)\\
+ &=\frac12-0{,}19146=0{,}30854
+\end{aligned}
+\]
+\[
+\begin{aligned}
+3)\quad P\{-5\le X\le5\}&=\Phi_0(2)-\Phi_0(-3)=\Phi_0(2)+\Phi_0(3)\\
+ &=0{,}47725+0{,}49865=0{,}9759\ \Rightarrow\ 97{,}59\%
+\end{aligned}
+\]
+\[
+\begin{aligned}
+4)\quad P\{X<b\}&=\Phi_0\left(\frac{b-1}{2}\right)-\Phi_0(-\infty)\\
+ &=\Phi_0\left(\frac{b-1}{2}\right)+\Phi_0(+\infty)\\
+ &=0{,}9\ \Rightarrow\ \Phi_0\left(\frac{b-1}{2}\right)=0{,}4\\
+ &\frac{b-1}{2}=1{,}28\\
+ &b-1=2{,}56\ \Rightarrow\ b=3{,}56
+\end{aligned}
+\]
+
+\clearpage
+\red{4.36}\qquad $X\sim N(m,\sigma^2)$
+
+$m=0$
+
+Найти $\sigma$
+\[
+\begin{gathered}
+ P\{-0{,}3\le X\le0{,}3\}=0{,}5\ \Rightarrow\\
+ \Rightarrow\ \Phi_0\left(\frac{0{,}3}{\sigma}\right)
+ -\Phi_0\left(\frac{-0{,}3}{\sigma}\right)=0{,}5\ \Rightarrow\\
+ \Rightarrow\ 2\Phi_0\left(\frac{0{,}3}{\sigma}\right)=0{,}5
+ \ \Rightarrow\ \Phi_0\left(\frac{0{,}3}{\sigma}\right)=0{,}25\\
+ \Phi_0\left(\frac{0{,}3}{\sigma}\right)=\Phi_0(0{,}67)\\
+ 0{,}3=\sigma\cdot0{,}67\\
+ \sigma=\frac{0{,}3}{0{,}67}\approx0{,}448
+\end{gathered}
+\]
+{\color{home}Домашнее задание \quad 4.34, 4.35, 4.37, 4.39}
+
+\bigskip
+\midline{\Large\red{Случайные векторы}}
+\red{Определение.}\quad $\vec X=(X_1,X_2,\ldots,X_n)$
+
+\red{Определение.}\quad $\vec X=(X_1,\ldots,X_n)$ — дискретный случайный вектор, если для каждого $i$ величина $X_i$ — дискретная случайная величина.
+\[
+ \vec Z=(X,Y)
+\]
+Закон распределения
+\[
+\begin{aligned}
+ X&\in\{x_1,x_2,\ldots,x_m\}, & i&=\overline{1,m}\\
+ Y&\in\{y_1,y_2,\ldots,y_n\}, & j&=\overline{1,n}
+\end{aligned}
+\]
+
+\clearpage
+1)
+\[
+\arr{c|ccc|c}{
+ X\backslash Y & y_1&\ldots&y_n&P_{X,i}\\\hline
+ x_1 &p_{11}&\ldots&p_{1n}&P_{X,1}=\sum_{j=1}^n p_{1j}\\
+ \vdots&\vdots&\ddots&\vdots&\vdots\\
+ x_m &p_{m1}&\ldots&p_{mn}&P_{X,m}=\sum_{j=1}^n p_{mj}\\\hline
+ P_{Y,j}&P_{Y,1}=\sum_{i=1}^m p_{i1}&\ldots&P_{Y,n}=\sum_{i=1}^m p_{in}&1}
+\]
+\[
+ \sum_{i=1}^m P_{X,i}=1,\qquad \sum_{j=1}^n P_{Y,j}=1
+\]
+\[
+ p_{ij}=P\{(X,Y)=(x_i,y_j)\}=P\{\{X=x_i\}\{Y=y_j\}\}
+\]
+2) Маргинальные законы распределения
+\[
+ \arr{c|ccc}{X&x_1&\ldots&x_m\\P_{X,i}&P_{X,1}&\ldots&P_{X,m}}
+ \qquad
+ \arr{c|ccc}{Y&y_1&\ldots&y_n\\P_{Y,j}&P_{Y,1}&\ldots&P_{Y,n}}
+\]
+3) Являются ли случайные величины независимыми?
+
+Дискретные случайные величины $X$, $Y$ независимы, если
+\[
+ P\{\{X=x_i\}\{Y=y_j\}\}=P\{X=x_i\}\cdot P\{Y=y_j\}
+\]
+\red{Задача 2.}
+
+Бросают 2 кубика.
+
+$X$ — чётность числа очков на первом кубике.
+
+$X\in\{0,1\}$,\qquad 0 — чётное, 1 — нечётное.
+
+$Y$ — чётность суммы на двух кубиках.
+
+$Y\in\{0,1\}$
+
+1) Построить закон распределения $(X,Y)$.
+
+2) Найти маргинальные распределения.
+
+3) Зависимы или независимы $X$ и $Y$?
+\[
+ 1)\qquad \arr{c|cc}{X\backslash Y&0&1\\\hline 0&&\\1&&}
+\]
+\endgroup
