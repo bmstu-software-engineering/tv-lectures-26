@@ -3,6 +3,11 @@
 \hypersetup{pdftitle={\coverDiscipline. \coverAssessment. \coverModule. \coverTitle},hidelinks,hypertexnames=false}
 \newcommand{\sheet}[1]{}
 \newcommand{\heading}[1]{\par\medskip\textbf{#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\pictureline}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2.png}\par}}
+\newcommand{\beside}[3]{\illustrated{#1\linewidth}{#2.png}{#3}}
+\newcommand{\reason}[2][4]{\left\lvert\;\begin{gathered}#2\end{gathered}\;\right\rvert}
 \newcommand{\question}[3]{%
   \pdfbookmark[1]{Вопрос #1}{q#1}%
   {\color{ink}\large\bfseries Вопрос #1\hfill{\small\normalfont #3}\par}\nobreak

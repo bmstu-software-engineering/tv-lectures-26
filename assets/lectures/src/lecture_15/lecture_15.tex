@@ -145,6 +145,7 @@ $\displaystyle\Sigma_{\vY}=B^T\Sigma_{\vX}B$.
 
 \sheet{06}
 \begin{center}\Large\key{7. Условные распределения}\end{center}
+% BEGIN: conditional-notation
 Пусть \quad 1) $(X,Y)$ — двумерный случайный вектор,
 
 2) известно, что в результате случайного эксперимента случайная величина $Y$ приняла значение $y$, то есть $Y=y$.
@@ -169,7 +170,9 @@ $\displaystyle\Sigma_{\vY}=B^T\Sigma_{\vX}B$.
  f_X(x),\quad f_Y(y),\quad F_X(x),\quad F_Y(y)
 \]
 — функции плотности случайных величин $X$ и $Y$ и функции распределения этих случайных величин соответственно.
+% END: conditional-notation
 
+% BEGIN: conditional-discrete
 \key{I. Дискретный случай.} Вектор $(X,Y)$ принимает значения $(x_i,y_j)$, $i=\overline{1,m}$, $j=\overline{1,n}$.
 
 \sheet{07}
@@ -191,6 +194,7 @@ $\displaystyle\Sigma_{\vY}=B^T\Sigma_{\vX}B$.
  \tau_{ij}=P\{Y=y_j\mid X=x_i\}=\frac{p_{ij}}{p_{X,i}},\qquad j=\overline{1,n},
 \]
 задают условное распределение случайной величины $Y$ при условии $X=x_i$ для данного значения $i$.
+% END: conditional-discrete
 
 \key{Пример} \quad Закон распределения двумерного дискретного вектора $(X,Y)$ задан таблицей. Найти условные законы распределения (все) случайных величин $X$ и $Y$.
 \[
@@ -239,6 +243,7 @@ $\displaystyle\Sigma_{\vY}=B^T\Sigma_{\vX}B$.
 \]}
 Каждая строка этой таблицы отвечает одному закону распределения.
 
+% BEGIN: conditional-density
 \key{II. Непрерывный случай.} Пусть $(X,Y)$ имеет плотность $f(x,y)$.
 
 По аналогии с дискретным случаем можно было бы попытаться разделить
@@ -256,6 +261,7 @@ $P\{X<x,\ Y=y\}$ на $P\{Y=y\}$. Но для непрерывной случа�
 \[
  F_{X\mid Y=y}(x)=\int_{-\infty}^{x} f_{X\mid Y=y}(t)\,dt.
 \]
+% END: conditional-density
 \key{Замечание} \quad Для удобства будем записывать эти функции в виде
 \[
  f_X(x\mid Y=y)\quad\text{или}\quad f_X(x\mid y)

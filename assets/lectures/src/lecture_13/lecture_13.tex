@@ -24,6 +24,7 @@
 {\LARGE\bfseries Лекция \the\lecture\par}
 \heading{\textcircled{\small 2} Дисперсия}
 
+% BEGIN: variance
 \textbf{Определение 6.4.} Дисперсией случайной величины $X$ называется число
 \[
  \boxed{DX=M\bigl[(X-m)^2\bigr],}
@@ -46,6 +47,7 @@
 Дисперсия является моментом инерции относительно точки $m$.
 Чем больше дисперсия, тем больше разброс.
 \pictureline{.52}{spread}
+% END: variance
 
 \textbf{Пример 6.1.} $X\sim B(1,p)$, $q=1-p$, $MX=p$.
 \[
@@ -62,6 +64,7 @@
 \]
 
 \sheet{262}
+% BEGIN: variance-properties
 \heading{Свойства дисперсии}
 
 $1^\circ.$ Для любой случайной величины $X$ $DX\ge0$.
@@ -76,6 +79,7 @@ $5^\circ.$ Если $X_1$ и $X_2$ — независимые случайные
 \[
  D[X_1+X_2]=DX_1+DX_2.
 \]
+% END: variance-properties
 
 \heading{Доказательства}
 

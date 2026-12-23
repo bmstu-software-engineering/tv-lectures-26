@@ -98,6 +98,7 @@
 \]
 
 \sheet{270}
+% BEGIN: moments
 \heading{\textcircled{\small 4} Моменты}
 
 Пусть $X$ — случайная величина.
@@ -140,8 +141,10 @@
 \[
  \mathring m_2=DX.
 \]
+% END: moments
 
 \clearpage
+% BEGIN: quantile-median
 \heading{\textcircled{\small 5} Квантиль и медиана}
 
 Пусть $X$ — случайная величина, $\alpha\in(0,1)$.
@@ -167,6 +170,7 @@
 \end{minipage}
 
 \textbf{Определение} \quad Медианой случайной величины $X$ называют её квантиль уровня $1/2$.
+% END: quantile-median
 
 \textbf{Пример} \quad $X\sim\mathrm{Exp}(\lambda)$. Найдём $\alpha$-квантиль и медиану.
 
@@ -201,6 +205,7 @@
 
 Пусть $(X,Y)$ — двумерный случайный вектор.
 
+% BEGIN: covariance
 \textbf{Определение.} Ковариацией случайных величин $X$, $Y$ называется число
 \[
  \boxed{\cov(X,Y)=M\bigl[(X-m_1)(Y-m_2)\bigr],}
@@ -225,7 +230,9 @@
 \]
 где $f(x,y)$ — совместная плотность распределения случайных величин $X$ и $Y$.
 
+% END: covariance
 \sheet{272}
+% BEGIN: covariance-properties
 \heading{Свойства ковариации}
 
 $1^\circ.\quad D[X+Y]=DX+DY+2\cov(X,Y)$.
@@ -247,6 +254,7 @@ $5^\circ.\quad |\cov(X,Y)|\le\sqrt{DX\cdot DY}$.
 \]
 
 $6^\circ.\quad\cov(X,Y)=M[XY]-(MX)(MY)$.
+% END: covariance-properties
 
 \heading{Доказательство}
 
