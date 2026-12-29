@@ -16,6 +16,11 @@
   \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
   \begin{minipage}[c]{#3\linewidth}#4\end{minipage}\par}
 \newcommand{\arr}[2]{\begin{array}{#1}#2\end{array}}
+\newcommand{\firstGroup}[1]{%
+  \par\noindent\colorbox{home!9}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \normalsize\raggedright\color{home!75!black}%
+    \textbf{У первой части потока было}\hfill Семинар 7, 27.12.26\par
+    \smallskip #1}}\par\medskip}
 \begin{document}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
@@ -29,4 +34,6 @@
 \input{seminar_15/seminar_15.tex}
 \clearpage
 \input{seminar_16/seminar_16.tex}
+\clearpage
+\input{seminar_16_regular/seminar_16_regular.tex}
 \end{document}
