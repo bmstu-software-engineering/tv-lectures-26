@@ -1,0 +1,280 @@
+\begingroup
+\large
+\graphicspath{{seminar_15/imgs/}}
+\midline{\Large\red{Семинар 15}}
+\midline{\red{12.12.26}}
+\red{5.13}
+\[
+ F(x,y)=\begin{cases}
+ 0,&x\le0\text{ или }y\le0,\\
+ 1-e^{-x^2}-e^{-2y}+e^{-x^2-2y},&x>0,\ y>0.
+ \end{cases}
+\]
+1) $P\{-2\le X<2;\ 1\le Y<3\}$
+
+2) $P\{X\ge0,\ Y\ge1\}$
+
+3) $F_X(x)$,\quad $F_Y(y)$
+
+4) $X$ и $Y$ независимы?
+
+\medskip
+\[
+\begin{aligned}
+ 1')\quad &P\{a\le X<b;\ c\le Y<d\}\\
+ &=F(b,d)+F(a,c)-F(a,d)-F(b,c)
+\end{aligned}
+\]
+\[
+ 2')\quad P\{0\le X<+\infty;\ 1\le Y<+\infty\}
+\]
+\[
+ 3')\quad F_X(x)=\lim_{y\to+\infty}F(x,y)
+\]
+\[
+ 4')\quad F(x,y)\equiv F_X(x)\cdot F_Y(y)
+\]
+\red{Решение}
+\[
+\begin{aligned}
+1)\quad &P\{-2\le X<2;\ 1\le Y<3\}\\
+ &=\underbrace{F(-2,1)}_{0}+F(2,3)-\underbrace{F(-2,3)}_{0}-F(2,1)\\
+ &=1-e^{-4}-e^{-6}+e^{-10}-(1-e^{-4}-e^{-2}+e^{-6})\\
+ &=e^{-2}-2e^{-6}+e^{-10}
+\end{aligned}
+\]
+
+\clearpage
+\[
+\begin{aligned}
+2)\quad &P\{0\le X<+\infty;\ 1\le Y<+\infty\}\\
+ &=\underbrace{F(0,1)}_0+\underbrace{F(+\infty,+\infty)}_1
+ -\underbrace{F(0,+\infty)}_0-F(+\infty,1)\\
+ &=1-(1-e^{-2})=e^{-2}
+\end{aligned}
+\]
+\[
+ \left.\operatorname{arctg} x\right|_{-\infty}^{+\infty}
+ =\lim_{b\to+\infty}\operatorname{arctg} b
+ -\lim_{a\to-\infty}\operatorname{arctg} a
+\]
+\bigskip
+3) $F_X(x)$,\quad $F_Y(y)$
+\[
+\begin{aligned}
+ F_X(x)&=\lim_{y\to+\infty} F(x,y)\\
+ &=\begin{cases}
+ 0,&x\le0,\\
+ 1-e^{-x^2}-0+0=1-e^{-x^2},&x>0
+ \end{cases}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ F_Y(y)&=\lim_{x\to+\infty} F(x,y)\\
+ &=\begin{cases}
+ 0,&y\le0,\\
+ 1-0-e^{-2y}+0=1-e^{-2y},&y>0
+ \end{cases}
+\end{aligned}
+\]
+\bigskip
+\[
+\begin{aligned}
+4)\quad F_X(x)\cdot F_Y(y)
+ &=(1-e^{-x^2})(1-e^{-2y})\\
+ &=1-e^{-2y}-e^{-x^2}+e^{-x^2-2y}\\
+ &=F(x,y),\qquad x>0,\ y>0
+\end{aligned}
+\]
+\[
+ F_X(x)\cdot F_Y(y)=0,\qquad x\le0\text{ или }y\le0
+\]
+\midline{Независимы}
+
+\clearpage
+\red{Ответы}
+\[
+ F_X(x)=\begin{cases}0,&x\le0,\\1-e^{-x^2},&x>0\end{cases}
+ \qquad
+ F_Y(y)=\begin{cases}0,&y\le0,\\1-e^{-2y},&y>0\end{cases}
+\]
+\[
+ F_X(x)\cdot F_Y(y)=\begin{cases}
+ 0,&x\le0\text{ или }y\le0,\\
+ 1-e^{-x^2}-e^{-2y}+e^{-x^2-2y},&x>0,\ y>0
+ \end{cases}
+\]
+\bigskip
+Дана совместная плотность. Найти вероятность попадания в треугольник.
+\[
+ f(x,y)=\frac C{1+x^2+y^2+x^2y^2}
+\]
+1) $C$ — ?
+
+2) $P\{(X,Y)\in D\}=\displaystyle\iint_D f(x,y)\,dx\,dy$
+
+$D$ — треугольник с вершинами $(-1,1)$, $(1,1)$, $(0,0)$.
+
+\medskip
+1) Условие нормировки
+\[
+ \iint_{\mathbb R^2}f(x,y)\,dx\,dy=1
+\]
+\[
+\begin{aligned}
+ &C\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}
+ \frac{dx\,dy}{1+x^2+y^2+x^2y^2}\\
+ &=C\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}
+ \frac{dx\,dy}{(1+x^2)(1+y^2)}\\
+ &=C\int_{-\infty}^{+\infty}\frac{dx}{1+x^2}
+ \int_{-\infty}^{+\infty}\frac{dy}{1+y^2}=
+\end{aligned}
+\]
+
+\clearpage
+\[
+\begin{aligned}
+ &=C\left.\operatorname{arctg}y\right|_{-\infty}^{+\infty}
+ \left.\operatorname{arctg}x\right|_{-\infty}^{+\infty}\\
+ &=C\pi\pi=C\pi^2=1\quad\Rightarrow\quad C=\frac1{\pi^2}
+\end{aligned}
+\]
+\[
+ f(x,y)=\frac1{\pi^2(1+x^2)(1+y^2)}
+\]
+\[
+2)\quad P\{(X,Y)\in D\}=\iint_D\frac{dx\,dy}{\pi^2(1+x^2)(1+y^2)}
+\]
+\pair{.33}{\includegraphics[width=\linewidth]{triangle.png}}{.64}{
+\[
+ =\frac1{\pi^2}\int_0^1dy\int_{-y}^y\frac{dx}{(1+x^2)(1+y^2)}
+\]}
+\[
+\begin{aligned}
+ &=\frac1{\pi^2}\int_0^1\frac{dy}{1+y^2}
+ \left.\operatorname{arctg}x\right|_{-y}^y\\[6pt]
+ &=\frac1{\pi^2}\int_0^1
+ \frac{(\operatorname{arctg}y-\operatorname{arctg}(-y))\,dy}{1+y^2}\\[6pt]
+ &=\frac1{\pi^2}\int_0^1\frac{2\operatorname{arctg}y\,dy}{1+y^2}\\[6pt]
+ &=\frac2{\pi^2}\int_0^1\operatorname{arctg}y\,d(\operatorname{arctg}y)\\[6pt]
+ &=\frac2{\pi^2}\left.\frac{\operatorname{arctg}^2 y}2\right|_0^1
+ =\frac1{\pi^2}\cdot\frac{\pi^2}{16}=\underline{\frac1{16}}
+\end{aligned}
+\]
+
+\clearpage
+\red{Задачи из рубежного контроля}
+
+$(X,Y)$ распределён по равномерному закону в квадрате $D$ с вершинами
+$(0,0)$, $(0,1)$, $(1,1)$, $(1,0)$.
+
+1) Совместная плотность $f(x,y)$
+
+2) Функция распределения $F(x,y)$
+
+3) Частные плотности $f_X(x)$, $f_Y(y)$
+
+4) Зависимы или независимы $X$ и $Y$?
+
+5) $P\{(X,Y)\in D_1\}$
+\[
+ D_1=\{(x,y):(x-1)^2+(y-1)^2\le\tfrac12\}
+\]
+\[
+1)\quad f(x,y)=\begin{cases}
+ C,&\text{если }(x,y)\in D,\\
+ 0,&\text{иначе}
+ \end{cases}
+\]
+\pair{.38}{\includegraphics[width=\linewidth]{square.png}}{.59}{
+\[
+\begin{aligned}
+ &\iint_{\mathbb R^2} f(x,y)\,dx\,dy\\
+ &=\iint_D C\,dx\,dy+\iint_{\mathbb R^2\setminus D}0\,dx\,dy\\
+ &=\iint_D C\,dx\,dy=C\iint_D dx\,dy\\
+ &=C\cdot1=1
+\end{aligned}
+\]}
+\[
+ C=1
+\]
+
+\clearpage
+\[
+ f(x,y)=\begin{cases}
+ 1,&(x,y)\in D,\\
+ 0,&(x,y)\notin D
+ \end{cases}
+\]
+\[
+2)\quad F(x,y)=\int_{-\infty}^x\int_{-\infty}^y f(t,v)\,dv\,dt
+\]
+\[
+ \int_{-\infty}^x\int_{-\infty}^y 0\,dv\,dt=0,
+ \qquad x<0\text{ или }y<0
+\]
+\[
+\begin{aligned}
+ &\int_{-\infty}^x\int_{-\infty}^y f(t,v)\,dv\,dt\\
+ &=\int_{-\infty}^0\int_{-\infty}^0 0\,dv\,dt+
+ \int_0^x\int_0^y 1\,dv\,dt\\
+ &\quad+\int_{-\infty}^0\int_0^y 0\,dv\,dt+
+ \int_0^x\int_{-\infty}^0 0\,dv\,dt\\
+ &=\int_0^x\int_0^y 1\,dv\,dt=xy,\qquad x\in[0,1],\ y\in[0,1]
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ \int_0^x\int_0^1 1\,dv\,dt&=x,\qquad x\in[0,1],\ y>1\\
+ \int_0^1\int_0^y 1\,dv\,dt&=y,\qquad x>1,\ y\in[0,1]\\
+ \int_0^1\int_0^1 1\,dv\,dt&=1,\qquad x>1,\ y>1
+\end{aligned}
+\]
+\[
+ F(x,y)=\begin{cases}
+ 0,&x<0\text{ или }y<0,\\
+ xy,&x\in[0,1],\ y\in[0,1],\\
+ x,&x\in[0,1],\ y>1,\\
+ y,&x>1,\ y\in[0,1],\\
+ 1,&x>1,\ y>1
+ \end{cases}
+\]
+
+\clearpage
+\[
+\begin{aligned}
+3)\quad f_X(x)&=\int_{-\infty}^{+\infty} f(x,y)\,dy
+ =\int_0^1 1\,dy=\left.y\right|_0^1=1,\quad x\in[0,1]\\
+ f_Y(y)&=\int_{-\infty}^{+\infty} f(x,y)\,dx
+ =\int_0^1 1\,dx=\left.x\right|_0^1=1,\quad y\in[0,1]
+\end{aligned}
+\]
+\[
+ f_X(x)=\begin{cases}1,&x\in[0,1],\\0,&\text{иначе}\end{cases}
+ \qquad
+ f_Y(y)=\begin{cases}1,&y\in[0,1],\\0,&\text{иначе}\end{cases}
+\]
+4) $X$, $Y$ независимы
+\[
+ f(x,y)=f_X(x)\cdot f_Y(y)
+\]
+5) $P\{(X,Y)\in D_1\}$,\qquad $(x-1)^2+(y-1)^2\le\frac12$
+\[
+ P\{(X,Y)\in D_1\}=\iint_{D\cap D_1}1\,dx\,dy
+ =\frac14\pi\left(\frac1{\sqrt2}\right)^2=\frac\pi8
+\]
+\midline{\includegraphics[width=.42\linewidth]{intersection.png}}
+\[
+ \begin{aligned}
+ x-1&=\rho\cos\varphi\\
+ y-1&=\rho\sin\varphi
+ \end{aligned}
+\]
+\[
+ J=\begin{vmatrix}
+ \dfrac{\partial x}{\partial\rho}&\dfrac{\partial y}{\partial\rho}\\[5pt]
+ \dfrac{\partial x}{\partial\varphi}&\dfrac{\partial y}{\partial\varphi}
+ \end{vmatrix}=\rho
+\]
+\endgroup
