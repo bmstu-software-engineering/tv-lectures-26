@@ -45,7 +45,7 @@ questions.each_with_index do |question, index|
   puts "\\question{#{number}}{#{question.fetch('title')}}{#{sources}}"
   parts.each do |lecture, content|
     folder = format('lecture_%02d', lecture)
-    puts "\\graphicspath{{../#{src}/#{folder}/imgs/}}", content, '\par'
+    puts "\\graphicspath{{../#{src}/#{folder}/imgs/}}", content, '\par\filbreak'
   end
   if parts.empty? || question.key?('missing')
     puts "\\pending{#{question['missing']}}"
