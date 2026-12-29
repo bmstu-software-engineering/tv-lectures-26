@@ -1,0 +1,240 @@
+\begingroup
+\large
+\graphicspath{{seminar_16/imgs/}}
+\midline{\Large\red{Семинар 16 (дополнительный)}}
+\midline{\red{12.12.26}}
+\midline{\Large\red{Функции от случайных величин}}
+
+$Y=\varphi(X)$,\qquad $X$ — непрерывная случайная величина.
+
+\red{Теорема 2} (случай кусочно монотонной функции)
+
+Пусть
+
+1) $X$ — непрерывная случайная величина,
+
+2) $f_X(x)$ — функция плотности случайной величины $X$,
+
+3) $\varphi(x)$ — кусочно монотонная функция,
+
+4) $\varphi(x)=y$,\quad $x_1=\psi_1(y),\ x_2=\psi_2(y),\ \ldots,\ x_k=\psi_k(y)$,
+
+5) $Y=\varphi(X)$.
+
+Тогда
+\[
+ \boxed{f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\cdot|\psi'_j(y)|}
+\]
+
+\clearpage
+$X$ — непрерывная случайная величина.
+\[
+ f_X(x)=\begin{cases}
+ \dfrac12 x,&x\in(0,2),\\[4pt]
+ 0,&x\notin(0,2).
+ \end{cases}
+ \qquad \text{а) }Y=X^3\qquad \text{б) }Y=X^2+1
+\]
+\red{а)} $Y=X^3\ \Rightarrow\ y=x^3\ \Rightarrow\ \varphi(x)=x^3$ — монотонная функция.
+\pair{.28}{\includegraphics[width=\linewidth]{cube.png}}{.68}{
+\[
+ \boxed{f_Y(y)=f_X\bigl(\psi(y)\bigr)\cdot|\psi'(y)|}
+\]
+\[
+ x\in(0,2),\qquad y\in(0,8)
+\]}
+Рассмотрим случаи.
+
+1) $y\le0\ \Rightarrow\ \psi(y)=\sqrt[3]{y}\ \Rightarrow\ x=\sqrt[3]{y}\le0\
+ \Rightarrow\ f_X(x)=0\ \Rightarrow\ f_Y(y)=0$.
+
+2) $0<y<8\ \Rightarrow\ \psi(y)=\sqrt[3]{y}\ \Rightarrow\ x\in(0,2)\
+ \Rightarrow\ f_X(x)=\frac12x$.
+\[
+ f_Y(y)=\frac12\sqrt[3]{y}\cdot\left|\left(\sqrt[3]{y}\right)'\right|
+ =\frac12\sqrt[3]{y}\cdot\frac13 y^{-2/3}
+ =\frac16 y^{-1/3}=\frac1{6\sqrt[3]{y}}
+\]
+3) $y\ge8\ \Rightarrow\ x\ge2\ \Rightarrow\ f_X(x)=0\ \Rightarrow\ f_Y(y)=0$.
+\[
+ f_Y(y)=\begin{cases}
+ \dfrac1{6\sqrt[3]{y}},&y\in(0,8),\\[5pt]
+ 0,&y\notin(0,8).
+ \end{cases}
+\]
+\[
+ F_Y(y)=\int_{-\infty}^y f_Y(t)\,dt=
+ \begin{cases}
+ 0,&y\le0,\\[4pt]
+ \displaystyle\int_0^y\frac{dt}{6\sqrt[3]{t}}
+ =\dfrac16\cdot\dfrac{y^{2/3}}{2/3}=\dfrac{\sqrt[3]{y^2}}4,&0<y<8,\\[8pt]
+ \displaystyle\int_0^8\frac{dt}{6\sqrt[3]{t}}
+ =\left.\dfrac{\sqrt[3]{t^2}}4\right|_0^8=1,&y\ge8.
+ \end{cases}
+\]
+
+\clearpage
+\red{б)} $Y=X^2+1\ \Rightarrow\ y=x^2+1\ \Rightarrow\ \varphi(x)=x^2+1$ — кусочно монотонная функция.
+\pair{.33}{\includegraphics[width=\linewidth]{square.png}}{.63}{
+\[
+ x\in(0,2),\qquad y\in(1,5)
+\]
+\[
+ \boxed{f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\cdot|\psi'_j(y)|}
+\]}
+\bigskip
+1) $y<1$.\quad $x^2+1=y$ — нет решений $\Rightarrow f_Y(y)=0$.
+
+2) $1<y<5$.\quad $x^2+1=y\ \Rightarrow\ x=\pm\sqrt{y-1}$.
+\[
+ \begin{array}{cc}
+ x_1=\psi_1(y)=-\sqrt{y-1}&x_2=\psi_2(y)=\sqrt{y-1}\\
+ x_1\in(-2,0)&x_2\in(0,2)\\
+ f_X(x_1)=0&f_X(x_2)=\frac12x_2
+ \end{array}
+\]
+\[
+\begin{aligned}
+ f_Y(y)&=\underbrace{f_X\bigl(\psi_1(y)\bigr)}_0\cdot|\psi'_1(y)|
+ +f_X\bigl(\psi_2(y)\bigr)\cdot|\psi'_2(y)|\\
+ &=\frac12\sqrt{y-1}\cdot\left|\left(\sqrt{y-1}\right)'\right|\\
+ &=\frac12\sqrt{y-1}\cdot\frac1{2\sqrt{y-1}}=\frac14
+\end{aligned}
+\]
+\[
+ f_Y(y)=\begin{cases}
+ \frac14,&y\in(1,5),\\
+ 0,&y\notin(1,5).
+ \end{cases}
+\]
+\[
+ F_Y(y)=\int_{-\infty}^y f_Y(t)\,dt=
+ \begin{cases}
+ 0,&y\le1,\\
+ \displaystyle\int_1^y\frac14\,dt=\frac14(y-1),&1<y<5,\\
+ 1,&y\ge5.
+ \end{cases}
+\]
+
+\clearpage
+\[
+ X\sim R(0,\pi)\qquad
+ f_X(x)=\begin{cases}
+ \dfrac1\pi,&x\in(0,\pi),\\[4pt]0,&x\notin(0,\pi).
+ \end{cases}
+\]
+$Y=\cos X$
+\pair{.36}{\includegraphics[width=\linewidth]{cosine.png}}{.60}{
+$y=\cos x$ — кусочно монотонная функция.
+\[
+ f_Y(y)=\sum_{j=1}^k f_X\bigl(\psi_j(y)\bigr)\cdot|\psi'_j(y)|
+\]
+\[
+ x\in(0,\pi),\qquad y\in(-1,1)
+\]}
+1) $y<-1$ или $y>1$.\quad $\cos x=y$ — нет решений $\Rightarrow f_Y(y)=0$.
+
+2) $-1<y<1$.\quad $\cos x=y\ \Rightarrow\ x=\arccos y$ при $x\in(0,\pi)$.
+\[
+\begin{aligned}
+ x_{2k}&=\arccos y+2\pi k,\qquad k\in\mathbb Z,\ k\ne0,\\
+ x_{2k}&\in(2\pi k,\pi+2\pi k),\qquad f_X(x_{2k})=0;\\[8pt]
+ x_0&=\arccos y,\qquad x_0\in(0,\pi),\qquad f_X(x_0)=\frac1\pi;\\[8pt]
+ x_{2k+1}&=2\pi-\arccos y+2\pi k,\qquad k\in\mathbb Z,\\
+ x_{2k+1}&\in(\pi+2\pi k,2\pi+2\pi k),\qquad f_X(x_{2k+1})=0.
+\end{aligned}
+\]
+\[
+ f_Y(y)=\frac1\pi\left|(\arccos y)'\right|
+ =\frac1\pi\left|\frac{-1}{\sqrt{1-y^2}}\right|
+ =\frac1{\pi\sqrt{1-y^2}}
+\]
+\[
+ f_Y(y)=\begin{cases}
+ \dfrac1{\pi\sqrt{1-y^2}},&y\in(-1,1),\\[6pt]
+ 0,&y\notin(-1,1).
+ \end{cases}
+\]
+
+\clearpage
+\[
+ X\sim N(0,1),\qquad f_X(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}
+\]
+\red{а)} $Y=e^X$\qquad $f_Y(y),\quad F_Y(y),\quad P\left\{\frac12\le Y<3\right\}$
+\pair{.25}{\includegraphics[width=\linewidth]{exponential.png}}{.71}{
+$y=e^x$,\quad $\varphi(x)=e^x$ — монотонная функция.
+\[
+ \boxed{f_Y(y)=f_X\bigl(\psi(y)\bigr)\cdot|\psi'(y)|}
+\]
+\[
+ x\in(-\infty,+\infty),\qquad y\in(0,+\infty)
+\]}
+1) $y\le0$.\quad $e^x=y$ — нет решений $\Rightarrow f_Y(y)=0$.
+
+2) $y>0$.\quad $e^x=y\ \Rightarrow\ x=\ln y=\psi(y)$,\quad $x\in(-\infty,+\infty)$.
+\[
+ f_Y(y)=\frac1{\sqrt{2\pi}}e^{-\frac{(\ln y)^2}2}\cdot\frac1y
+\]
+\[
+ f_Y(y)=\begin{cases}
+ 0,&y\le0,\\[3pt]
+ \dfrac1{\sqrt{2\pi}}e^{-\frac{(\ln y)^2}2}\cdot\dfrac1y,&y>0.
+ \end{cases}
+\]
+\[
+ F_Y(y)=\begin{cases}
+ 0,&y\le0,\\
+ \displaystyle\int_0^y\frac1{\sqrt{2\pi}}e^{-\frac{(\ln t)^2}2}\,d(\ln t)
+ =\Phi(\ln y),&y>0.
+ \end{cases}
+\]
+\[
+\begin{aligned}
+ P\left\{\frac12\le Y<3\right\}
+ &=F_Y(3)-F_Y\left(\frac12\right)\\
+ &=\Phi_0(\ln 3)-\Phi_0\left(\ln\frac12\right)\\
+ &\approx\Phi_0(1{,}10)+\Phi_0(0{,}69)\\
+ &\approx 0{,}36433+0{,}25490=0{,}61923.
+\end{aligned}
+\]
+
+\clearpage
+\[
+ X\sim N(0,1),\qquad f_X(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}
+\]
+$Y=|X|$\qquad $f_Y(y),\quad F_Y(y)$
+
+$y=|x|\ \Rightarrow\ \varphi(x)=|x|$ — кусочно монотонная функция.
+\pair{.34}{\includegraphics[width=\linewidth]{absolute.png}}{.62}{
+1) $y<0$.\quad $|x|=y$ — нет решений.
+\[
+ f_Y(y)=0
+\]
+2) $y\ge0$.\quad $|x|=y$
+\[
+ \arr{cc}{x_1=-y&x_2=y\\x_1\in(-\infty,0]&x_2\in[0,+\infty)}
+\]}
+\[
+ x\in(-\infty,+\infty),\qquad y\in[0,+\infty)
+\]
+\[
+\begin{aligned}
+ f_Y(y)&=\frac1{\sqrt{2\pi}}e^{-\frac{(-y)^2}2}\cdot|(-y)'|
+ +\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\cdot|y'|\\
+ &=\frac{2e^{-y^2/2}}{\sqrt{2\pi}}
+\end{aligned}
+\]
+\[
+ f_Y(y)=\begin{cases}
+ 0,&y<0,\\[3pt]
+ \dfrac{2e^{-y^2/2}}{\sqrt{2\pi}},&y\ge0.
+ \end{cases}
+\]
+\[
+ F_Y(y)=\begin{cases}
+ 0,&y<0,\\[3pt]
+ \displaystyle 2\int_0^y\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt
+ =2\Phi_0(y),&y\ge0.
+ \end{cases}
+\]
+\endgroup
